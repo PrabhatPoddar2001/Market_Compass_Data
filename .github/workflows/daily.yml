@@ -13,6 +13,10 @@ on:
         description: "Pull even if today's data is already fresh"
         type: boolean
         default: true
+      backfill:
+        description: "Max NSE archive days to backfill into india.history this run (600 fills ~25 months in one go)"
+        type: string
+        default: "600"
 
 permissions:
   contents: write             # lets the job save data.json back to the repository
@@ -24,10 +28,12 @@ concurrency:                  # never two runs pushing at the same time
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       TZ: Asia/Kolkata
       PYTHONUNBUFFERED: "1"
+      # scheduled runs top up at most 120 missing history days; a manual run can do more
+      HISTORY_BACKFILL: ${{ github.event.inputs.backfill || '120' }}
     steps:
       - uses: actions/checkout@v4
 
