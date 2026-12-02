@@ -1,5 +1,5 @@
 {
- "generated_at_ist": "2026-12-02 20:01",
+ "generated_at_ist": "2026-12-02 20:03",
  "health": {
   "global_indices": {
    "status": "ok",
@@ -46,7 +46,7 @@
    "status": "ok"
   },
   "critical_ok": true,
-  "seconds": 39.2
+  "seconds": 3.6
  },
  "script_version": 3,
  "errors": [
@@ -13280,7 +13280,7 @@
    ],
    "window_start": "2024-11-02",
    "missing_sessions": 0,
-   "backfilled_this_run": 509,
+   "backfilled_this_run": 0,
    "source": "NSE ind_close_all daily files (closing value, P/E)"
   },
   "valuation": {
@@ -13417,10 +13417,10 @@
  "global_indices": {
   "S&P 500": {
    "ticker": "^GSPC",
-   "close": 7402.6499,
+   "close": 7405.21,
    "date": "2026-12-02",
    "prev_close": 7404.2002,
-   "pct_chg": -0.02
+   "pct_chg": 0.01
   },
   "Nikkei 225": {
    "ticker": "^N225",
@@ -13452,10 +13452,10 @@
   },
   "DAX": {
    "ticker": "^GDAXI",
-   "close": 25755.2793,
+   "close": 25747.5098,
    "date": "2026-12-02",
    "prev_close": 25558.8008,
-   "pct_chg": 0.77
+   "pct_chg": 0.74
   },
   "Sensex": {
    "ticker": "^BSESN",
@@ -13505,10 +13505,10 @@
   },
   "USD/JPY": {
    "ticker": "JPY=X",
-   "close": 161.125,
+   "close": 161.138,
    "date": "2026-12-01",
    "prev_close": 159.611,
-   "pct_chg": 0.95,
+   "pct_chg": 0.96,
    "low_52w_close": 152.453,
    "high_52w_close": 163.864
   },
@@ -13561,45 +13561,45 @@
  "commodities": {
   "Brent": {
    "ticker": "BZ=F",
-   "close": 93.15,
+   "close": 93.13,
    "date": "2026-12-02",
    "prev_close": 94.79,
-   "pct_chg": -1.73
+   "pct_chg": -1.75
   },
   "WTI": {
    "ticker": "CL=F",
-   "close": 87.42,
+   "close": 87.44,
    "date": "2026-12-02",
    "prev_close": 86.41,
-   "pct_chg": 1.17
+   "pct_chg": 1.19
   },
   "Gold": {
    "ticker": "GC=F",
-   "close": 3675.0,
+   "close": 3673.7,
    "date": "2026-12-02",
    "prev_close": 3627.7,
-   "pct_chg": 1.3
+   "pct_chg": 1.27
   },
   "Silver": {
    "ticker": "SI=F",
-   "close": 44.57,
+   "close": 44.525,
    "date": "2026-12-02",
    "prev_close": 42.798,
-   "pct_chg": 4.14
+   "pct_chg": 4.04
   },
   "Copper": {
    "ticker": "HG=F",
-   "close": 5.6425,
+   "close": 5.645,
    "date": "2026-12-02",
    "prev_close": 5.504,
-   "pct_chg": 2.52
+   "pct_chg": 2.56
   },
   "Henry Hub gas": {
    "ticker": "NG=F",
-   "close": 3.478,
+   "close": 3.48,
    "date": "2026-12-02",
    "prev_close": 3.485,
-   "pct_chg": -0.2
+   "pct_chg": -0.14
   },
   "Soybean oil": {
    "ticker": "ZL=F",
@@ -13629,24 +13629,24 @@
    },
    "5Y": {
     "ticker": "^FVX",
-    "close": 4.919,
+    "close": 4.918,
     "date": "2026-12-02",
     "prev_close": 4.887,
-    "pct_chg": 0.65
+    "pct_chg": 0.63
    },
    "10Y": {
     "ticker": "^TNX",
-    "close": 5.074,
+    "close": 5.072,
     "date": "2026-12-02",
     "prev_close": 5.054,
-    "pct_chg": 0.4
+    "pct_chg": 0.36
    },
    "30Y": {
     "ticker": "^TYX",
-    "close": 5.424,
+    "close": 5.423,
     "date": "2026-12-02",
     "prev_close": 5.415,
-    "pct_chg": 0.17
+    "pct_chg": 0.15
    }
   },
   "note": "Yahoo CBOE yield indices; ^TNX etc. are already in percent"
@@ -13654,65 +13654,65 @@
  "ai_market_caps": {
   "Nvidia": {
    "ticker": "NVDA",
-   "close": 152.46,
+   "close": 152.76,
    "date": "2026-12-02",
    "prev_close": 156.67,
-   "pct_chg": -2.69,
-   "market_cap_usd_bn": 3681.5,
+   "pct_chg": -2.5,
+   "market_cap_usd_bn": 3688.7,
    "cap_method": "shares x close"
   },
   "Broadcom": {
    "ticker": "AVGO",
-   "close": 339.97,
+   "close": 339.99,
    "date": "2026-12-02",
    "prev_close": 341.86,
    "pct_chg": -0.55,
-   "market_cap_usd_bn": 1622.9,
+   "market_cap_usd_bn": 1623.0,
    "cap_method": "shares x close"
   },
   "AMD": {
    "ticker": "AMD",
-   "close": 458.225,
+   "close": 461.239,
    "date": "2026-12-02",
    "prev_close": 463.7,
-   "pct_chg": -1.18,
-   "market_cap_usd_bn": 758.4,
+   "pct_chg": -0.53,
+   "market_cap_usd_bn": 763.4,
    "cap_method": "shares x close"
   },
   "Arm": {
    "ticker": "ARM",
-   "close": 176.205,
+   "close": 177.01,
    "date": "2026-12-02",
    "prev_close": 179.48,
-   "pct_chg": -1.82,
-   "market_cap_usd_bn": 188.5,
+   "pct_chg": -1.38,
+   "market_cap_usd_bn": 189.4,
    "cap_method": "shares x close"
   },
   "Marvell": {
    "ticker": "MRVL",
-   "close": 149.2781,
+   "close": 150.83,
    "date": "2026-12-02",
    "prev_close": 153.67,
-   "pct_chg": -2.86,
-   "market_cap_usd_bn": 134.3,
+   "pct_chg": -1.85,
+   "market_cap_usd_bn": 135.7,
    "cap_method": "shares x close"
   },
   "Qualcomm": {
    "ticker": "QCOM",
-   "close": 168.41,
+   "close": 167.99,
    "date": "2026-12-02",
    "prev_close": 170.67,
-   "pct_chg": -1.32,
-   "market_cap_usd_bn": 180.2,
+   "pct_chg": -1.57,
+   "market_cap_usd_bn": 179.7,
    "cap_method": "shares x close"
   },
   "TSMC": {
    "ticker": "TSM",
-   "close": 374.715,
+   "close": 374.5809,
    "date": "2026-12-02",
    "prev_close": 378.32,
-   "pct_chg": -0.95,
-   "market_cap_usd_bn": 1943.4,
+   "pct_chg": -0.99,
+   "market_cap_usd_bn": 1942.8,
    "cap_method": "shares x close"
   },
   "Samsung Electronics": {
@@ -13726,20 +13726,20 @@
   },
   "Intel": {
    "ticker": "INTC",
-   "close": 61.3,
+   "close": 61.17,
    "date": "2026-12-02",
    "prev_close": 62.54,
-   "pct_chg": -1.98,
-   "market_cap_usd_bn": 325.8,
+   "pct_chg": -2.19,
+   "market_cap_usd_bn": 325.1,
    "cap_method": "shares x close"
   },
   "Micron": {
    "ticker": "MU",
-   "close": 725.3205,
+   "close": 729.07,
    "date": "2026-12-02",
    "prev_close": 731.58,
-   "pct_chg": -0.86,
-   "market_cap_usd_bn": 823.2,
+   "pct_chg": -0.34,
+   "market_cap_usd_bn": 827.4,
    "cap_method": "shares x close"
   },
   "SK Hynix": {
@@ -13753,137 +13753,137 @@
   },
   "ASML": {
    "ticker": "ASML",
-   "close": 1309.34,
+   "close": 1314.535,
    "date": "2026-12-02",
    "prev_close": 1332.5,
-   "pct_chg": -1.74,
-   "market_cap_usd_bn": 504.6,
+   "pct_chg": -1.35,
+   "market_cap_usd_bn": 506.6,
    "cap_method": "shares x close"
   },
   "Lam Research": {
    "ticker": "LRCX",
-   "close": 201.6,
+   "close": 202.745,
    "date": "2026-12-02",
    "prev_close": 207.14,
-   "pct_chg": -2.67,
-   "market_cap_usd_bn": 251.8,
+   "pct_chg": -2.12,
+   "market_cap_usd_bn": 253.3,
    "cap_method": "shares x close"
   },
   "Applied Materials": {
    "ticker": "AMAT",
-   "close": 338.0,
+   "close": 338.24,
    "date": "2026-12-02",
    "prev_close": 345.56,
-   "pct_chg": -2.19,
-   "market_cap_usd_bn": 268.2,
+   "pct_chg": -2.12,
+   "market_cap_usd_bn": 268.4,
    "cap_method": "shares x close"
   },
   "KLA": {
    "ticker": "KLAC",
-   "close": 149.88,
+   "close": 150.2675,
    "date": "2026-12-02",
    "prev_close": 152.66,
-   "pct_chg": -1.82,
-   "market_cap_usd_bn": 195.3,
+   "pct_chg": -1.57,
+   "market_cap_usd_bn": 195.8,
    "cap_method": "shares x close"
   },
   "Cadence": {
    "ticker": "CDNS",
-   "close": 308.44,
+   "close": 307.63,
    "date": "2026-12-02",
    "prev_close": 312.13,
-   "pct_chg": -1.18,
-   "market_cap_usd_bn": 84.6,
+   "pct_chg": -1.44,
+   "market_cap_usd_bn": 84.4,
    "cap_method": "shares x close"
   },
   "Synopsys": {
    "ticker": "SNPS",
-   "close": 430.14,
+   "close": 430.8699,
    "date": "2026-12-02",
    "prev_close": 435.92,
-   "pct_chg": -1.33,
-   "market_cap_usd_bn": 82.4,
+   "pct_chg": -1.16,
+   "market_cap_usd_bn": 82.6,
    "cap_method": "shares x close"
   },
   "Arista Networks": {
    "ticker": "ANET",
-   "close": 195.32,
+   "close": 196.55,
    "date": "2026-12-02",
    "prev_close": 195.71,
-   "pct_chg": -0.2,
-   "market_cap_usd_bn": 246.8,
+   "pct_chg": 0.43,
+   "market_cap_usd_bn": 248.3,
    "cap_method": "shares x close"
   },
   "Vertiv": {
    "ticker": "VRT",
-   "close": 200.595,
+   "close": 201.555,
    "date": "2026-12-02",
    "prev_close": 202.65,
-   "pct_chg": -1.01,
-   "market_cap_usd_bn": 77.2,
+   "pct_chg": -0.54,
+   "market_cap_usd_bn": 77.6,
    "cap_method": "shares x close"
   },
   "Alphabet": {
    "ticker": "GOOGL",
-   "close": 299.315,
+   "close": 299.2518,
    "date": "2026-12-02",
    "prev_close": 299.98,
-   "pct_chg": -0.22,
-   "market_cap_usd_bn": 3679.8,
+   "pct_chg": -0.24,
+   "market_cap_usd_bn": 3679.0,
    "cap_method": "shares x close"
   },
   "Microsoft": {
    "ticker": "MSFT",
-   "close": 474.0639,
+   "close": 473.5383,
    "date": "2026-12-02",
    "prev_close": 475.46,
-   "pct_chg": -0.29,
-   "market_cap_usd_bn": 3520.5,
+   "pct_chg": -0.4,
+   "market_cap_usd_bn": 3516.6,
    "cap_method": "shares x close"
   },
   "Amazon": {
    "ticker": "AMZN",
-   "close": 266.22,
+   "close": 265.2,
    "date": "2026-12-02",
    "prev_close": 262.48,
-   "pct_chg": 1.42,
-   "market_cap_usd_bn": 2878.7,
+   "pct_chg": 1.04,
+   "market_cap_usd_bn": 2867.6,
    "cap_method": "shares x close"
   },
   "Meta": {
    "ticker": "META",
-   "close": 651.575,
+   "close": 653.11,
    "date": "2026-12-02",
    "prev_close": 647.97,
-   "pct_chg": 0.56,
-   "market_cap_usd_bn": 1665.6,
+   "pct_chg": 0.79,
+   "market_cap_usd_bn": 1669.5,
    "cap_method": "shares x close"
   },
   "Oracle": {
    "ticker": "ORCL",
-   "close": 107.205,
+   "close": 107.2513,
    "date": "2026-12-02",
    "prev_close": 109.23,
-   "pct_chg": -1.85,
-   "market_cap_usd_bn": 334.2,
+   "pct_chg": -1.81,
+   "market_cap_usd_bn": 334.4,
    "cap_method": "shares x close"
   },
   "Alibaba": {
    "ticker": "BABA",
-   "close": 88.49,
+   "close": 88.63,
    "date": "2026-12-02",
    "prev_close": 88.55,
-   "pct_chg": -0.07,
-   "market_cap_usd_bn": 220.1,
+   "pct_chg": 0.09,
+   "market_cap_usd_bn": 220.5,
    "cap_method": "shares x close"
   },
   "CoreWeave": {
    "ticker": "CRWV",
-   "close": 50.01,
+   "close": 51.03,
    "date": "2026-12-02",
    "prev_close": 51.03,
-   "pct_chg": -2.0,
-   "market_cap_usd_bn": 27.8,
+   "pct_chg": 0.0,
+   "market_cap_usd_bn": 28.4,
    "cap_method": "shares x close"
   }
  },
@@ -15578,7 +15578,7 @@
    ],
    [
     "2026-12-02",
-    7402.65,
+    7405.21,
     83630.69,
     92.98
    ]
