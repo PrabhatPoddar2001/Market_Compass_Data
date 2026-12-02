@@ -23,6 +23,20 @@ What v2 changes compared with v1
     workflow goes red and GitHub e-mails you.
 
 Output keys used by v1 are all kept with the same shape.
+
+v3 (India 5 valuations and India 6 sector map read one consistent NSE source)
+  * Nifty Microcap 250 added to the NSE pull (close, move, P/E), optional so a
+    missing row is a warning, not an error.
+  * india.history: a rolling ~25-month daily record from NSE's own
+    ind_close_all files - closes for the Nifty 50, Midcap 150, Smallcap 250,
+    Microcap 250 and all 16 sector indices, and P/E for the four valuation
+    indices. Kept across runs, newest session appended each morning, older gaps
+    backfilled from NSE's archive (HISTORY_BACKFILL files per run, default 120),
+    NSE holidays remembered so they are never re-requested.
+  * india.valuation: per valuation index - last P/E and close, the previous
+    session's, the day's price / P/E / implied trailing-earnings change, and the
+    median of the daily P/E over the last 12 months (only once that year of
+    history is complete).
 """
 
 import csv
@@ -63,7 +77,8 @@ NSE_INDICES = ["Nifty 50", "Nifty Bank", "NIFTY Midcap 100", "NIFTY Midcap 150",
                "Nifty Healthcare Index", "Nifty Auto", "Nifty PSU Bank",
                "Nifty Metal", "Nifty Financial Services", "Nifty Consumer Durables",
                "Nifty Infrastructure", "Nifty FMCG", "Nifty Oil & Gas",
-               "Nifty Energy", "Nifty Realty"]
+               "Nifty Energy", "Nifty Realty", "Nifty Microcap 250"]
+OPTIONAL_INDICES = {"Nifty Microcap 250"}  # missing row = warning, not error
 HOLDINGS = ["INDHOTEL", "EXIDEIND", "BOSCHLTD", "BAJAJ-AUTO"]
 YEAR_HL_WANT = {"NIFTY 50", "NIFTY BANK", "NIFTY MIDCAP 100", "NIFTY MIDCAP 150",
                 "NIFTY SMALLCAP 100", "NIFTY SMALLCAP 250", "INDIA VIX"}
@@ -82,6 +97,17 @@ AI = {"Nvidia": "NVDA", "Broadcom": "AVGO", "AMD": "AMD", "Arm": "ARM", "Marvell
       "Applied Materials": "AMAT", "KLA": "KLAC", "Cadence": "CDNS", "Synopsys": "SNPS",
       "Arista Networks": "ANET", "Vertiv": "VRT", "Alphabet": "GOOGL", "Microsoft": "MSFT",
       "Amazon": "AMZN", "Meta": "META", "Oracle": "ORCL", "Alibaba": "BABA", "CoreWeave": "CRWV"}
+# ---- India history (India 5 valuations, India 6 sector momentum map) ----
+SECTORS = ["Nifty IT", "Nifty Media", "Nifty Pharma", "Nifty Private Bank",
+           "Nifty Healthcare Index", "Nifty Auto", "Nifty PSU Bank", "Nifty Metal",
+           "Nifty Financial Services", "Nifty Consumer Durables", "Nifty Infrastructure",
+           "Nifty FMCG", "Nifty Oil & Gas", "Nifty Energy", "Nifty Realty", "Nifty Bank"]
+VALUATION_INDICES = ["Nifty 50", "NIFTY Midcap 150", "NIFTY Smallcap 250", "Nifty Microcap 250"]
+HIST_CLOSE = VALUATION_INDICES + SECTORS
+HIST_MONTHS = 25          # the 1-year sector replay needs two years of closes
+HIST_BACKFILL = int(os.environ.get("HISTORY_BACKFILL", "120") or 120)
+RAW_ROWS = {}             # date -> parsed ind_close rows fetched this run
+
 YIELDS_YAHOO = {"3M": "^IRX", "5Y": "^FVX", "10Y": "^TNX", "30Y": "^TYX"}
 INDIA_FALLBACK = {"Nifty 50": "^NSEI", "Nifty Bank": "^NSEBANK", "India VIX": "^INDIAVIX"}
 
@@ -95,7 +121,7 @@ MOVE_LIMIT = {"index": 12, "fx": 6, "commodity": 15, "stock": 35}
 # Small helpers
 # --------------------------------------------------------------------------
 out = {"generated_at_ist": NOW_IST.strftime("%Y-%m-%d %H:%M"),
-       "script_version": 2, "errors": [], "warnings": []}
+       "script_version": 3, "errors": [], "warnings": []}
 T0 = time.time()
 
 
@@ -280,7 +306,10 @@ def fetch_nse_core():
             k = name.lower()
             row = end_rows.get(k)
             if not row:
-                out["errors"].append(f"NSE file has no row for {name}")
+                if name in OPTIONAL_INDICES:
+                    warn(f"NSE file has no row for {name}")
+                else:
+                    out["errors"].append(f"NSE file has no row for {name}")
                 continue
             c = num(row.get("Closing Index Value"))
             c3 = num(m3_rows.get(k, {}).get("Closing Index Value"))
@@ -298,6 +327,7 @@ def fetch_nse_core():
                 warn(f"NSE {name} moved {idx[name]['pct_chg']}% on {end_d} - check")
         india["indices"] = idx
         india["source"] = "NSE ind_close_all files"
+        RAW_ROWS.update({end_d: end_rows, m3_d: m3_rows, m6_d: m6_rows})
 
         try:
             _, b0 = f_b0.result()
@@ -315,6 +345,119 @@ def fetch_nse_core():
         except Exception as e:
             err("NSE bhavcopy", e)
     return india
+
+
+def _hist_row(rows):
+    closes = {n: num(rows.get(n.lower(), {}).get("Closing Index Value")) for n in HIST_CLOSE}
+    pes = {n: num(rows.get(n.lower(), {}).get("P/E")) for n in VALUATION_INDICES}
+    return closes, pes
+
+
+def _weekdays(a, b):
+    """ISO dates of weekdays in (a, b], newest first."""
+    res, d = [], b
+    while d > a:
+        if d.weekday() < 5:
+            res.append(d.isoformat())
+        d -= timedelta(days=1)
+    return res
+
+
+def update_history(end_d):
+    """Merge the previous file's history with this run's NSE rows, backfill gaps
+    from NSE's archive, trim to HIST_MONTHS. Never drops a known session inside
+    the window. Returns the history dict."""
+    old = (PREV.get("india") or {}).get("history") or {}
+    start = months_back(end_d, HIST_MONTHS)
+    s_iso = start.isoformat()
+    rows = {}
+    for i, d in enumerate(old.get("dates") or []):
+        if d < s_iso:
+            continue
+        c = {n: ((old.get("close") or {}).get(n) or [])[i:i + 1] for n in HIST_CLOSE}
+        p = {n: ((old.get("pe") or {}).get(n) or [])[i:i + 1] for n in VALUATION_INDICES}
+        rows[d] = ({n: (v[0] if v else None) for n, v in c.items()},
+                   {n: (v[0] if v else None) for n, v in p.items()})
+    holidays = {d for d in (old.get("holidays") or []) if d >= s_iso}
+    for d, r in RAW_ROWS.items():
+        if d >= start:
+            rows[d.isoformat()] = _hist_row(r)
+
+    want = [d for d in _weekdays(start, end_d) if d not in rows and d not in holidays]
+    todo = [date.fromisoformat(d) for d in want[:HIST_BACKFILL]]
+    fetched = failed = 0
+
+    def one(day):
+        try:
+            return day, ind_close(day), None
+        except NotFound:
+            return day, None, "404"
+        except Exception as e:
+            return day, None, type(e).__name__
+
+    if todo:
+        log(f"history: backfilling {len(todo)} of {len(want)} missing NSE sessions")
+        with ThreadPoolExecutor(6) as ex:
+            for day, r, e in ex.map(one, todo):
+                if r:
+                    rows[day.isoformat()] = _hist_row(r)
+                    fetched += 1
+                elif e == "404":
+                    holidays.add(day.isoformat())
+                else:
+                    failed += 1
+    dates = sorted(rows)
+    missing = [d for d in _weekdays(start, end_d) if d not in rows and d not in holidays]
+    if failed:
+        warn(f"history: {failed} NSE archive file(s) could not be fetched; retried next run")
+    return {"dates": dates,
+            "close": {n: [rows[d][0].get(n) for d in dates] for n in HIST_CLOSE},
+            "pe": {n: [rows[d][1].get(n) for d in dates] for n in VALUATION_INDICES},
+            "holidays": sorted(holidays),
+            "window_start": s_iso,
+            "missing_sessions": len(missing),
+            "backfilled_this_run": fetched,
+            "source": "NSE ind_close_all daily files (closing value, P/E)"}
+
+
+def build_valuation(hist):
+    """Per valuation index: last and previous session's P/E and close, the day's
+    split into price and implied trailing earnings, and the 1-year median of the
+    daily P/E once the last 12 months of history are complete."""
+    dates = hist.get("dates") or []
+    if not dates:
+        return {}
+    last_d = date.fromisoformat(dates[-1])
+    one_y = months_back(last_d, 12).isoformat()
+    holidays = set(hist.get("holidays") or [])
+    gap = [d for d in _weekdays(date.fromisoformat(one_y), last_d)
+           if d not in set(dates) and d not in holidays]
+    complete = dates[0] <= one_y and len(gap) <= 3   # tolerate a few unfetchable days
+    res = {}
+    for n in VALUATION_INDICES:
+        pe, cl = hist["pe"].get(n) or [], hist["close"].get(n) or []
+        idx = [i for i, v in enumerate(pe) if v is not None]
+        if not idx:
+            continue
+        i1 = idx[-1]
+        i0 = idx[-2] if len(idx) > 1 else None
+        yr = [pe[i] for i in idx if dates[i] > one_y]
+        r = {"date": dates[i1], "pe": pe[i1], "close": cl[i1] if i1 < len(cl) else None,
+             "prev_date": dates[i0] if i0 is not None else None,
+             "pe_prev": pe[i0] if i0 is not None else None,
+             "close_prev": cl[i0] if i0 is not None and i0 < len(cl) else None,
+             "pe_1y_median": r2(statistics.median(yr)) if complete and yr else None,
+             "pe_1y_sessions": len(yr), "pe_1y_complete": complete, "pe_1y_missing_sessions": len(gap),
+             "pe_1y_window": [one_y, dates[i1]]}
+        if r["pe_prev"] and r["pe"]:
+            r["pe_chg_pct"] = pct(r["pe"], r["pe_prev"])
+            if r["close"] and r["close_prev"]:
+                pr = r["close"] / r["close_prev"] - 1
+                pc = r["pe"] / r["pe_prev"] - 1
+                r["price_chg_pct"] = r2(pr * 100)
+                r["implied_trailing_eps_chg_pct"] = r2(((1 + pr) / (1 + pc) - 1) * 100)
+        res[n] = r
+    return res
 
 
 def nse_api_session():
@@ -580,10 +723,14 @@ def summarize():
         st = "stale" if ind.get("stale") else "ok"
         if st == "ok" and (not ind.get("holdings") or not ind.get("year_high_low")):
             st = "partial"
+        hist = ind.get("history") or {}
         h["india"] = {"status": st, "as_of": ind.get("session"),
                       "has_holdings": bool(ind.get("holdings")),
                       "has_52w": bool(ind.get("year_high_low")),
-                      "has_fii_dii": bool(ind.get("fii_dii"))}
+                      "has_fii_dii": bool(ind.get("fii_dii")),
+                      "history_sessions": len(hist.get("dates") or []),
+                      "history_first": (hist.get("dates") or [None])[0],
+                      "history_missing_sessions": hist.get("missing_sessions")}
     for sec, key in (("treasury_yields", "latest"), ("spinr_history", "rows"),
                      ("india_vix_52w", "n")):
         v = out.get(sec)
@@ -638,6 +785,15 @@ def main():
             india = f_nse.result()
         except Exception as e:
             err("NSE index files", e)
+        if india.get("indices") and india.get("session"):
+            try:
+                india["history"] = update_history(date.fromisoformat(india["session"]))
+                india["valuation"] = build_valuation(india["history"])
+            except Exception as e:
+                err("India history", e)
+                old_h = (PREV.get("india") or {}).get("history")
+                if old_h:
+                    india["history"] = {**old_h, "stale": True}
         try:
             india.update(f_api.result())
         except Exception as e:
