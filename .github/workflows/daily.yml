@@ -2,10 +2,12 @@ name: Daily market data
 
 on:
   schedule:
-    # GitHub often starts scheduled jobs 15-60 minutes late, so there are two
-    # runs, both well before the 09:15 IST brief. Off-the-hour minutes avoid the
-    # busiest slots. The second run does nothing if the first already succeeded.
-    - cron: '37 0 * * 1-5'   # 06:07 IST, Mon-Fri
+    # v4: the main run is now just after the US close, so every price in
+    # data.json is a finished session. GitHub often starts scheduled jobs 15-60
+    # minutes late; the two morning runs are backups and do nothing if the
+    # 03:11 file is complete (post-US-close, US session and Treasury curve in).
+    - cron: '41 21 * * 1-5'  # 03:11 IST Tue-Sat (after Mon-Fri US close)
+    - cron: '37 0 * * 1-5'   # 06:07 IST, Mon-Fri (backup)
     - cron: '7 2 * * 1-5'    # 07:37 IST, Mon-Fri (backup)
   workflow_dispatch:          # "Run workflow" button: always does a full pull
     inputs:
@@ -34,6 +36,9 @@ jobs:
       PYTHONUNBUFFERED: "1"
       # scheduled runs top up at most 120 missing history days; a manual run can do more
       HISTORY_BACKFILL: ${{ github.event.inputs.backfill || '120' }}
+      # optional: a free BLS API key (Settings > Secrets > Actions > BLS_API_KEY)
+      # raises the BLS daily limit; the script works without it
+      BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
