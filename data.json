@@ -1,5 +1,5 @@
 {
- "generated_at_ist": "2026-12-16 18:54",
+ "generated_at_ist": "2026-12-16 18:58",
  "health": {
   "global_indices": {
    "status": "ok",
@@ -26,7 +26,7 @@
    "as_of": "2026-12-16"
   },
   "india": {
-   "status": "ok",
+   "status": "stale",
    "as_of": "2026-12-15",
    "has_holdings": true,
    "has_52w": true,
@@ -69,16 +69,21 @@
    "as_of": "2026-11"
   },
   "us_session_complete": true,
-  "critical_ok": true,
-  "seconds": 176.0
+  "critical_ok": false,
+  "seconds": 176.1
  },
  "script_version": 4,
  "errors": [
   "LBMA Gold: HTTPError: 403 Client Error: Forbidden for url: https://prices.lbma.org.uk/json/gold_pm.json",
+  "NSE allIndices (52-week range): HTTPError: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/allIndices",
   "LBMA Silver: HTTPError: 403 Client Error: Forbidden for url: https://prices.lbma.org.uk/json/silver.json",
+  "NSE FII/DII flows: HTTPError: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/fiidiiTradeReact",
+  "NSE index files: RuntimeError: NSE unreachable for 2026-12-15 (403 Client Error: Forbidden for url: https://archives.nseindia.com/content/indices/ind_close_all_15122026.csv); refusing to fall back to an older session",
   "diamonds_ir42100: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
  ],
- "warnings": [],
+ "warnings": [
+  "india: kept previous values (NSE unreachable this run)"
+ ],
  "india": {
   "session": "2026-12-15",
   "window_3m_start": "2026-09-15",
@@ -13438,7 +13443,66 @@
     "net_cr": 1984.41
    },
    "source": "NSE fiidiiTradeReact (provisional, NSE+BSE+MSEI cash market, Rs crore)"
-  }
+  },
+  "stale": true,
+  "stale_reason": "NSE unreachable this run",
+  "carried_from_run": "2026-12-16 18:54",
+  "yahoo_fallback": {
+   "indices": {
+    "Nifty 50": {
+     "ticker": "^NSEI",
+     "close": 25666.6992,
+     "date": "2026-12-16",
+     "prev_close": 25900.5996,
+     "pct_chg": -0.9
+    },
+    "Nifty Bank": {
+     "ticker": "^NSEBANK",
+     "close": 63250.9492,
+     "date": "2026-12-16",
+     "prev_close": 64081.75,
+     "pct_chg": -1.3
+    },
+    "India VIX": {
+     "ticker": "^INDIAVIX",
+     "close": 14.5775,
+     "date": "2026-12-16",
+     "prev_close": 14.25,
+     "pct_chg": 2.3
+    }
+   },
+   "holdings": {
+    "INDHOTEL": {
+     "ticker": "INDHOTEL.NS",
+     "close": 907.0,
+     "date": "2026-12-16",
+     "prev_close": 911.4,
+     "pct_chg": -0.48
+    },
+    "EXIDEIND": {
+     "ticker": "EXIDEIND.NS",
+     "close": 396.45,
+     "date": "2026-12-16",
+     "prev_close": 394.2,
+     "pct_chg": 0.57
+    },
+    "BOSCHLTD": {
+     "ticker": "BOSCHLTD.NS",
+     "close": 58100.0,
+     "date": "2026-12-16",
+     "prev_close": 58000.0,
+     "pct_chg": 0.17
+    },
+    "BAJAJ-AUTO": {
+     "ticker": "BAJAJ-AUTO.NS",
+     "close": 10480.0,
+     "date": "2026-12-16",
+     "prev_close": 10763.0,
+     "pct_chg": -2.63
+    }
+   }
+  },
+  "yahoo_fallback_note": "NSE unreachable from GitHub Actions; Yahoo values shown. Midcap/Smallcap, sectors and P/E are from the previous run."
  },
  "global_indices": {
   "S&P 500": {
@@ -13546,7 +13610,7 @@
   },
   "USD/JPY": {
    "ticker": "JPY=X",
-   "close": 162.057,
+   "close": 162.046,
    "date": "2026-12-15",
    "prev_close": 161.762,
    "pct_chg": 0.18,
@@ -13555,28 +13619,28 @@
   },
   "USD/KRW": {
    "ticker": "KRW=X",
-   "close": 1352.54,
+   "close": 1352.38,
    "date": "2026-12-15",
    "prev_close": 1323.24,
-   "pct_chg": 2.21,
+   "pct_chg": 2.2,
    "low_52w_close": 1311.71,
    "high_52w_close": 1554.48
   },
   "USD/TWD": {
    "ticker": "TWD=X",
-   "close": 33.062,
+   "close": 33.067,
    "date": "2026-12-15",
    "prev_close": 33.0546,
-   "pct_chg": 0.02,
+   "pct_chg": 0.04,
    "low_52w_close": 31.1103,
    "high_52w_close": 33.189
   },
   "USD/CNY": {
    "ticker": "CNY=X",
-   "close": 6.7113,
+   "close": 6.7004,
    "date": "2026-12-15",
    "prev_close": 6.6781,
-   "pct_chg": 0.5,
+   "pct_chg": 0.33,
    "low_52w_close": 6.648,
    "high_52w_close": 7.043
   },
@@ -13590,11 +13654,11 @@
    "high_52w_close": 1.2018
   },
   "CNY/INR": {
-   "close": 13.7201,
+   "close": 13.7425,
    "date": "2026-12-15",
    "note": "derived as USD/INR / USD/CNY (Yahoo has no direct CNYINR series)",
    "prev_close": 13.8038,
-   "pct_chg": -0.61,
+   "pct_chg": -0.44,
    "low_52w_close": 12.7214,
    "high_52w_close": 14.4613
   }
@@ -13944,7 +14008,7 @@
    "date": "2026-12-16",
    "prev_close": 171700.0,
    "pct_chg": 1.34,
-   "market_cap_usd_bn": 837.7,
+   "market_cap_usd_bn": 837.8,
    "cap_method": "shares x close",
    "ret_3m_pct": -31.36,
    "close_3m_ago_date": "2026-09-16",
@@ -13983,7 +14047,7 @@
    "date": "2026-12-16",
    "prev_close": 1155000.0,
    "pct_chg": 1.82,
-   "market_cap_usd_bn": 613.1,
+   "market_cap_usd_bn": 613.2,
    "cap_method": "shares x close",
    "ret_3m_pct": -33.14,
    "close_3m_ago_date": "2026-09-16",
@@ -15902,7 +15966,7 @@
    ]
   },
   "China": {
-   "usd_tn": 14.9,
+   "usd_tn": 14.93,
    "as_of": "2026-12-16",
    "parts": [
     {
@@ -15914,7 +15978,7 @@
      "index_base_date": "2026-09-30",
      "index_now": 3622.14,
      "index_date": "2026-12-16",
-     "usd_tn": 9.58
+     "usd_tn": 9.596
     },
     {
      "base": 41.72,
@@ -15925,7 +15989,7 @@
      "index_base_date": "2026-10-08",
      "index_now": 10806.19,
      "index_date": "2026-12-16",
-     "usd_tn": 5.323
+     "usd_tn": 5.331
     }
    ]
   },
@@ -15959,7 +16023,7 @@
      "index_base_date": "2026-10-08",
      "index_now": 36866.52,
      "index_date": "2026-12-16",
-     "usd_tn": 3.649
+     "usd_tn": 3.648
     },
     {
      "fixed_usd_tn": 0.29
@@ -16033,7 +16097,7 @@
    "close": 58033.11,
    "date": "2026-12-16",
    "ytd_local_pct": 15.28,
-   "ytd_usd_pct": 11.27
+   "ytd_usd_pct": 11.28
   },
   "KOSPI": {
    "start_close": 4214.17,
@@ -16041,7 +16105,7 @@
    "close": 5039.69,
    "date": "2026-12-16",
    "ytd_local_pct": 19.59,
-   "ytd_usd_pct": 27.14
+   "ytd_usd_pct": 27.15
   },
   "TAIEX": {
    "start_close": 28963.6,
@@ -16049,7 +16113,7 @@
    "close": 36866.52,
    "date": "2026-12-16",
    "ytd_local_pct": 27.29,
-   "ytd_usd_pct": 20.29
+   "ytd_usd_pct": 20.27
   },
   "Shanghai Composite": {
    "start_close": 3968.84,
@@ -16057,7 +16121,7 @@
    "close": 3622.14,
    "date": "2026-12-16",
    "ytd_local_pct": -8.74,
-   "ytd_usd_pct": -4.86
+   "ytd_usd_pct": -4.71
   },
   "DAX": {
    "start_close": 24490.41,
@@ -18927,8 +18991,8 @@
     6.6781,
     6.6781,
     6.6781,
-    6.7113,
-    6.7113
+    6.7004,
+    6.7004
    ],
    "JPY": [
     155.273,
@@ -19212,8 +19276,8 @@
     161.56,
     161.41,
     161.762,
-    162.057,
-    162.057
+    162.046,
+    162.046
    ],
    "TWD": [
     31.175,
@@ -19497,8 +19561,8 @@
     33.0366,
     33.0444,
     33.0546,
-    33.062,
-    33.062
+    33.067,
+    33.067
    ],
    "KRW": [
     1461.6899,
@@ -19782,8 +19846,8 @@
     1325.91,
     1323.3199,
     1323.24,
-    1352.54,
-    1352.54
+    1352.38,
+    1352.38
    ],
    "EUR": [
     1.1591,
