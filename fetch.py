@@ -37,6 +37,29 @@ v3 (India 5 valuations and India 6 sector map read one consistent NSE source)
     session's, the day's price / P/E / implied trailing-earnings change, and the
     median of the daily P/E over the last 12 months (only once that year of
     history is complete).
+
+v4 (December 2026: last-close discipline and fewer hand refreshes in the brief)
+  * Timing: a run at ~03:11 IST, after the US close, is now the main run. A file
+    only counts as "fresh" if it was written after 02:45 IST, the US session it
+    holds is complete and the Treasury curve has that session - so a manual run
+    in the middle of the US day can no longer make the morning runs skip.
+  * Session guard: a bar dated today is dropped if that market has not closed
+    yet (Tokyo, Seoul, Taipei, Shanghai, Frankfurt, Mumbai, New York each by
+    their own clock), so an open Asian market never shows up as a "close".
+  * Trading-day check: every global index is compared with the session that
+    should exist by now; a lagging one is re-fetched once and, if still behind,
+    marked stale with the reason. No lower-grade source is substituted.
+  * gold_silver_spot: LBMA Gold and Silver Price (the official benchmarks).
+  * cpi.us: headline, core, 17 BLS categories and the income-fifth split, from
+    the BLS API. cpi.calendar: the month each country should have published by
+    now, so the brief knows when India / China / Germany are overdue.
+  * market_caps + india_world_share: each country's last official total scaled
+    daily by its index and currency.
+  * ytd: every index's year-to-date move, local and in dollars.
+  * relative_daily: a year of daily closes and FX for the six-country chart.
+  * hard_assets_weekly: five years of Friday closes for GLD, SLV, PPLT, PALL,
+    BNO, CPER, DBC and USD/INR; diamonds (BLS IR42100 via FRED) monthly.
+  * ai_market_caps gain ret_3m_pct / ret_12m_pct for the movers table.
 """
 
 import csv
@@ -49,7 +72,8 @@ import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time as dtime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
@@ -111,6 +135,69 @@ RAW_ROWS = {}             # date -> parsed ind_close rows fetched this run
 YIELDS_YAHOO = {"3M": "^IRX", "5Y": "^FVX", "10Y": "^TNX", "30Y": "^TYX"}
 INDIA_FALLBACK = {"Nifty 50": "^NSEI", "Nifty Bank": "^NSEBANK", "India VIX": "^INDIAVIX"}
 
+# ---- v4: market clocks (local close time + 20 minutes before a bar counts) ----
+MARKET_CLOCK = {"US": ("America/New_York", 16, 0), "FUT": ("America/New_York", 15, 0),
+                "JP": ("Asia/Tokyo", 15, 30), "KR": ("Asia/Seoul", 15, 30),
+                "TW": ("Asia/Taipei", 13, 30), "CN": ("Asia/Shanghai", 15, 0),
+                "DE": ("Europe/Berlin", 17, 30), "IN": ("Asia/Kolkata", 15, 30)}
+CLOSE_BUFFER_MIN = 20
+EXTRA_INDICES = {"Shenzhen Component": "399001.SZ", "TOPIX (via 1306.T ETF)": "1306.T"}
+
+# ---- v4: market-cap bases (last official totals; scaled daily) ----
+# value, unit, base date, index ticker, fx ticker (None = USD), fx convention
+MCAP_BASES = {
+    "United States": [(76.03, "USD tn", "2026-07-31", "^GSPC", None)],
+    "China": [(68.20, "CNY tn", "2026-09-30", "000001.SS", "CNY=X"),
+              (41.72, "CNY tn", "2026-10-08", "399001.SZ", "CNY=X")],
+    "Japan": [(1392.35, "JPY tn", "2026-10-08", "1306.T", "JPY=X")],
+    "Taiwan": [(161.36, "TWD tn", "2026-10-08", "^TWII", "TWD=X"), (0.29, "USD tn", None, None, None)],
+    "India": [(460.97, "INR tn", "2026-10-08", "^BSESN", "INR=X")],
+    "South Korea": [(4.04, "USD tn@base", "2026-07-31", "^KS11", "KRW=X")],
+    "Germany": [(2.86, "USD tn@base", "2026-07-31", "^GDAXI", "EURUSD=X")],
+}
+MCAP_NOTE = ("Last official exchange totals (WFE July 2026 for US, Korea, Germany; SSE 30 Sep, "
+             "SZSE / TSE / TWSE / BSE 8 Oct 2026) scaled by each main index and currency to the "
+             "latest close. Japan uses the TOPIX ETF 1306.T as the TOPIX proxy. Update a base "
+             "when a newer official total is published.")
+WORLD_MCAP_USD_TN = (167.4, "WFE world total, latest monthly figure used by the brief")
+
+HA_TICKERS = {"Gold": "GLD", "Silver": "SLV", "Platinum": "PPLT", "Palladium": "PALL",
+              "Brent": "BNO", "Copper": "CPER", "Broad": "DBC", "INR": "INR=X"}
+REL_INDICES = {"US": "^GSPC", "India": "^BSESN", "Japan": "^N225", "Taiwan": "^TWII",
+               "South Korea": "^KS11", "Germany": "^GDAXI", "China": "000001.SS"}
+REL_FX = {"INR": "INR=X", "CNY": "CNY=X", "JPY": "JPY=X", "TWD": "TWD=X", "KRW": "KRW=X",
+          "EUR": "EURUSD=X"}
+
+# ---- v4: CPI ----
+BLS_SERIES = {"all_items": "CUUR0000SA0", "core": "CUUR0000SA0L1E", "food": "CUUR0000SAF1",
+              "shelter": "CUUR0000SAH1", "energy_services": "CUUR0000SEHF",
+              "fuel_oil_other": "CUUR0000SEHE", "motor_fuel": "CUUR0000SETB",
+              "gasoline": "CUUR0000SETB01", "new_vehicles": "CUUR0000SETA01",
+              "used_vehicles": "CUUR0000SETA02", "transport_services": "CUUR0000SAS4",
+              "medical_commodities": "CUUR0000SAM1", "medical_services": "CUUR0000SAM2",
+              "recreation_commodities": "CUUR0000SARC", "recreation_services": "CUUR0000SARS",
+              "educ_comm_commodities": "CUUR0000SAEC", "educ_comm_services": "CUUR0000SAES",
+              "airline_fares": "CUUR0000SETG01", "jewelry": "CUUR0000SEAG02"}
+# BLS relative importance (Oct 2026) used to build the six spending groups
+BLS_GROUPS = {"food": [("food", 13.480)],
+              "housing": [("shelter", 35.232), ("energy_services", 3.221), ("fuel_oil_other", 0.196)],
+              "transport": [("motor_fuel", 4.185), ("new_vehicles", 3.726), ("used_vehicles", 2.613),
+                            ("transport_services", 6.338)],
+              "medical": [("medical_commodities", 1.383), ("medical_services", 6.819)],
+              "educ_comm": [("educ_comm_commodities", 0.790), ("educ_comm_services", 4.998)],
+              "recreation": [("recreation_commodities", 1.938), ("recreation_services", 3.145)]}
+# share of spending, lowest vs highest income fifth (BLS Monthly Labor Review 2024, 2021 data)
+QUINTILE_SHARES = {"low": {"food": 15.6, "housing": 46.8, "transport": 13.0, "medical": 7.7,
+                           "educ_comm": 6.1, "recreation": 4.6},
+                   "high": {"food": 13.2, "housing": 43.6, "transport": 16.2, "medical": 7.8,
+                            "educ_comm": 7.2, "recreation": 6.8}}
+# day of the following month by which each official CPI is normally out
+CPI_CALENDAR = {"United States": (15, "BLS", "https://www.bls.gov/cpi/"),
+                "India": (13, "MoSPI (with rural / urban split)", "https://www.mospi.gov.in/"),
+                "China": (11, "NBS (with urban / rural split)", "https://www.stats.gov.cn/english/"),
+                "Germany": (13, "Destatis final; IMK household rates ~5 weeks after month-end",
+                            "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/")}
+
 # Sections that must be fresh for `--check` to pass.
 CRITICAL = ["india", "global_indices", "fx", "spinr_history"]
 
@@ -121,7 +208,7 @@ MOVE_LIMIT = {"index": 12, "fx": 6, "commodity": 15, "stock": 35}
 # Small helpers
 # --------------------------------------------------------------------------
 out = {"generated_at_ist": NOW_IST.strftime("%Y-%m-%d %H:%M"),
-       "script_version": 3, "errors": [], "warnings": []}
+       "script_version": 4, "errors": [], "warnings": []}
 T0 = time.time()
 
 
@@ -543,6 +630,63 @@ def clean(ticker, h):
     return h
 
 
+def market_of(t):
+    if t.endswith("=X"):
+        return None                      # FX: keep v1's day-shift convention
+    if t.endswith("=F"):
+        return "FUT"
+    if t in ("^N225",) or t.endswith(".T"):
+        return "JP"
+    if t in ("^KS11",) or t.endswith(".KS"):
+        return "KR"
+    if t in ("^TWII",) or t.endswith(".TW"):
+        return "TW"
+    if t.endswith(".SS") or t.endswith(".SZ"):
+        return "CN"
+    if t in ("^GDAXI",) or t.endswith(".DE"):
+        return "DE"
+    if t in ("^BSESN", "^NSEI", "^NSEBANK", "^INDIAVIX") or t.endswith(".NS"):
+        return "IN"
+    return "US"
+
+
+def _close_passed(mkt, local_now):
+    tz, hh, mm = MARKET_CLOCK[mkt]
+    cl = datetime.combine(local_now.date(), dtime(hh, mm), ZoneInfo(tz)) + timedelta(minutes=CLOSE_BUFFER_MIN)
+    return local_now >= cl
+
+
+def expected_session(mkt, now=None):
+    """Newest weekday (market-local date) whose close has already passed."""
+    tz = MARKET_CLOCK[mkt][0]
+    local_now = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo(tz))
+    d = local_now.date()
+    if not _close_passed(mkt, local_now):
+        d -= timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+DROPPED = []
+
+
+def drop_incomplete(t, h, now=None):
+    """Drop today's bar if that market has not closed yet (it is an intraday price)."""
+    mkt = market_of(t)
+    if mkt is None or h is None or len(h) == 0:
+        return h
+    tz = MARKET_CLOCK[mkt][0]
+    local_now = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo(tz))
+    last = h.index[-1].date()
+    if last >= local_now.date() and not _close_passed(mkt, local_now):
+        DROPPED.append(f"{t} {last}")
+        h = h.iloc[:-1]
+        if len(h) == 0:
+            raise RuntimeError("only an incomplete session")
+    return h
+
+
 def yahoo_batch(tickers, period="13mo"):
     """Returns {ticker: DataFrame}. Missing tickers are retried one by one."""
     data = {}
@@ -556,7 +700,7 @@ def yahoo_batch(tickers, period="13mo"):
             for t in todo:
                 try:
                     sub = raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw
-                    data[t] = clean(t, sub)
+                    data[t] = drop_incomplete(t, clean(t, sub))
                 except Exception:
                     pass
         except Exception as e:
@@ -572,7 +716,7 @@ def yahoo_batch(tickers, period="13mo"):
     for t in missing:
         for i in range(3):
             try:
-                data[t] = clean(t, yf.Ticker(t).history(period=period, auto_adjust=False))
+                data[t] = drop_incomplete(t, clean(t, yf.Ticker(t).history(period=period, auto_adjust=False)))
                 break
             except Exception:
                 time.sleep(2 * (i + 1))
@@ -671,6 +815,249 @@ def fetch_treasury():
 
 
 # --------------------------------------------------------------------------
+# v4 additions
+# --------------------------------------------------------------------------
+def refresh_lagging(Y, items):
+    """For each ticker whose last bar is older than the session that should exist,
+    re-fetch once via a different Yahoo endpoint. Returns {ticker: (have, expected)}
+    for those still behind (holiday or feed lag)."""
+    behind = {}
+    for t in items:
+        mkt = market_of(t)
+        if mkt is None or t not in Y:
+            continue
+        exp = expected_session(mkt)
+        have = Y[t].index[-1].date()
+        if have >= exp:
+            continue
+        try:
+            new = drop_incomplete(t, clean(t, yf.Ticker(t).history(period="5d", auto_adjust=False)))
+            merged = pd.concat([Y[t], new])
+            Y[t] = merged[~merged.index.duplicated(keep="last")].sort_index()
+            have = Y[t].index[-1].date()
+        except Exception:
+            pass
+        if have < exp:
+            behind[t] = (have.isoformat(), exp.isoformat())
+    return behind
+
+
+def mark_behind(section, items, behind):
+    for label, t in items.items():
+        if t in behind and label in out.get(section, {}):
+            have, exp = behind[t]
+            out[section][label]["stale"] = True
+            out[section][label]["stale_reason"] = (f"last close {have}, expected {exp}: market "
+                                                   f"holiday or feed lag (no equally credible "
+                                                   f"second source)")
+            warn(f"{section} {label}: last close {have}, expected {exp}")
+
+
+def _lbma(metal):
+    j = http_get(f"https://prices.lbma.org.uk/json/{metal}.json", tries=3).json()
+    rows = [(r["d"], r["v"][0]) for r in j if r.get("v") and r["v"][0]]
+    rows.sort()
+    (d1, v1), (d0, v0) = rows[-1], rows[-2]
+    return {"close": r2(v1, 2), "date": d1, "prev_close": r2(v0, 2), "prev_date": d0,
+            "pct_chg": pct(v1, v0)}
+
+
+def fetch_spot():
+    res = {}
+    for label, metal, src in (("Gold", "gold_pm", "LBMA Gold Price PM, USD/oz"),
+                              ("Silver", "silver", "LBMA Silver Price, USD/oz")):
+        try:
+            res[label] = {**_lbma(metal), "source": src}
+        except Exception as e:
+            err(f"LBMA {label}", e)
+    return res
+
+
+def fetch_bls_cpi():
+    body = {"seriesid": list(BLS_SERIES.values()), "startyear": str(TODAY.year - 1),
+            "endyear": str(TODAY.year)}
+    key = os.environ.get("BLS_API_KEY")
+    if key:
+        body["registrationkey"] = key
+    r = None
+    for i in range(3):
+        try:
+            r = requests.post("https://api.bls.gov/publicAPI/v2/timeseries/data/", json=body,
+                              headers={**UA, "Content-type": "application/json"}, timeout=(10, 60))
+            r.raise_for_status()
+            break
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(4 * (i + 1))
+    j = r.json()
+    if j.get("status") != "REQUEST_SUCCEEDED":
+        raise RuntimeError(f"BLS: {j.get('status')} {j.get('message')}")
+    idx = {}
+    for sr in j["Results"]["series"]:
+        name = {v: k for k, v in BLS_SERIES.items()}.get(sr["seriesID"])
+        idx[name] = {f"{d['year']}-{d['period'][1:]}": num(d["value"])
+                     for d in sr["data"] if d["period"].startswith("M") and d["period"] != "M13"}
+    months = sorted(idx.get("all_items", {}))
+    if not months:
+        raise RuntimeError("BLS returned no all-items data")
+    m = months[-1]
+    y, mo = int(m[:4]), int(m[5:])
+    m12 = f"{y - 1}-{mo:02d}"
+
+    def yoy(k):
+        a, b = (idx.get(k) or {}).get(m), (idx.get(k) or {}).get(m12)
+        return r2((a / b - 1) * 100, 1) if a and b else None
+    cats = {k: yoy(k) for k in BLS_SERIES}
+    head = cats.get("all_items")
+    if head is None or not -5 < head < 25:
+        raise RuntimeError(f"implausible US CPI {head}")
+    groups = {}
+    for g, parts in BLS_GROUPS.items():
+        p = [(w, cats.get(k)) for k, w in parts if cats.get(k) is not None]
+        if p:
+            groups[g] = r2(sum(w * v for w, v in p) / sum(w for w, _ in p), 2)
+    split = {}
+    for q, sh in QUINTILE_SHARES.items():
+        p = [(w, groups[g]) for g, w in sh.items() if g in groups]
+        if len(p) == len(sh):
+            split[q] = r2(sum(w * v for w, v in p) / sum(w for w, _ in p), 2)
+    return {"month": m, "headline_yoy": head, "core_yoy": cats.get("core"),
+            "categories_yoy": cats, "groups_yoy": groups, "income_split": split,
+            "income_split_method": "BLS category 12-month changes weighted by relative "
+                                   "importance into six groups, then by the lowest / highest "
+                                   "income fifth's spending shares (BLS MLR 2024)",
+            "source": "BLS API v2, CPI-U not seasonally adjusted"}
+
+
+def cpi_calendar():
+    res = {}
+    for c, (day, agency, url) in CPI_CALENDAR.items():
+        back = 1 if TODAY.day >= day else 2
+        exp = months_back(TODAY.replace(day=1), back)
+        res[c] = {"expected_latest_month": f"{exp:%Y-%m}", "normally_out_by_day": day,
+                  "agency": agency, "url": url}
+    return res
+
+
+def fetch_diamonds():
+    txt = http_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR42100").text
+    rows = [r for r in csv.reader(io.StringIO(txt))][1:]
+    rows = [(d[:7], num(v)) for d, v in rows if num(v) is not None and d >= "2021-01"]
+    return {"m": [d for d, _ in rows], "v": [v for _, v in rows],
+            "source": "BLS import price index, gem diamonds (IR42100), via FRED"}
+
+
+def _close_on(h, d):
+    """Close on the last bar on or before d (ISO), with its date."""
+    s = h[h.index <= pd.Timestamp(d)]["Close"]
+    if s.empty:
+        return None, None
+    return float(s.iloc[-1]), s.index[-1].date().isoformat()
+
+
+def build_market_caps(Y):
+    res = {}
+    for country, parts in MCAP_BASES.items():
+        try:
+            usd, detail, asof = 0.0, [], []
+            for val, unit, bd, it, fx in parts:
+                if it is None:
+                    usd += val
+                    detail.append({"fixed_usd_tn": val})
+                    continue
+                h = Y[it]
+                i0, d0 = _close_on(h, bd)
+                i1, d1 = float(h["Close"].iloc[-1]), h.index[-1].date().isoformat()
+                scale = i1 / i0
+                asof.append(d1)
+                if unit == "USD tn":
+                    v = val * scale
+                elif unit == "USD tn@base":
+                    f0, _ = _close_on(Y[fx], bd)
+                    f1 = float(Y[fx]["Close"].iloc[-1])
+                    fxm = (f1 / f0) if fx == "EURUSD=X" else (f0 / f1)
+                    v = val * scale * fxm
+                else:
+                    f1 = float(Y[fx]["Close"].iloc[-1])
+                    v = val * scale / f1
+                usd += v
+                detail.append({"base": val, "unit": unit, "base_date": bd, "index": it,
+                               "index_base": r2(i0), "index_base_date": d0,
+                               "index_now": r2(i1), "index_date": d1, "usd_tn": r2(v, 3)})
+            res[country] = {"usd_tn": r2(usd, 2), "as_of": max(asof) if asof else None,
+                            "parts": detail}
+        except Exception as e:
+            err(f"market cap {country}", e)
+    return res
+
+
+def build_ytd(Y):
+    y0 = f"{TODAY.year - 1}-12-31"
+    fx_of = {"^N225": "JPY=X", "^KS11": "KRW=X", "^TWII": "TWD=X", "000001.SS": "CNY=X",
+             "^GDAXI": "EURUSD=X", "^BSESN": "INR=X", "^GSPC": None}
+    res = {}
+    for label, t in {**GLOBAL_INDICES}.items():
+        try:
+            h = Y[t]
+            c0, d0 = _close_on(h, y0)
+            c1, d1 = float(h["Close"].iloc[-1]), h.index[-1].date().isoformat()
+            loc = (c1 / c0 - 1) * 100
+            fx = fx_of.get(t)
+            if fx:
+                f0, _ = _close_on(Y[fx], y0)
+                f1 = float(Y[fx]["Close"].iloc[-1])
+                usd = ((1 + loc / 100) * ((f1 / f0) if fx == "EURUSD=X" else (f0 / f1)) - 1) * 100
+            else:
+                usd = loc
+            res[label] = {"start_close": r2(c0), "start_date": d0, "close": r2(c1), "date": d1,
+                          "ytd_local_pct": r2(loc), "ytd_usd_pct": r2(usd)}
+        except Exception as e:
+            err(f"ytd {label}", e)
+    return res
+
+
+def build_relative_daily(Y):
+    cut = pd.Timestamp(TODAY - timedelta(days=400))
+    cols = {}
+    for k, t in {**REL_INDICES, **{"fx_" + k: v for k, v in REL_FX.items()}}.items():
+        if t in Y:
+            cols[k] = Y[t]["Close"]
+    df = pd.DataFrame(cols)
+    df = df[df.index >= cut].sort_index().ffill().dropna()
+    return {"d": [d.date().isoformat() for d in df.index],
+            "idx": {k: [r2(v) for v in df[k]] for k in REL_INDICES if k in df},
+            "fx": {k: [r2(v, 4) for v in df["fx_" + k]] for k in REL_FX if "fx_" + k in df},
+            "note": "daily closes, each series carried forward over its own holidays"}
+
+
+def build_hard_assets(H):
+    cols = {k: H[t]["Close"] for k, t in HA_TICKERS.items() if t in H}
+    if len(cols) < len(HA_TICKERS):
+        raise RuntimeError(f"missing {set(HA_TICKERS) - set(cols)}")
+    w = pd.DataFrame(cols).sort_index().ffill().resample("W-FRI").last().dropna()
+    last_bar = min(s.index[-1] for s in cols.values())
+    w = w[w.index <= last_bar]
+    return {"d": [d.date().isoformat() for d in w.index],
+            "c": {k: [r2(v, 4 if k == "INR" else 2) for v in w[k]] for k in HA_TICKERS},
+            "source": "Yahoo Finance daily closes, last close of each week (Friday)"}
+
+
+def add_ai_returns(Y, ai):
+    for name, t in AI.items():
+        if name not in ai or t not in Y:
+            continue
+        h = Y[t]
+        last = h.index[-1].date()
+        c1 = float(h["Close"].iloc[-1])
+        for k, m in (("3m", 3), ("12m", 12)):
+            c0, d0 = _close_on(h, months_back(last, m).isoformat())
+            if c0 and (last - date.fromisoformat(d0)).days >= m * 28:
+                ai[name][f"ret_{k}_pct"] = pct(c1, c0)
+                ai[name][f"close_{k}_ago_date"] = d0
+
+
+# --------------------------------------------------------------------------
 # Carry-forward of last good values
 # --------------------------------------------------------------------------
 def carry_items(section, required=None):
@@ -743,6 +1130,14 @@ def summarize():
         if sec == "spinr_history" and v.get("rows"):
             r["as_of"] = v["rows"][-1][0]
         h[sec] = r
+    for sec in ("market_caps", "ytd", "relative_daily", "hard_assets_weekly",
+                "gold_silver_spot", "diamonds_ir42100"):
+        v = out.get(sec)
+        h[sec] = {"status": "failed"} if not v else {"status": "stale" if isinstance(v, dict)
+                                                     and v.get("stale") else "ok"}
+    h["cpi_us"] = {"status": "ok", "as_of": out["cpi"]["us"]["month"]} \
+        if (out.get("cpi") or {}).get("us") else {"status": "failed"}
+    h["us_session_complete"] = bool((out.get("us_session") or {}).get("complete"))
     h["critical_ok"] = all(h.get(s, {}).get("status") in ("ok", "partial") for s in CRITICAL)
     h["seconds"] = round(time.time() - T0, 1)
     return h
@@ -768,16 +1163,21 @@ def main():
     yahoo_tickers = sorted(set(GLOBAL_INDICES.values()) | set(FX.values()) |
                            set(COMMODITIES.values()) | set(AI.values()) |
                            set(INDIA_FALLBACK.values()) | set(YIELDS_YAHOO.values()) |
-                           {s + ".NS" for s in HOLDINGS})
-    with ThreadPoolExecutor(5) as ex:
+                           set(EXTRA_INDICES.values()) | {s + ".NS" for s in HOLDINGS})
+    with ThreadPoolExecutor(9) as ex:
         f_nse = ex.submit(fetch_nse_core)
         f_api = ex.submit(fetch_nse_api)
         f_tsy = ex.submit(fetch_treasury)
         f_yh = ex.submit(yahoo_batch, yahoo_tickers)
         f_sh = ex.submit(shares_outstanding, [t for t in AI.values()])
+        f_ha = ex.submit(yahoo_batch, sorted(set(HA_TICKERS.values())), "5y")
+        f_spot = ex.submit(fetch_spot)
+        f_cpi = ex.submit(fetch_bls_cpi)
+        f_dia = ex.submit(fetch_diamonds)
 
         Y = f_yh.result()
         log(f"Yahoo: {len(Y)}/{len(yahoo_tickers)} tickers")
+        behind = refresh_lagging(Y, list(GLOBAL_INDICES.values()) + list(EXTRA_INDICES.values()))
 
         # ---- India (NSE) ----
         india = {}
@@ -829,6 +1229,14 @@ def main():
 
         # ---- Yahoo sections ----
         out["global_indices"] = build("index", GLOBAL_INDICES, Y, last_two, "index")
+        mark_behind("global_indices", GLOBAL_INDICES, behind)
+        sp = (out["global_indices"].get("S&P 500") or {})
+        exp_us = expected_session("US")
+        out["us_session"] = {"date": sp.get("date"), "expected": exp_us.isoformat(),
+                             "complete": bool(sp.get("date")) and sp.get("date") >= exp_us.isoformat()
+                             and not sp.get("stale")}
+        if DROPPED:
+            out["incomplete_sessions_dropped"] = sorted(set(DROPPED))
         out["fx"] = build("fx", FX, Y, with_52w, "fx")
         u, c = out["fx"].get("USD/INR"), out["fx"].get("USD/CNY")
         if u and c and u.get("close") and c.get("close"):
@@ -903,6 +1311,7 @@ def main():
                     warn(f"AI {name} moved {px['pct_chg']}% - check")
             except Exception as e:
                 err(f"AI {name} ({t})", e)
+        add_ai_returns(Y, ai)
         out["ai_market_caps"] = ai
 
         # ---- SPINR history (same rules as v1) ----
@@ -923,10 +1332,43 @@ def main():
         except Exception as e:
             err("spinr_history", e)
 
+        # ---- v4 sections ----
+        for key, fn in (("market_caps", build_market_caps), ("ytd", build_ytd),
+                        ("relative_daily", build_relative_daily)):
+            try:
+                out[key] = fn(Y)
+            except Exception as e:
+                err(key, e)
+        if out.get("market_caps"):
+            out["market_caps_note"] = MCAP_NOTE
+            ind = (out["market_caps"].get("India") or {}).get("usd_tn")
+            if ind:
+                out["india_world_share"] = {"pct": r2(ind / WORLD_MCAP_USD_TN[0] * 100),
+                                            "india_usd_tn": ind, "world_usd_tn": WORLD_MCAP_USD_TN[0],
+                                            "world_source": WORLD_MCAP_USD_TN[1]}
+        try:
+            out["hard_assets_weekly"] = build_hard_assets(f_ha.result())
+        except Exception as e:
+            err("hard_assets_weekly", e)
+        for key, fut in (("gold_silver_spot", f_spot), ("diamonds_ir42100", f_dia)):
+            try:
+                v = fut.result()
+                if v:
+                    out[key] = v
+            except Exception as e:
+                err(key, e)
+        cpi = {"calendar": cpi_calendar()}
+        try:
+            cpi["us"] = f_cpi.result()
+        except Exception as e:
+            err("BLS CPI", e)
+        out["cpi"] = cpi
+
     # ---- Fill any gaps from the previous file ----
     for sec in ("global_indices", "fx", "commodities", "ai_market_caps"):
         carry_items(sec)
-    for sec in ("treasury_yields", "spinr_history", "india_vix_52w"):
+    for sec in ("treasury_yields", "spinr_history", "india_vix_52w", "market_caps", "ytd",
+                "relative_daily", "hard_assets_weekly", "gold_silver_spot", "diamonds_ir42100"):
         if not out.get(sec):
             carry_section(sec, "source failed this run")
 
@@ -964,12 +1406,25 @@ def check():
     return 0 if h.get("critical_ok") else 1
 
 
+FRESH_AFTER = dtime(2, 45)   # IST; New York has closed by then all year round
+
+
 def already_fresh():
-    """True if data.json was written today (IST) and its critical sections were OK.
-    Used by the backup cron so it does not overwrite a good morning file."""
+    """True only if the previous file is a complete post-US-close file for today:
+    written today after 02:45 IST, critical sections OK, the US session in it is
+    the one that should exist now, and the Treasury curve has that session.
+    A run made in the middle of the US day therefore never blocks the backups."""
     h = PREV.get("health") or {}
-    return bool(h.get("critical_ok")) and str(PREV.get("generated_at_ist", "")).startswith(
-        TODAY.isoformat())
+    try:
+        gen = datetime.strptime(PREV.get("generated_at_ist", ""), "%Y-%m-%d %H:%M")
+    except ValueError:
+        return False
+    if gen.date() != TODAY or gen.time() < FRESH_AFTER or not h.get("critical_ok"):
+        return False
+    exp = expected_session("US").isoformat()
+    us = PREV.get("us_session") or {}
+    tsy = ((PREV.get("treasury_yields") or {}).get("latest") or {}).get("date") or ""
+    return bool(us.get("complete")) and us.get("date", "") >= exp and tsy >= exp
 
 
 if __name__ == "__main__":
