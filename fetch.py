@@ -60,6 +60,26 @@ v4 (December 2026: last-close discipline and fewer hand refreshes in the brief)
   * hard_assets_weekly: five years of Friday closes for GLD, SLV, PPLT, PALL,
     BNO, CPER, DBC and USD/INR; diamonds (BLS IR42100 via FRED) monthly.
   * ai_market_caps gain ret_3m_pct / ret_12m_pct for the movers table.
+
+v4.3 (21 Dec 2026: nothing carried silently, settlement prices, long P/E medians)
+  * Repeated closes: an index, FX rate or commodity whose close equals the
+    previous session's (within 0.0005%) is marked stale - on 18 Dec 2026 the
+    feed returned Thursday's USD/INR as Friday's and nothing flagged it.
+  * needs_fallback (top level): one list of every value the brief must take from
+    a dated closing report instead of this file - stale items, and values that
+    spinr_history / relative_daily carried forward for a market whose close had
+    not arrived (Friday 18 Dec's Sensex was carried from Thursday unmarked).
+  * Commodities: close = the price at the exchange's settlement time (5-minute
+    bars), not whatever traded when the job ran. 17 Dec 2026's WTI went out as
+    $80.62 (an evening-session price) against a $81.51 settlement.
+  * pe_long.json: ten years of NSE daily P/E for the five valuation indices,
+    built from NSE's own ind_close_all files (PE_LONG_BACKFILL files per run,
+    default 250; a manual run with 3000 fills it in one go). india.valuation
+    gains pe_5y_median / pe_10y_median and *_complete flags, so the brief no
+    longer needs IndexPE.
+  * CORP_ACTIONS: holdings' 3- and 6-month base prices are divided by the split /
+    bonus factor once the ex-date has passed (Bosch: 20 shares per share, record
+    date 23 Dec 2026); data.json lists the actions under corporate_actions.
 """
 
 import csv
@@ -202,6 +222,20 @@ CPI_CALENDAR = {"United States": (15, "BLS", "https://www.bls.gov/cpi/"),
                 "Germany": (13, "Destatis final; IMK household rates ~5 weeks after month-end",
                             "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/")}
 
+# ---- v4.3 ----
+# a close within this fraction of the previous session's counts as a repeat (stale carry)
+REPEAT_TOL = 5e-6
+# official settlement time (New York) per futures contract
+SETTLE_ET = {"CL=F": (14, 30), "BZ=F": (14, 30), "NG=F": (14, 30), "GC=F": (13, 30),
+             "SI=F": (13, 25), "HG=F": (13, 0), "ZL=F": (14, 15)}
+# splits / bonuses for HOLDINGS: symbol -> [(ex-date, price factor, description)]
+CORP_ACTIONS = {"BOSCHLTD": [("2026-12-23", 20.0, "1-for-5 split then 3-for-1 bonus: 20 shares "
+                                                   "per share held (record date 23 Dec 2026)")]}
+PE_LONG_FILE = os.environ.get("MC_PE_LONG", "pe_long.json")
+PE_LONG_YEARS = 10
+PE_LONG_BACKFILL = int(os.environ.get("PE_LONG_BACKFILL", "250") or 250)
+PE_LONG_MIN_COVER = 0.97   # share of expected sessions needed before a median is published
+
 # Sections that must be fresh for `--check` to pass.
 CRITICAL = ["india", "global_indices", "fx", "spinr_history"]
 
@@ -212,7 +246,7 @@ MOVE_LIMIT = {"index": 12, "fx": 6, "commodity": 15, "stock": 35}
 # Small helpers
 # --------------------------------------------------------------------------
 out = {"generated_at_ist": NOW_IST.strftime("%Y-%m-%d %H:%M"),
-       "script_version": 4.2, "errors": [], "warnings": []}
+       "script_version": 4.3, "errors": [], "warnings": []}
 T0 = time.time()
 
 
@@ -375,6 +409,16 @@ def latest_file(fn, d, max_back=10, strict=True):
     raise RuntimeError(f"no NSE file on or before {d}; blocked: {blocked}")
 
 
+def ca_factor(sym, price_date, ref_date):
+    """v4.3. Factor to divide a price dated price_date by, so it is on the same share
+    basis as ref_date (1.0 unless an ex-date falls in (price_date, ref_date])."""
+    f = 1.0
+    for ex, k, _ in CORP_ACTIONS.get(sym, []):
+        if price_date < ex <= ref_date:
+            f *= k
+    return f
+
+
 def fetch_nse_core():
     india = {}
     end_d, end_rows = latest_file(ind_close, NSE_SEARCH_FROM)
@@ -429,8 +473,16 @@ def fetch_nse_core():
                 c, c3, c6 = b0.get(s), b3.get(s), b6.get(s)
                 if c is None:
                     out["errors"].append(f"bhavcopy {end_d} has no EQ row for {s}")
+                # v4.3: put old prices on today's share basis after a split / bonus
+                f3 = ca_factor(s, d3.isoformat(), end_d.isoformat())
+                f6 = ca_factor(s, d6.isoformat(), end_d.isoformat())
+                c3 = r2(c3 / f3, 2) if c3 and f3 != 1 else c3
+                c6 = r2(c6 / f6, 2) if c6 and f6 != 1 else c6
                 hold[s] = {"close": c, "close_3m_ago": c3, "close_6m_ago": c6,
                            "ret_3m_pct": pct(c, c3), "ret_6m_pct": pct(c, c6)}
+                if f3 != 1 or f6 != 1:
+                    hold[s]["adjusted_for"] = [a[2] for a in CORP_ACTIONS.get(s, [])
+                                               if a[0] <= end_d.isoformat()]
             india["holdings"] = hold
             india["holdings_source"] = f"NSE bhavcopy {end_d}, {d3}, {d6}"
         except Exception as e:
@@ -752,6 +804,13 @@ def build(group, items, Y, fn, kind):
             if t not in Y:
                 raise RuntimeError("no data from Yahoo after retries")
             res[label] = {"ticker": t, **fn(Y[t])}
+            # v4.3: a close identical to the previous session's is a carried value
+            c0, c1 = res[label].get("prev_close"), res[label].get("close")
+            if c0 and c1 and abs(c1 / c0 - 1) < REPEAT_TOL:
+                res[label]["stale"] = True
+                res[label]["stale_reason"] = (f"close {c1} repeats the previous session's "
+                                              f"{c0}: the feed probably carried the old value")
+                warn(f"{group} {label}: close repeats the previous session ({c1})")
             pc = res[label].get("pct_chg")
             if pc is not None and abs(pc) > MOVE_LIMIT[kind]:
                 warn(f"{group} {label} moved {pc}% - check")
@@ -1066,11 +1125,18 @@ def build_relative_daily(Y):
         if t in Y:
             cols[k] = Y[t]["Close"]
     df = pd.DataFrame(cols)
+    own_last = {k: s.dropna().index[-1] for k, s in df.items() if s.notna().any()}
     df = df[df.index >= cut].sort_index().ffill().dropna()
+    last = df.index[-1]
+    # v4.3: series whose own last close is older than the table's last date
+    carried = {(k[3:] if k.startswith("fx_") else k): own_last[k].date().isoformat()
+               for k in df.columns if own_last.get(k) is not None and own_last[k] < last}
     return {"d": [d.date().isoformat() for d in df.index],
             "idx": {k: [r2(v) for v in df[k]] for k in REL_INDICES if k in df},
             "fx": {k: [r2(v, 4) for v in df["fx_" + k]] for k in REL_FX if "fx_" + k in df},
-            "note": "daily closes, each series carried forward over its own holidays"}
+            "carried_last": carried,
+            "note": "daily closes, each series carried forward over its own holidays; "
+                    "carried_last lists series whose latest value is carried (v4.3)"}
 
 
 def build_hard_assets(H):
@@ -1097,6 +1163,194 @@ def add_ai_returns(Y, ai):
             if c0 and (last - date.fromisoformat(d0)).days >= m * 28:
                 ai[name][f"ret_{k}_pct"] = pct(c1, c0)
                 ai[name][f"close_{k}_ago_date"] = d0
+
+
+# --------------------------------------------------------------------------
+# v4.3 additions
+# --------------------------------------------------------------------------
+def settle_prices(t, sessions, bars=None):
+    """Price at the official settlement time on each session date (ISO strings),
+    from 5-minute bars (bar start < settlement time, within the hour before it).
+    Returns {date: price} for the sessions it could price."""
+    h = bars if bars is not None else yf.Ticker(t).history(period="7d", interval="5m",
+                                                           prepost=True, auto_adjust=False)
+    if h is None or len(h) == 0 or "Close" not in h:
+        raise RuntimeError("no intraday bars")
+    h = h.dropna(subset=["Close"])
+    ny = ZoneInfo("America/New_York")
+    idx = pd.DatetimeIndex(h.index)
+    idx = idx.tz_localize(ny) if idx.tz is None else idx.tz_convert(ny)
+    h = h.set_axis(idx)
+    hh, mm = SETTLE_ET[t]
+    res = {}
+    for d in sessions:
+        st = pd.Timestamp(datetime.combine(date.fromisoformat(d), dtime(hh, mm)), tz=ny)
+        win = h[(h.index < st) & (h.index >= st - pd.Timedelta(minutes=60))]
+        if len(win):
+            res[d] = float(win["Close"].iloc[-1])
+    return res
+
+
+def apply_settlement(Y, bars_by_ticker=None):
+    """Replace each commodity's close and previous close with settlement-time prices."""
+    for label, v in (out.get("commodities") or {}).items():
+        t = v.get("ticker")
+        if t not in SETTLE_ET or v.get("stale") or t not in Y:
+            continue
+        try:
+            dates = [d.date().isoformat() for d in Y[t].index]
+            d1 = v["date"]
+            d0 = dates[dates.index(d1) - 1]
+            sp = settle_prices(t, [d0, d1], (bars_by_ticker or {}).get(t))
+            if d0 not in sp or d1 not in sp:
+                raise RuntimeError(f"no bar before settlement on {[d for d in (d0, d1) if d not in sp]}")
+            v["last_trade"] = v["close"]
+            v["close"], v["prev_close"] = r2(sp[d1], 4), r2(sp[d0], 4)
+            v["prev_date"] = d0
+            v["pct_chg"] = pct(v["close"], v["prev_close"])
+            v["basis"] = ("price at the exchange's settlement time (5-minute bar), within cents "
+                          "of the official settlement")
+        except Exception as e:
+            v["basis"] = "last trade when the job ran (settlement-time price unavailable)"
+            warn(f"commodity {label}: settlement-time price unavailable ({e}); last trade used")
+
+
+def _years_back(d, y):
+    try:
+        return d.replace(year=d.year - y)
+    except ValueError:          # 29 Feb
+        return d.replace(year=d.year - y, day=28)
+
+
+def update_pe_long(hist, fetch=None):
+    """Ten-year daily P/E store for VALUATION_INDICES in PE_LONG_FILE: keeps every
+    session already held, takes this run's india.history, backfills older weekdays
+    from NSE's archive (PE_LONG_BACKFILL per run). Returns the store."""
+    fetch = fetch or ind_close
+    try:
+        with open(PE_LONG_FILE, encoding="utf-8") as fh:
+            old = json.load(fh)
+    except Exception:
+        old = {}
+    end_d = date.fromisoformat(hist["dates"][-1])
+    start = _years_back(end_d, PE_LONG_YEARS)
+    s_iso = start.isoformat()
+    def at(series, i):
+        return series[i] if i < len(series) else None
+
+    rows = {}
+    ope, hpe = old.get("pe") or {}, hist.get("pe") or {}
+    for i, d in enumerate(old.get("dates") or []):
+        if d >= s_iso:
+            rows[d] = {n: at(ope.get(n) or [], i) for n in VALUATION_INDICES}
+    for i, d in enumerate(hist.get("dates") or []):
+        if d >= s_iso:   # this run's history wins for the dates it holds
+            rows[d] = {n: at(hpe.get(n) or [], i) for n in VALUATION_INDICES}
+    holidays = {d for d in set(old.get("holidays") or []) | set(hist.get("holidays") or []) if d >= s_iso}
+    want = [d for d in _weekdays(start, end_d) if d not in rows and d not in holidays]
+    todo = [date.fromisoformat(d) for d in want[:PE_LONG_BACKFILL]]
+    fetched = failed = 0
+
+    def one(day):
+        try:
+            return day, fetch(day), None
+        except NotFound:
+            return day, None, "404"
+        except Exception as e:
+            return day, None, type(e).__name__
+
+    if todo:
+        log(f"pe_long: backfilling {len(todo)} of {len(want)} missing NSE sessions")
+        with ThreadPoolExecutor(6) as ex:
+            for day, r, e in ex.map(one, todo):
+                if r:
+                    rows[day.isoformat()] = {n: num(r.get(n.lower(), {}).get("P/E"))
+                                             for n in VALUATION_INDICES}
+                    fetched += 1
+                elif e == "404":
+                    holidays.add(day.isoformat())
+                else:
+                    failed += 1
+    if failed:
+        warn(f"pe_long: {failed} NSE archive file(s) could not be fetched; retried next run")
+    dates = sorted(rows)
+    missing = [d for d in _weekdays(start, end_d) if d not in rows and d not in holidays]
+    store = {"dates": dates, "pe": {n: [rows[d].get(n) for d in dates] for n in VALUATION_INDICES},
+             "holidays": sorted(holidays), "window_start": s_iso, "missing_sessions": len(missing),
+             "backfilled_this_run": fetched,
+             "source": "NSE ind_close_all daily files (P/E column), ten years"}
+    write_atomic(store, PE_LONG_FILE)
+    return store
+
+
+def long_medians(store, end_d):
+    """5- and 10-year medians of the daily NSE P/E; published only when the series
+    starts by the window start and covers PE_LONG_MIN_COVER of its sessions."""
+    res = {}
+    hol = set(store.get("holidays") or [])
+    for n in VALUATION_INDICES:
+        pe = (store.get("pe") or {}).get(n) or []
+        pairs = [(d, v) for d, v in zip(store.get("dates") or [], pe) if v is not None]
+        first = pairs[0][0] if pairs else None
+        r = {}
+        for yrs in (5, 10):
+            ws = _years_back(end_d, yrs)
+            vals = [v for d, v in pairs if ws.isoformat() < d <= end_d.isoformat()]
+            expected = len([d for d in _weekdays(ws, end_d) if d not in hol])
+            complete = (first is not None and first <= (ws + timedelta(days=10)).isoformat()
+                        and expected > 0 and len(vals) >= PE_LONG_MIN_COVER * expected)
+            r[f"pe_{yrs}y_median"] = r2(statistics.median(vals)) if complete and vals else None
+            r[f"pe_{yrs}y_complete"] = bool(complete)
+            r[f"pe_{yrs}y_sessions"] = len(vals)
+        r["pe_long_first"] = first
+        res[n] = r
+    return res
+
+
+def mark_carried_rows(rows, series, cols, tail=5):
+    """For the last `tail` rows of a daily table, list values that were carried from
+    an earlier day: the market had no close for that date, or repeated yesterday's."""
+    carried = []
+    for i in range(max(1, len(rows) - tail), len(rows)):
+        d = rows[i][0]
+        for j, name in enumerate(cols, start=1):
+            own = series[name]
+            if date.fromisoformat(d) not in own:
+                have = max((k for k in own if k.isoformat() < d), default=None)
+                carried.append({"date": d, "item": name, "value_from": have.isoformat() if have else None,
+                                "reason": "no close for this date in the feed (holiday or feed lag); "
+                                          "previous close carried"})
+            elif rows[i - 1][j] and abs(rows[i][j] / rows[i - 1][j] - 1) < REPEAT_TOL:
+                carried.append({"date": d, "item": name, "value_from": rows[i - 1][0],
+                                "reason": "close repeats the previous session's"})
+    return carried
+
+
+def build_needs_fallback():
+    """v4.3. Everything the brief should take from a dated closing report instead."""
+    nf = []
+    for sec in ("global_indices", "fx", "commodities"):
+        for k, v in (out.get(sec) or {}).items():
+            if isinstance(v, dict) and v.get("stale"):
+                nf.append({"section": sec, "item": k, "ticker": v.get("ticker"), "date": v.get("date"),
+                           "reason": v.get("stale_reason") or "carried from the previous run"})
+    for c in (out.get("spinr_history") or {}).get("carried") or []:
+        nf.append({"section": "spinr_history", **c})
+    rd = out.get("relative_daily") or {}
+    for k, d in (rd.get("carried_last") or {}).items():
+        nf.append({"section": "relative_daily", "item": k, "date": (rd.get("d") or [None])[-1],
+                   "value_from": d, "reason": "no close for the latest date; previous close carried"})
+    ind = out.get("india") or {}
+    if ind.get("stale"):
+        nf.append({"section": "india", "item": "NSE session", "date": ind.get("session"),
+                   "reason": ind.get("stale_reason") or "NSE unreachable"})
+    seen, res = set(), []
+    for x in nf:
+        key = (x["section"], x["item"], x.get("date"))
+        if key not in seen:
+            seen.add(key)
+            res.append(x)
+    return res
 
 
 # --------------------------------------------------------------------------
@@ -1238,6 +1492,20 @@ def main():
                 old_h = (PREV.get("india") or {}).get("history")
                 if old_h:
                     india["history"] = {**old_h, "stale": True}
+            # v4.3: 5- and 10-year P/E medians from the ten-year NSE store
+            try:
+                if india.get("history", {}).get("dates") and india.get("valuation"):
+                    store = update_pe_long(india["history"])
+                    lm = long_medians(store, date.fromisoformat(india["history"]["dates"][-1]))
+                    for n, r in lm.items():
+                        if n in india["valuation"]:
+                            india["valuation"][n].update(r)
+                    india["pe_long"] = {"file": PE_LONG_FILE, "first": (store["dates"] or [None])[0],
+                                        "sessions": len(store["dates"]),
+                                        "missing_sessions": store["missing_sessions"],
+                                        "backfilled_this_run": store["backfilled_this_run"]}
+            except Exception as e:
+                err("pe_long (5- and 10-year P/E medians)", e)
         try:
             india.update(f_api.result())
         except Exception as e:
@@ -1320,6 +1588,7 @@ def main():
         if "JPY/INR" in out["fx"]:
             out["fx"]["JPY/INR"]["note"] = "per 1 yen; multiply by 100 for the brief's per-100 tile"
         out["commodities"] = build("commodity", COMMODITIES, Y, last_two, "commodity")
+        apply_settlement(Y)   # v4.3: settlement-time prices, not the price when the job ran
 
         # ---- India VIX 52-week stats ----
         try:
@@ -1392,7 +1661,10 @@ def main():
                 raise RuntimeError(f"only {len(rows)} rows")
             out["spinr_history"] = {"columns": ["date", "sp500", "sensex", "usdinr"],
                                     "source": "Yahoo Finance daily closes (^GSPC, ^BSESN, INR=X)",
-                                    "rows": rows}
+                                    "rows": rows,
+                                    # v4.3: carried values in the last rows, for the brief to replace
+                                    "carried": mark_carried_rows(rows, {"sp500": s, "sensex": x, "usdinr": r},
+                                                                 ["sp500", "sensex", "usdinr"])}
         except Exception as e:
             err("spinr_history", e)
 
@@ -1436,7 +1708,16 @@ def main():
         if not out.get(sec):
             carry_section(sec, "source failed this run")
 
+    # v4.3: corporate actions in force and the list of values the brief must replace
+    out["corporate_actions"] = [{"symbol": s, "ex_date": ex, "factor": k, "what": what,
+                                 "applied": ex <= ((out.get("india") or {}).get("session") or "")}
+                                for s, acts in CORP_ACTIONS.items() for ex, k, what in acts]
+    out["needs_fallback"] = build_needs_fallback()
+    if out["needs_fallback"]:
+        warn(f"needs_fallback: {len(out['needs_fallback'])} value(s) to take from closing reports")
+
     out["health"] = summarize()
+    out["health"]["needs_fallback"] = len(out["needs_fallback"])
     # put health first so it is the first thing anyone reading the file sees
     ordered = {"generated_at_ist": out["generated_at_ist"], "health": out["health"]}
     ordered.update({k: v for k, v in out.items() if k not in ordered})
