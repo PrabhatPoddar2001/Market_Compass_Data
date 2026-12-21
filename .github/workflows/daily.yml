@@ -22,6 +22,10 @@ on:
         description: "Max NSE archive days to backfill into india.history this run (600 fills ~25 months in one go)"
         type: string
         default: "600"
+      pe_backfill:
+        description: "Max NSE archive days to backfill into pe_long.json this run (3000 fills ten years in one go)"
+        type: string
+        default: "3000"
 
 permissions:
   contents: write             # lets the job save data.json back to the repository
@@ -39,6 +43,8 @@ jobs:
       PYTHONUNBUFFERED: "1"
       # scheduled runs top up at most 120 missing history days; a manual run can do more
       HISTORY_BACKFILL: ${{ github.event.inputs.backfill || '120' }}
+      # v4.3: ten-year NSE P/E store; scheduled runs add up to 250 old sessions each
+      PE_LONG_BACKFILL: ${{ github.event.inputs.pe_backfill || '250' }}
       # optional: a free BLS API key (Settings > Secrets > Actions > BLS_API_KEY)
       # raises the BLS daily limit; the script works without it
       BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
@@ -62,16 +68,19 @@ jobs:
             python fetch.py
           fi
 
-      - name: Save data.json
+      - name: Save data.json and pe_long.json
         run: |
           git config user.name  "market-data-bot"
           git config user.email "market-data-bot@users.noreply.github.com"
           cp data.json /tmp/data.json
+          if [ -f pe_long.json ]; then cp pe_long.json /tmp/pe_long.json; fi
           for i in 1 2 3; do
             git fetch origin main
             git checkout -B main origin/main
             cp /tmp/data.json data.json
+            if [ -f /tmp/pe_long.json ]; then cp /tmp/pe_long.json pe_long.json; fi
             git add data.json
+            if [ -f pe_long.json ]; then git add pe_long.json; fi
             if git diff --cached --quiet; then echo "No changes"; break; fi
             git commit -m "Market data $(date +%F) $(date +%H:%M) IST"
             if git push origin main; then break; fi
