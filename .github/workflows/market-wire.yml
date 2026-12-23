@@ -1,0 +1,43 @@
+name: Market Wire app
+
+# Builds the phone app and puts it on GitHub Pages. Separate from "Daily market data": it only
+# reads the market-wire folder and never changes a file in this repository.
+on:
+  schedule:                     # GitHub often starts these some minutes late
+    - cron: '13,43 3-10 * * 1-5'   # every 30 minutes, 08:43 to 16:13 IST, Mon-Fri
+    - cron: '23 11-18 * * 1-5'     # hourly, 16:53 to 23:53 IST, Mon-Fri
+    - cron: '23 3,9,15 * * 0,6'    # three times a day at the weekend
+  push:
+    branches: [main]
+    paths: ['market-wire/**', '.github/workflows/market-wire.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: market-wire-pages
+  cancel-in-progress: false
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Collect headlines and prices
+        run: |
+          cp -r market-wire/site _site
+          python3 market-wire/collect.py _site/news.json "${{ steps.pages.outputs.base_url }}/news.json"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
