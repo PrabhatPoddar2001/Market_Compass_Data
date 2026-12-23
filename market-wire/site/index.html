@@ -272,7 +272,9 @@ function join(){L=A?JSON.parse(JSON.stringify(A)):{};const at=k=>+utc(A?.upd?.[k
   const m=new Date(t+IST),mins=m.getUTCHours()*60+m.getUTCMinutes();(L.moves??={})[k]={p:x.p,lv:old.lv?x.v:null,w:dy(t)+(k==="india"?(mins>=930?" close":", "+hm(t)):"")};
   if((k==="india"||k==="us"||k==="europe")&&(day(t)!==day(said)||Math.sign(x.p)!==Math.sign(old.p))){const w="From "+dy(said)+", "+hm(said)+": ";(L.heads??={})[k]=w+(L.heads?.[k]||D.heads[k])}}
  const st=(k,v)=>{(L.stats??={})[k]={v,w:""}},fresh=k=>N?.px?.[k]&&ok(N.px[k].t)&&(+utc(N.px[k].t)>at("India")||!A?.stats?.[k]);
- if(fresh("sensex"))st("sensex",N.px.sensex.p);for(const k of["inr","brent"])if(fresh(k))st(k,N.px[k].v)}
+ const said=A?.moves?.india?.w?.match(/^\d+ \w+/)?.[0],now=L.moves?.india?.w?.match(/^\d+ \w+/)?.[0];
+ if(said&&now&&said!==now)for(const k of["sensex","mid","small"]){const x=L.stats?.[k];if(x)x.w=said}
+ if(fresh("sensex")&&num(N.px.sensex.p))st("sensex",N.px.sensex.p);for(const k of["inr","brent"])if(fresh(k))st(k,N.px[k].v)}
 const get=async f=>{const r=await fetch(f+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});if(!r.ok)throw Error(f+" "+r.status);return[await r.json(),r.headers.get("x-saved")==="1"]};
 let last=0;
 async function pull(tap){if(busy)return;busy=true;last=Date.now();const b=$("go");if(tap){b.disabled=true;stamp("Checking")}

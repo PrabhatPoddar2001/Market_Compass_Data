@@ -3,7 +3,7 @@ Runs on GitHub for free, with Python's own library alone. A source that fails is
 headlines are kept for two days. Only the headline, its source and its link are stored."""
 import email.utils, html, json, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MarketWire/1.0; personal news reader)"}
 NOW = time.time()
@@ -82,13 +82,42 @@ def read(raw, source, fixed):
     return out
 
 
-def price(symbol, low, high):
-    u = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol) + "?range=1d&interval=1d"
-    m = json.loads(get(u))["chart"]["result"][0]["meta"]
-    v, p, t = m["regularMarketPrice"], m.get("chartPreviousClose") or m.get("previousClose"), m["regularMarketTime"]
-    if not (low < v < high and p and abs(v / p - 1) < 0.25):
-        raise ValueError(f"odd price {v} against {p}")
-    return {"v": round(v, 2), "p": round((v / p - 1) * 100, 2), "t": datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+def nse():
+    """NSE's own Nifty closes and holidays, from the daily job's data.json in this repository."""
+    try:
+        h = json.load(open("data.json", encoding="utf-8"))["india"]["history"]
+        return dict(zip(h["dates"], h["close"]["Nifty 50"])), set(h.get("holidays", []))
+    except Exception as e:
+        print("no NSE closes:", e)
+        return {}, set()
+
+
+def before(day, holidays):
+    d = datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)
+    while d.weekday() > 4 or d.strftime("%Y-%m-%d") in holidays:
+        d -= timedelta(days=1)
+    return d.strftime("%Y-%m-%d")
+
+
+def price(symbol, low, high, closes, holidays):
+    """The latest price, and its move from the close of the session before. Yahoo's "previous close" can be
+    days old, so the move comes from daily closes, and is left out when the session before is missing."""
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol) + "?range=10d&interval=1d"
+    r = json.loads(get(u))["chart"]["result"][0]
+    m = r["meta"]
+    v, t, off = m["regularMarketPrice"], m["regularMarketTime"], m.get("gmtoffset", 0)
+    if not low < v < high:
+        raise ValueError(f"odd price {v}")
+    date = lambda x: datetime.fromtimestamp(x + off, timezone.utc).strftime("%Y-%m-%d")
+    bars = {date(x): c for x, c in zip(r.get("timestamp", []), r["indicators"]["quote"][0]["close"]) if c}
+    want = before(date(t), holidays)
+    p = closes.get(want) or bars.get(want)
+    out = {"v": round(v, 2), "t": datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if p and abs(v / p - 1) < 0.25:
+        out.update(p=round((v / p - 1) * 100, 2), from_close=round(p, 2), from_date=want)
+    else:
+        print("no close for", symbol, want, "- have", list(bars)[-4:])
+    return out
 
 
 def main(path, earlier=None):
@@ -116,9 +145,10 @@ def main(path, earlier=None):
             seen.add(k)
             out.append(i)
     px = dict(old.get("px", {}))
+    closes, holidays = nse()
     for k, a in PRICES.items():
         try:
-            px[k] = price(*a)
+            px[k] = price(*a, closes if k == "india" else {}, holidays if k in ("india", "sensex", "inr") else set())
         except Exception as e:
             print("no price", k, "-", type(e).__name__, e)
     stamp = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
