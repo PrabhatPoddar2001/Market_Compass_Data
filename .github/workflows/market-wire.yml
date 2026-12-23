@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -41,3 +41,10 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deploy
+        continue-on-error: true
+      - name: Wait before a second try      # GitHub sometimes cannot see the upload at once
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - uses: actions/deploy-pages@v4
+        id: again
+        if: steps.deploy.outcome == 'failure'
