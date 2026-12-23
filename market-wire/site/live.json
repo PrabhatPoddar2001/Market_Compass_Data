@@ -1,9 +1,9 @@
 {
- "at": "2026-12-23T10:14:03Z",
+ "at": "2026-12-23T10:48:28Z",
  "heads": {
   "asia": "Chip-curb fears hit Taiwan and Japan; Hong Kong tech rallies",
   "europe": "Europe stocks extend rally as banks, defence rise; oil eases",
-  "india": "Nifty rebounds to 25,526 as oil falls from $93; IT lags",
+  "india": "Nifty recovers to 25,526 as Brent falls 3.4%; IT lags",
   "us": "Nasdaq falls 1.1% as chip export curbs hit semiconductors"
  },
  "moves": {
@@ -55,24 +55,18 @@
  },
  "sectors": {
   "india": {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "v": {
-    "com": -2.4,
-    "cons": -0.46,
-    "en": -0.49,
-    "fin": -0.66,
-    "hc": 0.75,
-    "mat": -0.28,
-    "re": -0.5,
-    "stap": -0.55,
-    "tech": 0.09
+    "cons": 1,
+    "re": 1,
+    "tech": -1.3
    }
   }
  },
  "stats": {
   "brent": {
-   "v": 91.18,
-   "w": "23 Dec, 08:20"
+   "v": 90.8,
+   "w": "23 Dec"
   },
   "fii": {
    "v": -2534,
@@ -82,48 +76,114 @@
    "v": 92.91
   },
   "mid": {
-   "v": -0.01
+   "v": 0.3
   },
   "sensex": {
-   "v": 0.32
+   "v": 0.16
   },
   "small": {
-   "v": 1.05
+   "v": 1.2
   }
  },
  "stories": [
   {
+   "c": "Sectors",
+   "h": "Realty and auto shares lead with gains near 1%",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-23T10:44:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/market-wrap-dec-23-nifty-50-ends-at-25-526-sensex-closes-130-points-higher-cipla-eternal-lead-top-gainers/article-205548/",
+   "what": "Nifty Realty and Nifty Auto each rose about 1%. PSU banks gained 0.9%. Defence and consumer durables slipped 0.3%.",
+   "who": "Helps property firms, carmakers and state banks",
+   "why": "Lower oil supports car demand and eases worry about loan rates."
+  },
+  {
    "c": "Economy",
-   "h": "Indian shares rebound as oil eases and smallcaps jump",
+   "h": "Indian shares recover late as Brent falls 3.4%",
    "r": "India",
-   "s": "Business Standard",
-   "t": "2026-12-23T10:11:00Z",
-   "u": "https://www.business-standard.com/markets/news/stock-market-live-december-23-nse-bse-sensex-today-nifty50-gift-nifty-sagar-defence-engineering-ipo-today-126122300081_1.html",
-   "what": "Sensex rose 266 points and Nifty closed at 25,526. The Nifty Smallcap 100 gained 1.05% while the Midcap 100 was flat.",
-   "who": "Helps property firms, banks and smallcaps",
-   "why": "Cheaper oil eases pressure on inflation, the import bill and company costs."
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:29:00Z",
+   "u": "https://www.marketscreener.com/news/indian-shares-inch-higher-as-oil-retreat-spurs-reversal-of-intraday-losses-ce7959dadd81f02c",
+   "what": "Nifty rose 0.24% to 25,526 and Sensex 0.16% to 82,965.33. Both were down about 0.5% earlier.",
+   "who": "Helps fuel users such as airlines and paint makers",
+   "why": "Cheaper oil lowers the import bill and eases pressure on inflation and costs."
   },
   {
    "c": "Sectors",
-   "h": "Technology is the weakest Indian sector",
+   "h": "IT falls 1.3% while 13 of 16 sectors rise",
    "r": "India",
-   "s": "IndustryWired",
-   "t": "2026-12-23T10:11:00Z",
-   "u": "https://industrywired.com/stock-market/closing-bell-sensex-recovers-nifty-trades-near-25500-12939834",
-   "what": "Nifty IT was down 1.37% to 32,322 at 2:31 pm. Tech Mahindra fell 2.72%.",
-   "who": "Hurts Tech Mahindra and other IT exporters",
-   "why": "The report gives no profit reason; lower prices mean lower valuations."
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:28:30Z",
+   "u": "https://www.marketscreener.com/news/indian-shares-inch-higher-as-oil-retreat-spurs-reversal-of-intraday-losses-ce7959dadd81f02c",
+   "what": "The IT index lost 1.3% after gaining about 1.5% in three sessions. Smallcaps rose 1.2% and midcaps 0.3%.",
+   "who": "Hurts large IT exporters",
+   "why": "The gain was broad, but the large IT companies held the Nifty back."
   },
   {
-   "c": "Sectors",
-   "h": "Banks, property and consumer staples lead the recovery",
+   "c": "Economy",
+   "h": "December takes back part of November's big rally",
    "r": "India",
-   "s": "IndustryWired",
-   "t": "2026-12-23T10:11:00Z",
-   "u": "https://industrywired.com/stock-market/closing-bell-sensex-recovers-nifty-trades-near-25500-12939834",
-   "what": "At 2:31 pm Bank Nifty was up 0.40%, PSU banks 0.76%, realty 0.67% and FMCG 0.50%.",
-   "who": "Helps state banks, property and FMCG shares",
-   "why": "Banks carry a large index weight, so their gains lift the whole market."
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:28:00Z",
+   "u": "https://www.marketscreener.com/news/indian-shares-inch-higher-as-oil-retreat-spurs-reversal-of-intraday-losses-ce7959dadd81f02c",
+   "what": "Nifty and Sensex are down about 2.4% this month. November was their best month in more than six years.",
+   "who": "Hurts investors who bought at November's highs",
+   "why": "Emkay Global says further gains must come from earnings and calmer oil and trade."
+  },
+  {
+   "c": "Companies",
+   "h": "Eternal and Hindustan Unilever lead the Sensex gainers",
+   "r": "India",
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:27:30Z",
+   "u": "https://www.marketscreener.com/news/india-stocks-rupee-swaps-call-at-3-40-p-m-ist-ce7959dadd81f024",
+   "what": "Eternal rose 3.15%, Hindustan Unilever 1.70%, Asian Paints 1.21% and Titan 0.83%.",
+   "who": "Helps large consumer companies",
+   "why": "Gains in consumer companies offset the fall in IT shares."
+  },
+  {
+   "c": "Companies",
+   "h": "Tech Mahindra and Bajaj Finance fall most on the Sensex",
+   "r": "India",
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:27:00Z",
+   "u": "https://www.marketscreener.com/news/india-stocks-rupee-swaps-call-at-3-40-p-m-ist-ce7959dadd81f024",
+   "what": "Tech Mahindra fell 2.80%, Bajaj Finance 1.59%, TCS 1.30%, Maruti Suzuki 1.28% and HCL Technologies 1.25%.",
+   "who": "Hurts IT companies, Bajaj Finance and Maruti",
+   "why": "Three of the five weakest shares were IT companies."
+  },
+  {
+   "c": "Companies",
+   "h": "Shalimar Paints wins export orders worth €10.62 million",
+   "r": "India",
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:26:30Z",
+   "u": "https://www.marketscreener.com/news/indian-shares-inch-higher-as-oil-retreat-spurs-reversal-of-intraday-losses-ce7959dadd81f02c",
+   "what": "Its units will complete the orders by March 2027. The shares rose 3.7%, after a 19.5% fall on Tuesday.",
+   "who": "Helps Shalimar Paints",
+   "why": "The orders add to export sales in the coming quarters."
+  },
+  {
+   "c": "Companies",
+   "h": "Poly Medicure rises as Motilal Oswal starts coverage",
+   "r": "India",
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T10:26:00Z",
+   "u": "https://www.marketscreener.com/news/indian-shares-inch-higher-as-oil-retreat-spurs-reversal-of-intraday-losses-ce7959dadd81f02c",
+   "what": "The shares rose 3.8% after the broker began coverage with a buy rating.",
+   "who": "Helps Poly Medicure",
+   "why": "A new broker report can bring more investor attention to the valuation."
+  },
+  {
+   "c": "Economy",
+   "h": "Wall Street waits for inflation and growth data",
+   "r": "US",
+   "s": "Yahoo Finance",
+   "t": "2026-12-23T09:06:00Z",
+   "u": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+   "what": "Forecasts are core PCE inflation of 3.3% and growth of 4.3% for the third quarter. S&P 500 futures were little changed.",
+   "who": "Hurts rate-sensitive shares if inflation is high",
+   "why": "High inflation would support higher rates, which weigh on valuations."
   },
   {
    "c": "Sectors",
@@ -168,6 +228,28 @@
    "what": "Oil fell after President Trump said there were no immediate plans on Iran, and U.S. crude stockpiles rose, pressuring prices.",
    "who": "Helps airlines and fuel-heavy industry; hurts oil producers' price outlook.",
    "why": "Lower energy costs ease input-cost pressure for airlines and energy-intensive industries."
+  },
+  {
+   "c": "Sectors",
+   "h": "India's power generation grew 11% in November",
+   "r": "India",
+   "s": "Business Today",
+   "t": "2026-12-23T07:00:00Z",
+   "u": "https://businesstoday.in/markets/trending-stocks/story/adani-power-iex-tata-power-adani-energy-ntpc-top-power-stocks-to-buy-check-fresh-price-targets-575243-2026-12-23",
+   "what": "Output reached 146.4 billion units. Demand is up 7.4% so far in December, PL Capital says.",
+   "who": "Helps power producers and grid companies",
+   "why": "Higher output supports power sales, but imported coal at $154 a tonne raises costs."
+  },
+  {
+   "c": "Economy",
+   "h": "Rupee slips for a sixth day, near 93 per dollar",
+   "r": "India",
+   "s": "Reuters via MarketScreener",
+   "t": "2026-12-23T06:41:00Z",
+   "u": "https://www.marketscreener.com/news/india-rupee-indian-rupee-slips-but-state-foreign-banks-dollar-offers-cushion-near-93-usd-ce7959dada8cf124",
+   "what": "Companies bought dollars and oil rose. Dollar sales by state-run and foreign banks limited the fall.",
+   "who": "Hurts importers and oil companies; helps exporters",
+   "why": "A weak rupee raises import costs but lifts exporters' income in rupees."
   },
   {
    "c": "Economy",
@@ -247,15 +329,15 @@
    "why": "Fresh long-term money supports loan growth, but at high yields."
   },
   {
-   "c": "Economy",
-   "h": "Rupee hits record low near 92.95 per dollar",
-   "r": "India",
-   "s": "IBTimes India",
+   "c": "Companies",
+   "h": "S&P Global cuts Nvidia's credit rating",
+   "r": "US",
+   "s": "AP via WHIO",
    "t": "2026-12-23T05:30:00Z",
-   "u": "https://www.ibtimes.co.in/rupee-hits-record-low-92-95-against-us-dollar-december-23-what-driving-indian-currencys-fall-909386",
-   "what": "Rupee opened at 92.97 and was at 92.95 per dollar on 23 December. Oil, a firm dollar and foreign selling cited.",
-   "who": "Hurts importers, oil marketing firms and foreign equity holders",
-   "why": "A weaker rupee raises import costs and can erode dollar returns for foreign holders of Indian equities."
+   "u": "https://www.whio.com/news/business/asian-shares-are/UZFLWEGNG442JKO6Z3WVDJVPGM/",
+   "what": "S&P Global cited possible breaches of export controls. Congress is also investigating Nvidia over national security.",
+   "who": "Hurts Nvidia",
+   "why": "A lower rating can raise borrowing costs, and the inquiry adds legal risk."
   },
   {
    "c": "Economy",
@@ -269,15 +351,15 @@
    "why": "Costlier crude pressures India's import bill and the currency, weighing on foreign flows and valuations."
   },
   {
-   "c": "Sectors",
-   "h": "Sensex, Nifty open lower on 23 December; Maruti, HDFC lag",
+   "c": "Economy",
+   "h": "SEBI eases share sale rules for small companies",
    "r": "India",
-   "s": "Zee Business",
-   "t": "2026-12-23T03:55:00Z",
-   "u": "https://www.zeebiz.com/market-news/news-stock-market-today-sensex-falls-250-points-nifty-slips-below-25400-maruti-hdfc-top-losers-407525",
-   "what": "Sensex fell 256 points to 82,575.24 at the open and Nifty fell 93.90 to 25,376.15, after a 25,465.20 close.",
-   "who": "Hurts Maruti, HDFC group stocks and index investors",
-   "why": "Weakness in autos and financials, heavyweight earnings contributors, keeps index earnings expectations under pressure."
+   "s": "MT Newswires via MarketScreener",
+   "t": "2026-12-23T03:45:00Z",
+   "u": "https://www.marketscreener.com/news/india-s-sebi-eases-sme-ipo-rules-removes-foreign-fund-disclosure-requirements-ce7959dadb80f720",
+   "what": "SEBI cut the minimum application for small company IPOs. It also removed some disclosure requirements for foreign funds.",
+   "who": "Helps small companies, brokers and foreign funds",
+   "why": "Easier rules can bring more listings and foreign money."
   },
   {
    "c": "Companies",
@@ -852,21 +934,21 @@
    "why": "A big guidance raise lifts profit forecasts, helped by AI-related revenue of about $27.6B, up 92%."
   }
  ],
- "tIndia": "2026-12-23T10:14:03Z",
+ "tIndia": "2026-12-23T10:48:28Z",
  "today": {
   "china": "Shanghai Composite slipped 0.3% to 3,591.56 on US chip-curb worries. The Hang Seng jumped 2.2% to 22,716.39 as Tencent and Alibaba rallied.",
   "europe": "STOXX 600 rose 0.57% to 654.22 early Wednesday as banks and defence led, lower oil after Trump's Iran remarks helped, and tech rebounded 0.5%.",
-  "india": "Nifty recovered to close at 25,526, up 0.24%, as oil fell from $93 a barrel. Property, banks and FMCG gained and smallcaps rose 1%. Technology fell and the rupee weakened to 92.91.",
+  "india": "Nifty rose 0.24% after falling about 0.5% earlier. Brent fell 3.4% to about $90.8 after Trump said no immediate action on Iran. 13 of 16 sectors rose; IT fell 1.3%.",
   "japan": "Nikkei 225 fell about 1.3% to 60,196.63 as US chip-export curbs hit chip-equipment makers; Tokyo Electron fell 1.9% and Advantest 3%.",
   "kt": "Kospi rose 0.9% to 5,218.12, led by Samsung and SK Hynix. Taiwan's Taiex fell about 3% as TSMC dropped 3.5% on US chip-curb fears.",
   "us": "Tuesday's close snapped a four-day winning streak. New China chip export curbs hit semiconductors, and rising oil prices added inflation and rate worries. Nasdaq fell 1.08%, S&P 500 fell 0.42%."
  },
- "took": 158,
+ "took": 124,
  "upd": {
   "Asia": "2026-12-23T10:14:03Z",
   "Europe": "2026-12-23T10:14:03Z",
-  "India": "2026-12-23T10:14:03Z",
-  "US": "2026-12-23T08:57:28.040Z",
-  "sectors": "2026-12-23T08:57:07.571Z"
+  "India": "2026-12-23T10:48:28Z",
+  "US": "2026-12-23T10:48:28Z",
+  "sectors": "2026-12-23T10:48:28Z"
  }
 }
