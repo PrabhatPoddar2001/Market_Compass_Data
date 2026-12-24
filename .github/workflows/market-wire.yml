@@ -2,9 +2,11 @@ name: Market Wire app
 
 # Builds the phone app and puts it on GitHub Pages. Separate from "Daily market data": it only
 # reads the market-wire folder and never changes a file in this repository.
+# GitHub often skips scheduled starts, so in Indian market hours each run also starts the next one,
+# 15 minutes later (job "next"). The starts below, and every push of new stories, begin or repair that chain.
 on:
-  schedule:                     # GitHub often starts these some minutes late
-    - cron: '13,43 3-10 * * 1-5'   # every 30 minutes, 08:43 to 16:13 IST, Mon-Fri
+  schedule:
+    - cron: '7,37 3-10 * * 1-5'    # 08:37 to 16:07 IST, Mon-Fri
     - cron: '23 11-18 * * 1-5'     # hourly, 16:53 to 23:53 IST, Mon-Fri
     - cron: '23 3,9,15 * * 0,6'    # three times a day at the weekend
   push:
@@ -17,14 +19,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: market-wire-pages
-  cancel-in-progress: false
-
 jobs:
   app:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: market-wire-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
@@ -48,3 +49,26 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: again
         if: steps.deploy.outcome == 'failure'
+
+  next:                            # waits, then starts the next run; only the newest run's wait is kept
+    needs: app
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+    concurrency:
+      group: market-wire-next
+      cancel-in-progress: true
+    steps:
+      - name: Wait 15 minutes in market hours, then start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          export TZ=Asia/Kolkata
+          day=$(date +%u); now=$((10#$(date +%H) * 60 + 10#$(date +%M)))
+          # 08:30 to 15:50 IST, Mon-Fri: the last run is then after the 15:30 close
+          if [ "$day" -gt 5 ] || [ "$now" -lt 510 ] || [ "$now" -gt 950 ]; then echo "Outside market hours"; exit 0; fi
+          sleep 840
+          gh workflow run market-wire.yml --ref main

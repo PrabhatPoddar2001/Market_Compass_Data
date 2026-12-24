@@ -153,6 +153,7 @@ def main(path, earlier=None):
             print("no price", k, "-", type(e).__name__, e)
     stamp = datetime.fromtimestamp(NOW, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump({"at": stamp if fine else old.get("at", ""), "items": out, "px": px}, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    print("PRICES", json.dumps(px))   # the scheduled story update reads the prices from this line of the log
     print(f"{fine} of {len(FEEDS)} feeds, {len(out)} headlines, {len(px)} prices")
 
 
