@@ -29,7 +29,8 @@ details or credentials.
 ## Commands
 
     pip install -r requirements.txt
-    MC_OUT=/tmp/data.json MC_PE_LONG=/tmp/pe_long.json python fetch.py   # full pull without touching the data files
+    cp data.json pe_long.json /tmp/     # the script builds on the previous files' history
+    MC_OUT=/tmp/data.json MC_PE_LONG=/tmp/pe_long.json python fetch.py   # full pull without touching the repo's data files
     python fetch.py --check                                              # exits 1 if a critical section is stale
 
 A full pull needs network access to the data sources. `--check` reads the existing file only, and
