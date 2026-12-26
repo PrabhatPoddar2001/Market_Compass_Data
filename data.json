@@ -1,10 +1,11 @@
 {
- "generated_at_ist": "2026-12-26 01:35",
+ "generated_at_ist": "2026-12-26 07:13",
  "health": {
   "global_indices": {
-   "status": "partial",
+   "status": "stale",
    "items": 7,
    "stale_items": [
+    "S&P 500",
     "Nikkei 225",
     "KOSPI",
     "TAIEX",
@@ -75,10 +76,10 @@
    "status": "ok",
    "as_of": "2026-11"
   },
-  "us_session_complete": true,
-  "critical_ok": true,
-  "seconds": 175.8,
-  "needs_fallback": 7
+  "us_session_complete": false,
+  "critical_ok": false,
+  "seconds": 176.6,
+  "needs_fallback": 8
  },
  "script_version": 4.3,
  "errors": [
@@ -87,6 +88,8 @@
   "diamonds_ir42100: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
  ],
  "warnings": [
+  "kept newer closes from the previous run: CNY=X 2026-12-24 (this run's feed ended 2026-12-23); EURINR=X 2026-12-24 (this run's feed ended 2026-12-23); EURUSD=X 2026-12-24 (this run's feed ended 2026-12-23); GBPINR=X 2026-12-24 (this run's feed ended 2026-12-23); INR=X 2026-12-24 (this run's feed ended 2026-12-23); JPY=X 2026-12-24 (this run's feed ended 2026-12-23); JPYINR=X 2026-12-24 (this run's feed ended 2026-12-23); KRW=X 2026-12-24 (this run's feed ended 2026-12-23); TWD=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "global_indices S&P 500: last close 2026-12-24, expected 2026-12-25",
   "global_indices Nikkei 225: last close 2026-12-24, expected 2026-12-25",
   "global_indices KOSPI: last close 2026-12-24, expected 2026-12-25",
   "global_indices TAIEX: last close 2026-12-24, expected 2026-12-25",
@@ -97,7 +100,7 @@
   "commodity WTI: settlement-time price unavailable (no bar before settlement on ['2026-12-24']); last trade used",
   "commodity Henry Hub gas: settlement-time price unavailable (no bar before settlement on ['2026-12-24']); last trade used",
   "commodity Soybean oil: settlement-time price unavailable (no bar before settlement on ['2026-12-24']); last trade used",
-  "needs_fallback: 7 value(s) to take from closing reports"
+  "needs_fallback: 8 value(s) to take from closing reports"
  ],
  "india": {
   "session": "2026-12-24",
@@ -14751,7 +14754,9 @@
    "close": 7430.9302,
    "date": "2026-12-24",
    "prev_close": 7378.4399,
-   "pct_chg": 0.71
+   "pct_chg": 0.71,
+   "stale": true,
+   "stale_reason": "last close 2026-12-24, expected 2026-12-25: market holiday or feed lag (no equally credible second source)"
   },
   "Nikkei 225": {
    "ticker": "^N225",
@@ -14810,9 +14815,20 @@
  },
  "us_session": {
   "date": "2026-12-24",
-  "expected": "2026-12-24",
-  "complete": true
+  "expected": "2026-12-25",
+  "complete": false
  },
+ "kept_from_previous_run": [
+  "CNY=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "EURINR=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "EURUSD=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "GBPINR=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "INR=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "JPY=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "JPYINR=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "KRW=X 2026-12-24 (this run's feed ended 2026-12-23)",
+  "TWD=X 2026-12-24 (this run's feed ended 2026-12-23)"
+ ],
  "fx": {
   "USD/INR": {
    "ticker": "INR=X",
@@ -14846,7 +14862,7 @@
    "close": 0.5738,
    "date": "2026-12-24",
    "prev_close": 0.5733,
-   "pct_chg": 0.09,
+   "pct_chg": 0.08,
    "low_52w_close": 0.5535,
    "high_52w_close": 0.6187,
    "note": "per 1 yen; multiply by 100 for the brief's per-100 tile"
@@ -17251,8 +17267,8 @@
    ]
   },
   "Japan": {
-   "usd_tn": 8.27,
-   "as_of": "2026-12-24",
+   "usd_tn": 8.24,
+   "as_of": "2026-12-25",
    "parts": [
     {
      "base": 1392.35,
@@ -17261,9 +17277,9 @@
      "index": "1306.T",
      "index_base": 429.5,
      "index_base_date": "2026-10-08",
-     "index_now": 412.9,
-     "index_date": "2026-12-24",
-     "usd_tn": 8.273
+     "index_now": 411.2,
+     "index_date": "2026-12-25",
+     "usd_tn": 8.239
     }
    ]
   },
@@ -24107,6 +24123,13 @@
   }
  ],
  "needs_fallback": [
+  {
+   "section": "global_indices",
+   "item": "S&P 500",
+   "ticker": "^GSPC",
+   "date": "2026-12-24",
+   "reason": "last close 2026-12-24, expected 2026-12-25: market holiday or feed lag (no equally credible second source)"
+  },
   {
    "section": "global_indices",
    "item": "Nikkei 225",
