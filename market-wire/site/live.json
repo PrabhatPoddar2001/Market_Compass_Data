@@ -1,1 +1,848 @@
-{"at": "2026-12-28T03:14:24Z", "heads": {"asia": "Kospi slips over 1% early Monday on US chip curbs", "europe": "STOXX 600 hits five-week high on US-China truce, lower oil", "india": "Nifty fell 0.96% on US rate fears and costly oil", "us": "US futures dip as Trump lets China chip bill become law"}, "moves": {"china": {"p": -0.73, "lv": null, "w": "25 Dec close"}, "europe": {"p": 0.23, "lv": 658.61, "w": "24 Dec close"}, "india": {"p": -0.96, "lv": 25280.4, "w": "24 Dec close"}, "japan": {"p": -0.61, "lv": null, "w": "25 Dec close"}, "kt": {"p": 0.44, "lv": null, "w": "24 Dec close"}, "qatar": {"lv": null, "p": 0.1, "w": "24 Dec close"}, "saudi": {"lv": null, "p": -0.1, "w": "24 Dec close"}, "uae": {"lv": null, "p": 0.6, "w": "24 Dec close"}, "us": {"p": 0.71, "lv": 7430.93, "w": "24 Dec close"}}, "sectors": {"europe": {"date": "2026-12-23", "v": {"ind": 2, "tech": 0.8}}, "india": {"date": "2026-12-24", "v": {"com": -0.17, "cons": -1.63, "fin": -0.37, "hc": -0.55, "mat": -0.19, "re": -1.94, "stap": -2.09, "tech": -2.38, "ut": -0.42}}, "us": {"date": "2026-12-24", "v": {"ut": -0.25}}}, "stats": {"sensex": {"v": -0.95}, "mid": {"v": -0.94}, "small": {"v": -0.45}, "inr": {"v": 92.93, "w": "27 Dec, 09:00"}, "brent": {"v": 87.94, "w": "25 Dec, 00:13"}, "fii": {"v": -1855, "w": "24 Dec"}}, "stories": [{"r": "India", "c": "Companies", "h": "Axis Bank reports a cyber security incident", "what": "It told exchanges on Sunday that its first review found no impact. Digital banking and payments are working.", "why": "No loss is reported so far, but security costs and customer trust matter.", "who": "Hurts sentiment on private banks", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Sectors", "h": "Cyber incidents spread across Indian banks", "what": "Axis Bank, Bank of India and Karur Vysya Bank all reported incidents. Bank of India paused some online transfers.", "why": "Banks may need to spend more on security, which adds to costs.", "who": "Hurts banks; helps cyber security companies", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "YES Bank board to consider raising funds on Wednesday", "what": "The board meets on 30 December to discuss issuing securities. The amount was not given.", "why": "New capital supports lending but can dilute existing shareholders.", "who": "Helps the bank's lending capacity; may dilute holders", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Dr Reddy's chief executive Erez Israeli will leave", "what": "He steps down at the close of business on 31 March 2027 to pursue outside opportunities.", "why": "A change at the top adds uncertainty about strategy.", "who": "Hurts certainty for Dr Reddy's shareholders", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Olectra unit wins ₹800 crore Bengaluru electric bus order", "what": "It will supply, run and maintain 700 buses under a 12-year contract. Delivery is planned over 20 months.", "why": "The order adds long-term income on top of 8,000 vehicles already ordered.", "who": "Helps Olectra and electric bus suppliers", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Grasim to raise up to ₹1,380 crore from ADB", "what": "Its finance committee approved unsecured bonds for the Asian Development Bank, in one or more parts.", "why": "It gives Grasim funding but adds to its debt.", "who": "Helps Grasim's funding plans", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Ambuja Cements to appeal tax orders above ₹102 crore", "what": "Two GST orders cover tax credits for 2022-23. One seeks ₹68.85 crore of tax plus penalty and interest.", "why": "The cost would hit profit only if the appeals fail.", "who": "Hurts Ambuja Cements if it loses", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Sectors", "h": "ICRA sees cement volumes growing 6-7% this year", "what": "It expects companies to add 30-34 million tonnes of yearly capacity in FY27.", "why": "New supply can limit price rises even when demand grows.", "who": "Helps cement volumes; hurts pricing power", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "PG Electroplast units start making refrigerators and compressors", "what": "The stated yearly capacity is 1.2 million refrigerators and 2 million compressors, at two sites.", "why": "New plants can lift sales as output rises.", "who": "Helps PG Electroplast and local appliance brands", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Kaynes says its new circuit board plant is ready", "what": "The plant is run by its fully owned unit, Kaynes Circuits India. It is ready for production.", "why": "Local boards can add a new source of sales.", "who": "Helps Kaynes and Indian electronics makers", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "India", "c": "Companies", "h": "Amgen leases big Hyderabad office from WeWork India", "what": "The lease covers 3.14 lakh square feet for 31 months. Total rent is ₹464.20 crore.", "why": "It gives WeWork India steady rent from one large client.", "who": "Helps WeWork India and Hyderabad offices", "s": "Upstox", "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/", "t": "2026-12-28T03:11:00Z"}, {"r": "US", "c": "Sectors", "h": "Nasdaq futures fall 0.56% on China chip bill", "what": "S&P 500 futures slipped 0.3% early on Monday. Investors also question heavy AI spending.", "why": "Doubts about AI spending weigh on technology valuations.", "who": "Hurts large technology and AI shares", "s": "Reuters via Yahoo Finance", "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-hesitant-us-bill-curb-010655883.html", "t": "2026-12-28T01:06:00Z"}, {"r": "Asia", "c": "Economy", "h": "Asian shares slip early as chip bill worries investors", "what": "Korea's Kospi fell over 1% and Japan's Nikkei 0.1% early on Monday. The wider Asia-Pacific index lost 0.1%.", "why": "Trade tension can hurt export profits across the region.", "who": "Hurts Asian chip makers and exporters", "s": "Reuters via Yahoo Finance", "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-hesitant-us-bill-curb-010655883.html", "t": "2026-12-28T01:06:00Z"}, {"r": "Asia", "c": "Economy", "h": "Weak yen worries a Bank of Japan board member", "what": "The yen is near 162 per dollar. The member said its moves strongly affect prices at home.", "why": "A weak yen raises import costs and supports rate rises.", "who": "Helps Japanese exporters; hurts importers", "s": "Reuters via Yahoo Finance", "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-hesitant-us-bill-curb-010655883.html", "t": "2026-12-28T01:06:00Z"}, {"r": "US", "c": "Economy", "h": "Fed minutes on Wednesday close a volatile year", "what": "They cover the 8-9 December meeting, when the Fed raised rates. Markets price at least two more rises in 2027.", "why": "Higher rates lower the value put on future profits.", "who": "Hurts highly valued growth shares", "s": "Reuters via Business Recorder", "u": "https://www.brecorder.com/news/40455582/wall-street-week-ahead-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year", "t": "2026-12-28T00:03:00Z"}, {"r": "US", "c": "Economy", "h": "S&P 500 heads for a gain of nearly 8%", "what": "The index is still more than 5% below its 6 October record, with a few sessions left.", "why": "Quarterly results from mid-January will test share prices.", "who": "Helps holders of broad US funds", "s": "Reuters via Business Recorder", "u": "https://www.brecorder.com/news/40455582/wall-street-week-ahead-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year", "t": "2026-12-28T00:03:00Z"}, {"r": "India", "c": "Earnings", "h": "Cyient DLM cuts its growth and margin guidance", "what": "FY27 revenue growth is now seen at 20-25%, down from 25-30%. EBITDA margin guidance falls to 7.5-8% from 9-10%.", "why": "Lower sales growth and thinner margins both reduce expected profit.", "who": "Hurts Cyient DLM shareholders", "s": "NDTV Profit via TheReader", "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d", "t": "2026-12-27T23:30:00Z"}, {"r": "India", "c": "Companies", "h": "Sterlite Technologies wins orders worth about $108 million", "what": "The orders come from an international cloud company. Deliveries run until June 2027.", "why": "The orders add sales from data centre demand.", "who": "Helps Sterlite Technologies and cable makers", "s": "NDTV Profit via TheReader", "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d", "t": "2026-12-27T23:30:00Z"}, {"r": "India", "c": "Companies", "h": "Vedanta Aluminium's buyback record date is 29 December", "what": "It will buy up to 8 crore shares at ₹425 each, worth up to ₹3,400 crore.", "why": "Fewer shares can raise earnings per share, but cash goes down.", "who": "Helps shareholders who take part", "s": "NDTV Profit via TheReader", "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d", "t": "2026-12-27T23:30:00Z"}, {"r": "US", "c": "Sectors", "h": "Trump will let China chip curbs become law unsigned", "what": "He dropped a pledge to sign the bill. It tightens controls on advanced AI chips and chipmaking tools.", "why": "Chip companies could lose sales in China.", "who": "Hurts US chip and chip tool makers", "s": "Reuters via Yahoo Finance", "u": "https://ca.finance.yahoo.com/news/trump-wont-sign-china-ai-230140585.html", "t": "2026-12-27T23:01:00Z"}, {"r": "Asia", "c": "Sectors", "h": "China promises firm countermeasures against US chip curbs", "what": "The bill also covers chip tool exports by US allies. The two sides had just extended their trade truce.", "why": "Any response could disrupt supplies for technology makers.", "who": "Hurts Chinese AI companies and chip tool exporters", "s": "Reuters via Yahoo Finance", "u": "https://ca.finance.yahoo.com/news/trump-wont-sign-china-ai-230140585.html", "t": "2026-12-27T23:01:00Z"}, {"c": "Economy", "h": "Rupee ends week at 93.00 as oil and year-end dollar demand bite", "r": "India", "s": "HDFC Sky", "t": "2026-12-26T00:00:00Z", "u": "https://hdfcsky.com/news/rupee-slides-0-70percent-to-93-00-as-dollar-strength-and-year-end-demand-overwhelm-crude-relief", "what": "Rupee closed the week at 93.00, down 0.70%. It touched a weekly high of 92.24 early, and reserves stand at $702 billion.", "who": "Hurts importers and foreign investors; RBI's defence of 93 limits the slide.", "why": "A weaker rupee raises import costs and can dent foreign investors' dollar returns on Indian equities."}, {"c": "Companies", "h": "Straive files for a ₹3,000 crore share sale", "r": "India", "s": "PTI via Business Standard", "t": "2026-12-25T16:53:12Z", "u": "https://www.business-standard.com/amp/markets/ipo/straive-files-papers-for-3-000-cr-ipo-vertis-infra-trust-seeks-nod-126122500821_1.html", "what": "Owner EQT sells all the shares, so Straive gets no money. Revenue rose 20.3% to ₹3,482.79 crore in FY26.", "who": "Helps the seller, EQT", "why": "The sale sets a market value but adds no cash for growth."}, {"c": "Companies", "h": "Road trust Vertis seeks a public listing", "r": "India", "s": "PTI via Business Standard", "t": "2026-12-25T16:53:12Z", "u": "https://www.business-standard.com/amp/markets/ipo/straive-files-papers-for-3-000-cr-ipo-vertis-infra-trust-seeks-nod-126122500821_1.html", "what": "Holders plan to sell up to 21.48 crore units. The trust has 27 road projects and about ₹27,093 crore of assets.", "who": "Helps existing unit holders who want to sell", "why": "A listing makes the units easier to trade and value."}, {"c": "Economy", "h": "India's share premium over emerging markets widens to 95%", "r": "India", "s": "Business Standard", "t": "2026-12-25T16:39:58Z", "u": "https://www.business-standard.com/amp/markets/news/india-s-premium-over-emerging-market-peers-widens-despite-valuation-dip-126122500601_1.html", "what": "MSCI India trades at 23.1 times earnings, against 11.9 for emerging markets. The premium was 54% a year ago.", "who": "Hurts richly valued Indian shares", "why": "A high premium leaves less room for weak profits."}, {"c": "Economy", "h": "Bank loan growth slows to 19.5% as deposits shrink", "r": "India", "s": "Business Standard", "t": "2026-12-25T14:56:46Z", "u": "https://business-standard.com/amp/industry/banking/bank-credit-growth-slows-to-19-5-in-dec-15-fortnight-deposits-rise-16-2-126122500712_1.html", "what": "Loan growth was 20.3% two weeks earlier. Deposits fell by ₹2.86 trillion in the two weeks to 15 December.", "who": "Hurts banks with few low-cost deposits", "why": "Scarce deposits limit new lending and squeeze bank margins."}, {"c": "Sectors", "h": "Banks pay up to 8.32% for short-term money", "r": "India", "s": "Business Standard", "t": "2026-12-25T14:56:46Z", "u": "https://business-standard.com/amp/industry/banking/bank-credit-growth-slows-to-19-5-in-dec-15-fortnight-deposits-rise-16-2-126122500712_1.html", "what": "They raised ₹88,229 crore through certificates of deposit in two weeks, about 47% more than a year ago.", "who": "Hurts banks that rely on market borrowing", "why": "Dearer funding narrows the gap between lending and borrowing rates."}, {"c": "Economy", "h": "Nominal growth of 11.4% may ease government budgets", "r": "India", "s": "Business Standard", "t": "2026-12-25T12:51:58Z", "u": "https://www.business-standard.com/economy/news/higher-nominal-gdp-growth-may-give-centre-states-fiscal-room-rbi-paper-126122500572_1.html", "what": "That beat the 10% in the Union Budget. The central deficit reached 42.1% of its full-year target by September.", "who": "Helps states with room for capital spending", "why": "Faster nominal growth supports tax income, but subsidies strain the Centre."}, {"c": "Economy", "h": "India's currency reserves slip to $700.87 billion", "r": "India", "s": "Business Standard", "t": "2026-12-25T12:48:50Z", "u": "https://www.business-standard.com/finance/news/india-s-forex-reserves-fall-1-17-billion-to-700-87-billion-rbi-data-126122500570_1.html", "what": "They fell $1.17 billion in the week to 18 December. Gold fell $2.09 billion while foreign currency assets rose $920 million.", "who": "Helps importers and companies with dollar debt", "why": "The fall came from gold; the foreign currency part, used to support the rupee, grew."}, {"c": "Companies", "h": "Tata Power's Mundra plant order extended to 31 May", "r": "India", "s": "Business Standard", "t": "2026-12-25T12:28:00Z", "u": "https://www.business-standard.com/companies/news/govt-extends-special-operating-norms-for-tata-power-s-mundra-till-may-2027-126122500551_1.html", "what": "The 4,150 MW plant was due to leave the special regime on 31 December. It runs on imported coal.", "who": "Helps power supply in five states", "why": "The plant keeps running, but costs move with coal and the rupee."}, {"c": "Sectors", "h": "Banks raise ₹22,000 crore from infrastructure bonds in December", "r": "India", "s": "Business Standard", "t": "2026-12-25T12:23:29Z", "u": "https://business-standard.com/finance/news/banks-return-to-bond-market-as-liquidity-squeeze-pushes-up-funding-costs-126122500545_1.html", "what": "SBI paid 7.86%, Union Bank 7.94% and Indian Bank 7.98%. Another ₹25,000-30,000 crore is expected by mid-February.", "who": "Helps insurers and pension funds; hurts corporate borrowers", "why": "Banks get long-term money, but the extra supply may lift company borrowing costs."}, {"c": "Economy", "h": "Analysts expect the RBI to raise rates further", "r": "India", "s": "Business Today", "t": "2026-12-25T09:37:00Z", "u": "https://www.businesstoday.in/india/story/more-rate-hikes-loom-as-rbi-officials-warn-inflation-is-becoming-entrenched-and-broad-based-575683-2026-12-25", "what": "The repo rate is 6% after 0.75 points of rises since October. Analysts see 6.25% to 6.50% as the peak.", "who": "Hurts property, autos and other rate-sensitive companies", "why": "Dearer loans slow borrowing and lower what investors pay for shares."}, {"c": "Economy", "h": "Foreign investors put $17.8 billion into India in November", "r": "India", "s": "Business Today", "t": "2026-12-25T09:37:00Z", "u": "https://www.businesstoday.in/india/story/more-rate-hikes-loom-as-rbi-officials-warn-inflation-is-becoming-entrenched-and-broad-based-575683-2026-12-25", "what": "The money went into shares and bonds. Financial, auto and telecom shares drew the most.", "who": "Helps banks, carmakers and telecom companies", "why": "Foreign buying supports share prices and the rupee."}, {"c": "Sectors", "h": "Anand Mahindra says AI will reshape IT services", "r": "India", "s": "Business Standard", "t": "2026-12-25T08:19:58Z", "u": "https://business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html", "what": "In his New Year letter he said the industry is not disappearing, but old business models will change.", "who": "Helps IT firms that adapt; hurts slow ones", "why": "Profits may shift towards firms that turn AI into working products."}, {"c": "Economy", "h": "Tokyo and Shanghai fall as other markets rest", "r": "Asia", "s": "MLQ.ai", "t": "2026-12-25T06:12:38Z", "u": "https://mlq.ai/news/shenzhen-falls-15-and-nikkei-06-as-china-and-japan-trade-on-christmas/", "what": "The Nikkei lost 0.6% and Shanghai 0.6% in the afternoon. Shenzhen fell 1.5% and ChiNext 1.9%.", "who": "Hurts Chinese growth shares and Tokyo technology", "why": "Falls came in holiday trade, with no single trigger named."}, {"c": "Companies", "h": "SoftBank loses 2.3% and Advantest 2.1% in Tokyo", "r": "Asia", "s": "MLQ.ai", "t": "2026-12-25T06:12:38Z", "u": "https://mlq.ai/news/shenzhen-falls-15-and-nikkei-06-as-china-and-japan-trade-on-christmas/", "what": "Tokyo Electron fell 1.7%. Toyota slipped only 0.1%.", "who": "Hurts Japanese chip-equipment makers", "why": "Chip and technology leaders weighed on the Nikkei."}, {"c": "Sectors", "h": "Oil industry asks to end windfall tax on fuel exports", "r": "India", "s": "PTI via Business Standard", "t": "2026-12-25T06:00:20Z", "u": "https://www.business-standard.com/industry/news/oil-industry-seeks-tax-relief-on-fuel-exports-ahead-of-budget-2027-28-126122500138_1.html", "what": "The industry group made the request before the Budget. The diesel levy is now ₹0.50 a litre, down from ₹55.50 in April.", "who": "Helps refiners that export, if approved", "why": "Removing the levy would lift export margins at refiners."}, {"c": "Sectors", "h": "Shanghai copper gains 1.5% in the week on tight supply", "r": "Asia", "s": "Reuters via Business Recorder", "t": "2026-12-25T05:46:30Z", "u": "https://www.brecorder.com/news/40455286", "what": "The price rose to 92,200 yuan a ton on Friday morning. Exchange stocks fell 36.5% in a week to 8,519 tons.", "who": "Helps copper miners; hurts cable and appliance makers", "why": "Higher prices lift miners' profits and raise costs for manufacturers."}, {"c": "Sectors", "h": "Aluminium in Shanghai falls 2.5% in one morning", "r": "Asia", "s": "Reuters via Business Recorder", "t": "2026-12-25T05:46:30Z", "u": "https://www.brecorder.com/news/40455286", "what": "It dropped to 18,200 yuan a ton, heading for a weekly loss above 4%. Chinese stocks of the metal are building.", "who": "Hurts aluminium producers; helps metal users", "why": "Lower prices cut smelter profits and ease costs for users."}, {"c": "Economy", "h": "Nifty heads for its first yearly fall in 11 years", "r": "India", "s": "Business Today", "t": "2026-12-25T04:54:48Z", "u": "https://www.businesstoday.in/markets/story/nifty-headed-for-first-negative-close-in-11-years-whats-next-575654-2026-12-25", "what": "The index is down about 3.31% in 2026. The West Asia conflict, costly oil and higher bond yields weighed.", "who": "Hurts equity fund savers and oil importers", "why": "Higher yields and oil lower the value placed on future profits."}, {"c": "Sectors", "h": "Oil falls to $88.22 from nearly $94 in two days", "r": "US", "s": "AP via ClickOnDetroit", "t": "2026-12-25T04:34:03Z", "u": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/", "what": "Brent slipped 0.3% on Thursday. It is still above the $72 level before the February attack on Iran.", "who": "Helps airlines and oil importers, hurts oil producers", "why": "Cheaper oil cuts fuel costs but lowers income for producers."}, {"c": "Economy", "h": "US shares finish a second straight winning week", "r": "US", "s": "AP via ClickOnDetroit", "t": "2026-12-25T04:34:03Z", "u": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/", "what": "The S&P 500 is within 5% of its record, after falling nearly 12% below it the week before.", "who": "Helps large US technology shares", "why": "Renewed strength in AI-related shares has steadied valuations."}, {"c": "Companies", "h": "Nvidia gains 0.7% while AMD slips 1.3%", "r": "US", "s": "AP via ClickOnDetroit", "t": "2026-12-25T04:34:03Z", "u": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/", "what": "Broadcom fell 0.3% in Thursday's short session. The wider market rose 0.7%.", "who": "Helps Nvidia, hurts AMD and Broadcom", "why": "Investors are choosing between AI chip makers."}, {"c": "Economy", "h": "Foreign investors sell ₹13,800 crore of shares in the week", "r": "India", "s": "Nation Press", "t": "2026-12-25T04:16:13Z", "u": "https://www.nationpress.com/business/fiis-pull-indian-rupee13800-crore-diis-absorb-97percent", "what": "Monday alone made up ₹9,430 crore. Local institutions bought about ₹13,400 crore and absorbed 97% of the selling.", "who": "Hurts large shares that foreigners own most", "why": "Local buying softens the effect of foreign selling on valuations."}, {"c": "Companies", "h": "Bank of India halts online fund transfers after cyber scare", "r": "India", "s": "Business Standard", "t": "2026-12-25T03:38:00Z", "u": "https://www.business-standard.com/amp/companies/news/boi-halts-fund-transfers-after-cyber-scare-sbi-life-flags-security-event-126122500091_1.html", "what": "Internet banking is unavailable until further notice. The mobile app only shows accounts, and QR payments are suspended.", "who": "Hurts Bank of India and its customers", "why": "A long outage could cost fees and customer trust."}, {"c": "Companies", "h": "SBI Life blocks suspicious traffic on one application", "r": "India", "s": "Business Standard", "t": "2026-12-25T03:38:00Z", "u": "https://www.business-standard.com/amp/companies/news/boi-halts-fund-transfers-after-cyber-scare-sbi-life-flags-security-event-126122500091_1.html", "what": "It saw unusually many requests from a few addresses. Traffic is normal again and operations are unaffected.", "who": "Helps cyber security companies", "why": "No business loss was reported, but security spending may rise."}, {"c": "Economy", "h": "European shares end at their highest since mid-November", "r": "Europe", "s": "Reuters via Business Recorder", "t": "2026-12-25T00:12:00Z", "u": "https://www.brecorder.com/news/40455268/european-shares-scale-five-week-peak-in-christmas-eve-rally", "what": "The STOXX 600 rose 0.2% on Thursday, its best weekly gain in four weeks. The CAC 40 rose 0.3%.", "who": "Helps European exporters and energy users", "why": "The longer US-China truce and cheaper oil ease cost and trade worries."}, {"c": "Sectors", "h": "Move away from AI shares helps Europe beat Wall Street", "r": "Europe", "s": "Reuters via Business Recorder", "t": "2026-12-25T00:12:00Z", "u": "https://www.brecorder.com/news/40455268/european-shares-scale-five-week-peak-in-christmas-eve-rally", "what": "The STOXX 600 is up 11.2% in 2026, against 7.8% for the S&P 500, Reuters reports.", "who": "Helps European shares outside technology", "why": "Investors are paying more for European profits after two years without growth."}, {"c": "Economy", "h": "ECB rate now 2.75%; Greek governor signals pause", "r": "Europe", "s": "Investing.com", "t": "2026-12-25T00:00:00Z", "u": "https://investing.com/analysis/eurusd-analysis-falling-energy-prices-support-euro-recovery-200694238", "what": "The deposit rate rose to 2.75% on Dec 23, the third 2026 hike. Stournaras said the ECB will probably hold at its next meeting.", "who": "Helps rate-sensitive borrowers and equities; hurts euro bulls' rate-gap bets.", "why": "A likely pause would cap borrowing-cost pressure on companies and could ease valuation headwinds."}, {"c": "Earnings", "h": "WhiteFiber falls 11% after a revenue warning", "r": "US", "s": "Motley Fool", "t": "2026-12-24T21:37:02Z", "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/", "what": "The shares lost 11.23%. The company also filed to sell up to $500 million of securities.", "who": "Hurts WhiteFiber holders", "why": "Lower sales and possible new shares both weigh on valuation."}, {"c": "Companies", "h": "Resources Connection jumps 42% on an asset sale", "r": "US", "s": "Motley Fool", "t": "2026-12-24T21:37:02Z", "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/", "what": "The consulting company announced an asset sale worth $74 million.", "who": "Helps Resources Connection shareholders", "why": "The sale turns part of the business into cash."}, {"c": "Companies", "h": "Renault and Stellantis rise in thin Paris trade", "r": "Europe", "s": "Yahoo Finance", "t": "2026-12-24T17:00:00Z", "u": "https://finance.yahoo.com/markets/world-indices/articles/european-stocks-continue-climb-higher-184816177.html", "what": "Renault gained 2.1% and Stellantis 1.5% as France closed modestly higher on Christmas Eve. The STOXX 600 settled up 0.24% at 658.64.", "who": "Helps Renault and Stellantis shareholders; BP and Glencore slipped.", "why": "Gains in carmakers point to improved sentiment, though thin holiday volumes limit how much the moves signal."}, {"c": "Sectors", "h": "Banks and defence lift STOXX 600 to five-week high", "r": "Europe", "s": "QNC News (Reuters-style report)", "t": "2026-12-24T17:00:00Z", "u": "https://qncnews.com/2026/12/24/stoxx-600-ends-at-highest-level-since-november-16-as-european-shares-gain-on-christmas-eve/", "what": "Banks rose 0.4% for a first weekly gain in four weeks. Defence rose 0.3%, led by Rheinmetall up 3.6%. The STOXX 600 is up 11.2% this year.", "who": "Helps banks and defence stocks; AI-linked shares lose relative flows.", "why": "Strong earnings and a rotation away from AI shares support the index's year-to-date valuation re-rating."}, {"c": "Companies", "h": "SK Hynix to put $10 billion into an AI fund", "r": "Asia", "s": "Yahoo Finance", "t": "2026-12-24T15:56:00Z", "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html", "what": "The board approved the 2027 investment in an outside AI and chip fund. Shares were little changed.", "who": "Helps AI and chip start-ups that need money", "why": "Uses a lot of cash whose return is not yet clear."}, {"c": "Companies", "h": "EssilorLuxottica agrees to buy Canada's New Look Vision", "r": "Europe", "s": "Newsquawk", "t": "2026-12-24T10:44:00Z", "u": "https://www.newsquawk.com/headlines/daily-us-opening-news---24th-december-2026", "what": "The eyewear group will take over the Canadian optical chain. Its shares rose 0.4%.", "who": "Helps EssilorLuxottica's retail business", "why": "It adds stores and direct sales in Canada."}, {"c": "Earnings", "h": "Reliance's last quarter: revenue up 27.8%, EBITDA margin slips", "r": "India", "s": "Invezz", "t": "2026-12-24T05:46:00Z", "u": "https://invezz.com/news/2026/12/24/top-4-nifty-50-stocks-to-watch-in-2027-infosys-icici-reliance-jio-financial/", "what": "Last reported quarter revenue rose 27.8% to ₹3,62,268 crore. EBITDA margin fell 60 basis points to 17.2%. Stock is down over 22% in 2026.", "who": "Hurts Reliance shareholders exposed to refining and retail margins", "why": "Sales growth is not reaching margins, as refining and retail competition squeeze profitability and weigh on valuation."}, {"c": "Earnings", "h": "Swara Baby gains 10% more on upbeat quarterly profit", "r": "India", "s": "Reuters via Business Recorder", "t": "2026-12-24T05:26:48Z", "u": "https://www.brecorder.com/news/40455134/indian-shares-subdued-as-us-inflation-data-reinforces-rate-hike-bets", "what": "The shares had already risen 5.7% on Wednesday, after the company reported its results.", "who": "Helps Swara Baby shareholders", "why": "Investors are paying more for its profit growth."}, {"c": "Earnings", "h": "Carnival misses Q4 EPS and guides 2027 below consensus", "r": "US", "s": "stocknews.ai", "t": "2026-12-22T12:00:00Z", "u": "https://stocknews.ai/earnings", "what": "Carnival's fourth-quarter adjusted EPS came in below consensus. Its full-year 2027 adjusted EPS guidance was also below consensus. The stock rose premarket.", "who": "Hurts Carnival earnings estimates; stock reaction was positive premarket", "why": "Below-consensus guidance points to lower 2027 profit forecasts for the cruise operator."}, {"c": "Earnings", "h": "Winnebago posts weaker Q1 and updates fiscal 2027 guidance", "r": "US", "s": "stocknews.ai", "t": "2026-12-22T12:00:00Z", "u": "https://stocknews.ai/earnings", "what": "Winnebago reported lower first-quarter fiscal 2027 revenue and adjusted EPS year over year. It also updated its fiscal 2027 financial guidance.", "who": "Hurts Winnebago and discretionary RV sector earnings", "why": "Falling sales and earnings point to soft demand for recreational vehicles."}], "tIndia": "2026-12-28T03:14:24Z", "today": {"china": "Shanghai fell 0.73% on 25 December while many markets were shut. China has promised firm countermeasures against new US chip curbs.", "europe": "STOXX 600 rose 0.19% to 658.29 in a shortened Christmas Eve session, helped by the US-China trade truce extension and falling oil prices.", "india": "Nifty fell 0.96% on 24 December. Sticky US inflation raised fears of higher US rates, and oil stayed near $90. Technology shares lost 2.38%. The market was shut on 25 December.", "japan": "The Nikkei fell 0.61% on 25 December as Tokyo inflation reached 3.1%. It was 0.1% lower early Monday after news on the US chip bill.", "kt": "The Kospi rose 0.44% on 24 December. It fell over 1% early Monday as a US bill to curb chip sales to China moved closer to law.", "qatar": "Qatar's index rose 0.2% to 10,483. Trump's comment on no immediate Iran action eased some fears.", "saudi": "The index fell 0.5% to 9,839 on shipping threats and Houthi attacks. Aramco lost 0.2% as oil fell over $2.", "uae": "Dubai slipped 0.1% to 6,824, with Emaar Properties down 0.3%. Abu Dhabi fell 0.3%. Attacks on shipping weighed on the mood.", "us": "The S&P 500 rose 0.71% on 24 December as the US-China trade truce was extended. Futures dipped early Monday on the China chip bill."}, "took": 167, "upd": {"Asia": "2026-12-28T03:14:24Z", "Europe": "2026-12-26T08:38:04.107Z", "India": "2026-12-28T03:14:24Z", "US": "2026-12-28T03:14:24Z", "sectors": "2026-12-26T08:37:44.194Z"}}
+{
+ "at": "2026-12-28T07:14:49Z",
+ "heads": {
+  "asia": "Kospi drops 2% as US chip curbs near law",
+  "europe": "STOXX 600 hits five-week high on US-China truce, lower oil",
+  "india": "Nifty nearly flat as bank and auto buying erases early fall",
+  "us": "US futures dip as China chip curbs near law"
+ },
+ "moves": {
+  "china": {
+   "p": -0.17,
+   "lv": null,
+   "w": "28 Dec, 12:24"
+  },
+  "europe": {
+   "lv": 658.61,
+   "p": 0.23,
+   "w": "24 Dec close"
+  },
+  "india": {
+   "p": 0.07,
+   "lv": 25298.8,
+   "w": "28 Dec, 12:39"
+  },
+  "japan": {
+   "p": -0.49,
+   "lv": null,
+   "w": "28 Dec close"
+  },
+  "kt": {
+   "p": -2.05,
+   "lv": null,
+   "w": "28 Dec close"
+  },
+  "qatar": {
+   "lv": null,
+   "p": 0.1,
+   "w": "24 Dec close"
+  },
+  "saudi": {
+   "lv": null,
+   "p": -0.1,
+   "w": "24 Dec close"
+  },
+  "uae": {
+   "lv": null,
+   "p": 0.6,
+   "w": "24 Dec close"
+  },
+  "us": {
+   "lv": 7430.93,
+   "p": 0.71,
+   "w": "24 Dec close"
+  }
+ },
+ "sectors": {
+  "europe": {
+   "date": "2026-12-23",
+   "v": {
+    "ind": 2,
+    "tech": 0.8
+   }
+  },
+  "india": {
+   "date": "2026-12-24",
+   "v": {
+    "com": -0.17,
+    "cons": -1.63,
+    "fin": -0.37,
+    "hc": -0.55,
+    "mat": -0.19,
+    "re": -1.94,
+    "stap": -2.09,
+    "tech": -2.38,
+    "ut": -0.42
+   }
+  },
+  "us": {
+   "date": "2026-12-24",
+   "v": {
+    "ut": -0.25
+   }
+  }
+ },
+ "stats": {
+  "sensex": {
+   "v": 0.06,
+   "w": "28 Dec, 12:24"
+  },
+  "mid": {
+   "v": 0.09,
+   "w": "28 Dec, 11:18"
+  },
+  "small": {
+   "v": -0.61,
+   "w": "28 Dec, 11:18"
+  },
+  "inr": {
+   "v": 93.36,
+   "w": "28 Dec, 12:39"
+  },
+  "brent": {
+   "v": 88.41,
+   "w": "28 Dec, 12:29"
+  },
+  "fii": {
+   "v": -1855,
+   "w": "24 Dec"
+  }
+ },
+ "stories": [
+  {
+   "r": "India",
+   "c": "Companies",
+   "h": "Dr Reddy's leads the Nifty with a 2% gain",
+   "what": "The share was up 2.13% at ₹1,357.80 at noon. The report gave no reason.",
+   "why": "Sun Pharma also rose 1.01%, so drug makers' valuations gained.",
+   "who": "Helps Dr Reddy's and Sun Pharma",
+   "s": "HDFC Sky",
+   "u": "https://hdfcsky.com/news/nifty-50-top-gainers-losers-dr-reddys-gains-2-13percent-ongc-falls-1-36percent-dec-28-2026",
+   "t": "2026-12-28T06:47:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Companies",
+   "h": "ONGC is the Nifty's biggest loser at noon",
+   "what": "ONGC fell 1.36% to ₹213.60. Adani Enterprises lost 0.73%.",
+   "why": "No reason was given. ONGC's profit depends on oil prices.",
+   "who": "Hurts ONGC and Adani Enterprises",
+   "s": "HDFC Sky",
+   "u": "https://hdfcsky.com/news/nifty-50-top-gainers-losers-dr-reddys-gains-2-13percent-ongc-falls-1-36percent-dec-28-2026",
+   "t": "2026-12-28T06:47:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Companies",
+   "h": "Adani Ports and Max Healthcare rise over 1.6%",
+   "what": "Max gained 1.74% to ₹1,114.30 and Adani Ports 1.66% to ₹1,827.10 at noon.",
+   "why": "No reason was given, so this is a price move alone.",
+   "who": "Helps Max Healthcare and Adani Ports",
+   "s": "HDFC Sky",
+   "u": "https://hdfcsky.com/news/nifty-50-top-gainers-losers-dr-reddys-gains-2-13percent-ongc-falls-1-36percent-dec-28-2026",
+   "t": "2026-12-28T06:47:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Sectors",
+   "h": "ICICI Bank gains while Shriram Finance slips",
+   "what": "ICICI Bank rose 0.98% to ₹1,645.90 at noon. Shriram Finance fell 1.22% to ₹861.65.",
+   "why": "Investors are choosing between lenders, not buying all of them.",
+   "who": "Helps ICICI Bank; hurts Shriram Finance",
+   "s": "HDFC Sky",
+   "u": "https://hdfcsky.com/news/nifty-50-top-gainers-losers-dr-reddys-gains-2-13percent-ongc-falls-1-36percent-dec-28-2026",
+   "t": "2026-12-28T06:47:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Economy",
+   "h": "Nifty wipes out its early fall as buyers return",
+   "what": "It touched 25,169.55 early, then reached 25,352.60 by 11:18, up 0.29%. No wider cause was reported.",
+   "why": "Prices steadied, but nothing new was reported on profits.",
+   "who": "Helps large banks and car makers",
+   "s": "DSIJ",
+   "u": "https://insights.dsij.in/dsijarticledetail/nifty-50-turns-green-reclaims-25350-banking-and-auto-stocks-lead-recovery-61233",
+   "t": "2026-12-28T06:00:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Sectors",
+   "h": "Media and metal shares lag while autos lead",
+   "what": "By 11:18 autos rose 0.26% and realty 0.23%. Media fell 1.36% and metals 0.47%.",
+   "why": "Buying is narrow, so sector valuations are moving apart.",
+   "who": "Helps autos and realty; hurts media and metals",
+   "s": "DSIJ",
+   "u": "https://insights.dsij.in/dsijarticledetail/nifty-50-turns-green-reclaims-25350-banking-and-auto-stocks-lead-recovery-61233",
+   "t": "2026-12-28T06:00:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Sectors",
+   "h": "Smallcaps fall even as the Nifty recovers",
+   "what": "The Smallcap 100 was down 0.61% at 11:18, while the Midcap 100 was up 0.09%.",
+   "why": "Weak demand for smaller shares puts pressure on their valuations.",
+   "who": "Hurts smallcap shares",
+   "s": "DSIJ",
+   "u": "https://insights.dsij.in/dsijarticledetail/nifty-50-turns-green-reclaims-25350-banking-and-auto-stocks-lead-recovery-61233",
+   "t": "2026-12-28T06:00:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Economy",
+   "h": "Share sales raise a record ₹1.97 trillion in 2026",
+   "what": "138 companies listed, against 104 in 2025. Another ₹3.56 trillion of offers is planned.",
+   "why": "Large new supply competes for the money that supports valuations.",
+   "who": "Helps exchanges, brokers and bankers",
+   "s": "PTI via Business Standard",
+   "u": "https://www.business-standard.com/markets/ipo/ipo-mobilisation-hits-1-97-trn-in-2026-3-56-trn-in-pipeline-for-2027-126122800245_1.html",
+   "t": "2026-12-28T05:37:42Z"
+  },
+  {
+   "r": "India",
+   "c": "Companies",
+   "h": "Jio Platforms' ₹30,213 crore IPO is India's largest",
+   "what": "It passed Hyundai Motor India's ₹27,870 crore of 2024. NSE raised ₹22,569 crore this year.",
+   "why": "Two offers made about a quarter of mainboard IPO money.",
+   "who": "Helps Reliance Industries' group funding",
+   "s": "PTI via Business Standard",
+   "u": "https://www.business-standard.com/markets/ipo/ipo-mobilisation-hits-1-97-trn-in-2026-3-56-trn-in-pipeline-for-2027-126122800245_1.html",
+   "t": "2026-12-28T05:37:42Z"
+  },
+  {
+   "r": "India",
+   "c": "Companies",
+   "h": "Three IPOs above ₹1,000 crore open on Monday",
+   "what": "Transline Technologies, Shriram Food Industry and Oswal Cables were due to launch offers on 28 December.",
+   "why": "New offers can draw money away from listed shares.",
+   "who": "Helps the three companies raise money",
+   "s": "PTI via Business Standard",
+   "u": "https://www.business-standard.com/markets/ipo/ipo-mobilisation-hits-1-97-trn-in-2026-3-56-trn-in-pipeline-for-2027-126122800245_1.html",
+   "t": "2026-12-28T05:37:42Z"
+  },
+  {
+   "r": "Asia",
+   "c": "Economy",
+   "h": "Hong Kong and Taiwan fall on US chip curbs",
+   "what": "The Hang Seng fell 1% to 22,462 and the Taiex 0.4% early on Monday.",
+   "why": "Less access to advanced chips can slow technology profits.",
+   "who": "Hurts Chinese technology and AI shares",
+   "s": "AP via Daily Sitka Sentinel",
+   "u": "https://sitkasentinel.com/stories/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down,195872",
+   "t": "2026-12-28T05:13:00Z"
+  },
+  {
+   "r": "Asia",
+   "c": "Sectors",
+   "h": "AI shares lead losses in Seoul and Tokyo",
+   "what": "The Kospi was down 1.6% at 5,160 and the Nikkei 0.4% at 60,031 during trade.",
+   "why": "Tighter US rules threaten chip sales to China.",
+   "who": "Hurts chip makers in Korea and Japan",
+   "s": "AP via Daily Sitka Sentinel",
+   "u": "https://sitkasentinel.com/stories/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down,195872",
+   "t": "2026-12-28T05:13:00Z"
+  },
+  {
+   "r": "US",
+   "c": "Economy",
+   "h": "S&P 500 is within 5% of its record",
+   "what": "It had fallen nearly 12% below the high earlier in December. The Dow rose 0.9% on Thursday.",
+   "why": "Renewed demand for AI builders has lifted valuations again.",
+   "who": "Helps US index funds and AI builders",
+   "s": "AP via Daily Sitka Sentinel",
+   "u": "https://sitkasentinel.com/stories/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down,195872",
+   "t": "2026-12-28T05:13:00Z"
+  },
+  {
+   "r": "US",
+   "c": "Sectors",
+   "h": "US crude holds near $81 a barrel",
+   "what": "US oil rose 0.1% to $80.97 and Brent to $88.24. Brent was near $72 before the Iran war.",
+   "why": "Oil well above pre-war levels keeps energy profits high.",
+   "who": "Helps US oil producers; hurts airlines",
+   "s": "AP via Daily Sitka Sentinel",
+   "u": "https://sitkasentinel.com/stories/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down,195872",
+   "t": "2026-12-28T05:13:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Economy",
+   "h": "Rupee slides to 93.10 a dollar in early trade",
+   "what": "It closed at 93.01 on Thursday. A strong dollar, high US yields and weak shares weighed.",
+   "why": "A weak rupee makes imports, above all oil, more costly.",
+   "who": "Helps IT exporters; hurts importers and airlines",
+   "s": "PTI via Business Standard",
+   "u": "https://www.business-standard.com/finance/news/rupee-falls-9-paise-to-93-10-against-us-dollar-during-early-trade-126122800177_1.html",
+   "t": "2026-12-28T04:48:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Sectors",
+   "h": "State banks drop 1.3% early on cyber worries",
+   "what": "Bank of India and Axis Bank reported cyber security incidents. 15 of 16 major sectors fell at the open.",
+   "why": "Security problems can raise costs and shake customer trust.",
+   "who": "Hurts Axis Bank and state-owned banks",
+   "s": "The Week",
+   "u": "https://www.theweek.in/news/biz-tech/2026/12/28/indian-shares-start-final-week-of-2026-on-weak-footing.html",
+   "t": "2026-12-28T04:33:00Z"
+  },
+  {
+   "r": "India",
+   "c": "Economy",
+   "h": "November factory output data is due on Monday",
+   "what": "The numbers come after a week in which the Nifty lost 448 points.",
+   "why": "Output growth shows how strong demand is for company sales.",
+   "who": "Helps industrial shares if output is strong",
+   "s": "The Week",
+   "u": "https://www.theweek.in/news/biz-tech/2026/12/28/indian-shares-start-final-week-of-2026-on-weak-footing.html",
+   "t": "2026-12-28T04:33:00Z"
+  },
+  {
+   "c": "Companies",
+   "h": "Axis Bank reports a cyber security incident",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "It told exchanges on Sunday that its first review found no impact. Digital banking and payments are working.",
+   "who": "Hurts sentiment on private banks",
+   "why": "No loss is reported so far, but security costs and customer trust matter."
+  },
+  {
+   "c": "Sectors",
+   "h": "Cyber incidents spread across Indian banks",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "Axis Bank, Bank of India and Karur Vysya Bank all reported incidents. Bank of India paused some online transfers.",
+   "who": "Hurts banks; helps cyber security companies",
+   "why": "Banks may need to spend more on security, which adds to costs."
+  },
+  {
+   "c": "Companies",
+   "h": "YES Bank board to consider raising funds on Wednesday",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "The board meets on 30 December to discuss issuing securities. The amount was not given.",
+   "who": "Helps the bank's lending capacity; may dilute holders",
+   "why": "New capital supports lending but can dilute existing shareholders."
+  },
+  {
+   "c": "Companies",
+   "h": "Dr Reddy's chief executive Erez Israeli will leave",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "He steps down at the close of business on 31 March 2027 to pursue outside opportunities.",
+   "who": "Hurts certainty for Dr Reddy's shareholders",
+   "why": "A change at the top adds uncertainty about strategy."
+  },
+  {
+   "c": "Companies",
+   "h": "Olectra unit wins ₹800 crore Bengaluru electric bus order",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "It will supply, run and maintain 700 buses under a 12-year contract. Delivery is planned over 20 months.",
+   "who": "Helps Olectra and electric bus suppliers",
+   "why": "The order adds long-term income on top of 8,000 vehicles already ordered."
+  },
+  {
+   "c": "Companies",
+   "h": "Grasim to raise up to ₹1,380 crore from ADB",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "Its finance committee approved unsecured bonds for the Asian Development Bank, in one or more parts.",
+   "who": "Helps Grasim's funding plans",
+   "why": "It gives Grasim funding but adds to its debt."
+  },
+  {
+   "c": "Companies",
+   "h": "Ambuja Cements to appeal tax orders above ₹102 crore",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "Two GST orders cover tax credits for 2022-23. One seeks ₹68.85 crore of tax plus penalty and interest.",
+   "who": "Hurts Ambuja Cements if it loses",
+   "why": "The cost would hit profit only if the appeals fail."
+  },
+  {
+   "c": "Sectors",
+   "h": "ICRA sees cement volumes growing 6-7% this year",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "It expects companies to add 30-34 million tonnes of yearly capacity in FY27.",
+   "who": "Helps cement volumes; hurts pricing power",
+   "why": "New supply can limit price rises even when demand grows."
+  },
+  {
+   "c": "Companies",
+   "h": "PG Electroplast units start making refrigerators and compressors",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "The stated yearly capacity is 1.2 million refrigerators and 2 million compressors, at two sites.",
+   "who": "Helps PG Electroplast and local appliance brands",
+   "why": "New plants can lift sales as output rises."
+  },
+  {
+   "c": "Companies",
+   "h": "Kaynes says its new circuit board plant is ready",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "The plant is run by its fully owned unit, Kaynes Circuits India. It is ready for production.",
+   "who": "Helps Kaynes and Indian electronics makers",
+   "why": "Local boards can add a new source of sales."
+  },
+  {
+   "c": "Companies",
+   "h": "Amgen leases big Hyderabad office from WeWork India",
+   "r": "India",
+   "s": "Upstox",
+   "t": "2026-12-28T03:11:00Z",
+   "u": "https://upstox.com/news/market-news/stocks/stocks-to-watch-dec-28-axis-bank-yes-bank-bo-i-cyient-dlm-olectra-greentech-we-work-india-karur-vysya-bank/article-205654/",
+   "what": "The lease covers 3.14 lakh square feet for 31 months. Total rent is ₹464.20 crore.",
+   "who": "Helps WeWork India and Hyderabad offices",
+   "why": "It gives WeWork India steady rent from one large client."
+  },
+  {
+   "c": "Sectors",
+   "h": "Nasdaq futures fall 0.56% on China chip bill",
+   "r": "US",
+   "s": "Reuters via Yahoo Finance",
+   "t": "2026-12-28T01:06:00Z",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-hesitant-us-bill-curb-010655883.html",
+   "what": "S&P 500 futures slipped 0.3% early on Monday. Investors also question heavy AI spending.",
+   "who": "Hurts large technology and AI shares",
+   "why": "Doubts about AI spending weigh on technology valuations."
+  },
+  {
+   "c": "Economy",
+   "h": "Weak yen worries a Bank of Japan board member",
+   "r": "Asia",
+   "s": "Reuters via Yahoo Finance",
+   "t": "2026-12-28T01:06:00Z",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-hesitant-us-bill-curb-010655883.html",
+   "what": "The yen is near 162 per dollar. The member said its moves strongly affect prices at home.",
+   "who": "Helps Japanese exporters; hurts importers",
+   "why": "A weak yen raises import costs and supports rate rises."
+  },
+  {
+   "c": "Economy",
+   "h": "Fed minutes on Wednesday close a volatile year",
+   "r": "US",
+   "s": "Reuters via Business Recorder",
+   "t": "2026-12-28T00:03:00Z",
+   "u": "https://www.brecorder.com/news/40455582/wall-street-week-ahead-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year",
+   "what": "They cover the 8-9 December meeting, when the Fed raised rates. Markets price at least two more rises in 2027.",
+   "who": "Hurts highly valued growth shares",
+   "why": "Higher rates lower the value put on future profits."
+  },
+  {
+   "c": "Economy",
+   "h": "S&P 500 heads for a gain of nearly 8%",
+   "r": "US",
+   "s": "Reuters via Business Recorder",
+   "t": "2026-12-28T00:03:00Z",
+   "u": "https://www.brecorder.com/news/40455582/wall-street-week-ahead-investors-eye-fed-minutes-to-close-out-volatile-us-stocks-year",
+   "what": "The index is still more than 5% below its 6 October record, with a few sessions left.",
+   "who": "Helps holders of broad US funds",
+   "why": "Quarterly results from mid-January will test share prices."
+  },
+  {
+   "c": "Earnings",
+   "h": "Cyient DLM cuts its growth and margin guidance",
+   "r": "India",
+   "s": "NDTV Profit via TheReader",
+   "t": "2026-12-27T23:30:00Z",
+   "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d",
+   "what": "FY27 revenue growth is now seen at 20-25%, down from 25-30%. EBITDA margin guidance falls to 7.5-8% from 9-10%.",
+   "who": "Hurts Cyient DLM shareholders",
+   "why": "Lower sales growth and thinner margins both reduce expected profit."
+  },
+  {
+   "c": "Companies",
+   "h": "Sterlite Technologies wins orders worth about $108 million",
+   "r": "India",
+   "s": "NDTV Profit via TheReader",
+   "t": "2026-12-27T23:30:00Z",
+   "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d",
+   "what": "The orders come from an international cloud company. Deliveries run until June 2027.",
+   "who": "Helps Sterlite Technologies and cable makers",
+   "why": "The orders add sales from data centre demand."
+  },
+  {
+   "c": "Companies",
+   "h": "Vedanta Aluminium's buyback record date is 29 December",
+   "r": "India",
+   "s": "NDTV Profit via TheReader",
+   "t": "2026-12-27T23:30:00Z",
+   "u": "https://thereader.ai/news/market/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-28-6b31b63aa97eaf4eb31b461d",
+   "what": "It will buy up to 8 crore shares at ₹425 each, worth up to ₹3,400 crore.",
+   "who": "Helps shareholders who take part",
+   "why": "Fewer shares can raise earnings per share, but cash goes down."
+  },
+  {
+   "c": "Sectors",
+   "h": "Trump will let China chip curbs become law unsigned",
+   "r": "US",
+   "s": "Reuters via Yahoo Finance",
+   "t": "2026-12-27T23:01:00Z",
+   "u": "https://ca.finance.yahoo.com/news/trump-wont-sign-china-ai-230140585.html",
+   "what": "He dropped a pledge to sign the bill. It tightens controls on advanced AI chips and chipmaking tools.",
+   "who": "Hurts US chip and chip tool makers",
+   "why": "Chip companies could lose sales in China."
+  },
+  {
+   "c": "Sectors",
+   "h": "China promises firm countermeasures against US chip curbs",
+   "r": "Asia",
+   "s": "Reuters via Yahoo Finance",
+   "t": "2026-12-27T23:01:00Z",
+   "u": "https://ca.finance.yahoo.com/news/trump-wont-sign-china-ai-230140585.html",
+   "what": "The bill also covers chip tool exports by US allies. The two sides had just extended their trade truce.",
+   "who": "Hurts Chinese AI companies and chip tool exporters",
+   "why": "Any response could disrupt supplies for technology makers."
+  },
+  {
+   "c": "Economy",
+   "h": "Rupee ends week at 93.00 as oil and year-end dollar demand bite",
+   "r": "India",
+   "s": "HDFC Sky",
+   "t": "2026-12-26T00:00:00Z",
+   "u": "https://hdfcsky.com/news/rupee-slides-0-70percent-to-93-00-as-dollar-strength-and-year-end-demand-overwhelm-crude-relief",
+   "what": "Rupee closed the week at 93.00, down 0.70%. It touched a weekly high of 92.24 early, and reserves stand at $702 billion.",
+   "who": "Hurts importers and foreign investors; RBI's defence of 93 limits the slide.",
+   "why": "A weaker rupee raises import costs and can dent foreign investors' dollar returns on Indian equities."
+  },
+  {
+   "c": "Companies",
+   "h": "Straive files for a ₹3,000 crore share sale",
+   "r": "India",
+   "s": "PTI via Business Standard",
+   "t": "2026-12-25T16:53:12Z",
+   "u": "https://www.business-standard.com/amp/markets/ipo/straive-files-papers-for-3-000-cr-ipo-vertis-infra-trust-seeks-nod-126122500821_1.html",
+   "what": "Owner EQT sells all the shares, so Straive gets no money. Revenue rose 20.3% to ₹3,482.79 crore in FY26.",
+   "who": "Helps the seller, EQT",
+   "why": "The sale sets a market value but adds no cash for growth."
+  },
+  {
+   "c": "Companies",
+   "h": "Road trust Vertis seeks a public listing",
+   "r": "India",
+   "s": "PTI via Business Standard",
+   "t": "2026-12-25T16:53:12Z",
+   "u": "https://www.business-standard.com/amp/markets/ipo/straive-files-papers-for-3-000-cr-ipo-vertis-infra-trust-seeks-nod-126122500821_1.html",
+   "what": "Holders plan to sell up to 21.48 crore units. The trust has 27 road projects and about ₹27,093 crore of assets.",
+   "who": "Helps existing unit holders who want to sell",
+   "why": "A listing makes the units easier to trade and value."
+  },
+  {
+   "c": "Economy",
+   "h": "India's share premium over emerging markets widens to 95%",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T16:39:58Z",
+   "u": "https://www.business-standard.com/amp/markets/news/india-s-premium-over-emerging-market-peers-widens-despite-valuation-dip-126122500601_1.html",
+   "what": "MSCI India trades at 23.1 times earnings, against 11.9 for emerging markets. The premium was 54% a year ago.",
+   "who": "Hurts richly valued Indian shares",
+   "why": "A high premium leaves less room for weak profits."
+  },
+  {
+   "c": "Economy",
+   "h": "Bank loan growth slows to 19.5% as deposits shrink",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T14:56:46Z",
+   "u": "https://business-standard.com/amp/industry/banking/bank-credit-growth-slows-to-19-5-in-dec-15-fortnight-deposits-rise-16-2-126122500712_1.html",
+   "what": "Loan growth was 20.3% two weeks earlier. Deposits fell by ₹2.86 trillion in the two weeks to 15 December.",
+   "who": "Hurts banks with few low-cost deposits",
+   "why": "Scarce deposits limit new lending and squeeze bank margins."
+  },
+  {
+   "c": "Sectors",
+   "h": "Banks pay up to 8.32% for short-term money",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T14:56:46Z",
+   "u": "https://business-standard.com/amp/industry/banking/bank-credit-growth-slows-to-19-5-in-dec-15-fortnight-deposits-rise-16-2-126122500712_1.html",
+   "what": "They raised ₹88,229 crore through certificates of deposit in two weeks, about 47% more than a year ago.",
+   "who": "Hurts banks that rely on market borrowing",
+   "why": "Dearer funding narrows the gap between lending and borrowing rates."
+  },
+  {
+   "c": "Economy",
+   "h": "Nominal growth of 11.4% may ease government budgets",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T12:51:58Z",
+   "u": "https://www.business-standard.com/economy/news/higher-nominal-gdp-growth-may-give-centre-states-fiscal-room-rbi-paper-126122500572_1.html",
+   "what": "That beat the 10% in the Union Budget. The central deficit reached 42.1% of its full-year target by September.",
+   "who": "Helps states with room for capital spending",
+   "why": "Faster nominal growth supports tax income, but subsidies strain the Centre."
+  },
+  {
+   "c": "Economy",
+   "h": "India's currency reserves slip to $700.87 billion",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T12:48:50Z",
+   "u": "https://www.business-standard.com/finance/news/india-s-forex-reserves-fall-1-17-billion-to-700-87-billion-rbi-data-126122500570_1.html",
+   "what": "They fell $1.17 billion in the week to 18 December. Gold fell $2.09 billion while foreign currency assets rose $920 million.",
+   "who": "Helps importers and companies with dollar debt",
+   "why": "The fall came from gold; the foreign currency part, used to support the rupee, grew."
+  },
+  {
+   "c": "Companies",
+   "h": "Tata Power's Mundra plant order extended to 31 May",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T12:28:00Z",
+   "u": "https://www.business-standard.com/companies/news/govt-extends-special-operating-norms-for-tata-power-s-mundra-till-may-2027-126122500551_1.html",
+   "what": "The 4,150 MW plant was due to leave the special regime on 31 December. It runs on imported coal.",
+   "who": "Helps power supply in five states",
+   "why": "The plant keeps running, but costs move with coal and the rupee."
+  },
+  {
+   "c": "Sectors",
+   "h": "Banks raise ₹22,000 crore from infrastructure bonds in December",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T12:23:29Z",
+   "u": "https://business-standard.com/finance/news/banks-return-to-bond-market-as-liquidity-squeeze-pushes-up-funding-costs-126122500545_1.html",
+   "what": "SBI paid 7.86%, Union Bank 7.94% and Indian Bank 7.98%. Another ₹25,000-30,000 crore is expected by mid-February.",
+   "who": "Helps insurers and pension funds; hurts corporate borrowers",
+   "why": "Banks get long-term money, but the extra supply may lift company borrowing costs."
+  },
+  {
+   "c": "Economy",
+   "h": "Analysts expect the RBI to raise rates further",
+   "r": "India",
+   "s": "Business Today",
+   "t": "2026-12-25T09:37:00Z",
+   "u": "https://www.businesstoday.in/india/story/more-rate-hikes-loom-as-rbi-officials-warn-inflation-is-becoming-entrenched-and-broad-based-575683-2026-12-25",
+   "what": "The repo rate is 6% after 0.75 points of rises since October. Analysts see 6.25% to 6.50% as the peak.",
+   "who": "Hurts property, autos and other rate-sensitive companies",
+   "why": "Dearer loans slow borrowing and lower what investors pay for shares."
+  },
+  {
+   "c": "Economy",
+   "h": "Foreign investors put $17.8 billion into India in November",
+   "r": "India",
+   "s": "Business Today",
+   "t": "2026-12-25T09:37:00Z",
+   "u": "https://www.businesstoday.in/india/story/more-rate-hikes-loom-as-rbi-officials-warn-inflation-is-becoming-entrenched-and-broad-based-575683-2026-12-25",
+   "what": "The money went into shares and bonds. Financial, auto and telecom shares drew the most.",
+   "who": "Helps banks, carmakers and telecom companies",
+   "why": "Foreign buying supports share prices and the rupee."
+  },
+  {
+   "c": "Sectors",
+   "h": "Anand Mahindra says AI will reshape IT services",
+   "r": "India",
+   "s": "Business Standard",
+   "t": "2026-12-25T08:19:58Z",
+   "u": "https://business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html",
+   "what": "In his New Year letter he said the industry is not disappearing, but old business models will change.",
+   "who": "Helps IT firms that adapt; hurts slow ones",
+   "why": "Profits may shift towards firms that turn AI into working products."
+  },
+  {
+   "c": "Companies",
+   "h": "SoftBank loses 2.3% and Advantest 2.1% in Tokyo",
+   "r": "Asia",
+   "s": "MLQ.ai",
+   "t": "2026-12-25T06:12:38Z",
+   "u": "https://mlq.ai/news/shenzhen-falls-15-and-nikkei-06-as-china-and-japan-trade-on-christmas/",
+   "what": "Tokyo Electron fell 1.7%. Toyota slipped only 0.1%.",
+   "who": "Hurts Japanese chip-equipment makers",
+   "why": "Chip and technology leaders weighed on the Nikkei."
+  },
+  {
+   "c": "Companies",
+   "h": "Nvidia gains 0.7% while AMD slips 1.3%",
+   "r": "US",
+   "s": "AP via ClickOnDetroit",
+   "t": "2026-12-25T04:34:03Z",
+   "u": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/",
+   "what": "Broadcom fell 0.3% in Thursday's short session. The wider market rose 0.7%.",
+   "who": "Helps Nvidia, hurts AMD and Broadcom",
+   "why": "Investors are choosing between AI chip makers."
+  },
+  {
+   "c": "Economy",
+   "h": "European shares end at their highest since mid-November",
+   "r": "Europe",
+   "s": "Reuters via Business Recorder",
+   "t": "2026-12-25T00:12:00Z",
+   "u": "https://www.brecorder.com/news/40455268/european-shares-scale-five-week-peak-in-christmas-eve-rally",
+   "what": "The STOXX 600 rose 0.2% on Thursday, its best weekly gain in four weeks. The CAC 40 rose 0.3%.",
+   "who": "Helps European exporters and energy users",
+   "why": "The longer US-China truce and cheaper oil ease cost and trade worries."
+  },
+  {
+   "c": "Sectors",
+   "h": "Move away from AI shares helps Europe beat Wall Street",
+   "r": "Europe",
+   "s": "Reuters via Business Recorder",
+   "t": "2026-12-25T00:12:00Z",
+   "u": "https://www.brecorder.com/news/40455268/european-shares-scale-five-week-peak-in-christmas-eve-rally",
+   "what": "The STOXX 600 is up 11.2% in 2026, against 7.8% for the S&P 500, Reuters reports.",
+   "who": "Helps European shares outside technology",
+   "why": "Investors are paying more for European profits after two years without growth."
+  },
+  {
+   "c": "Economy",
+   "h": "ECB rate now 2.75%; Greek governor signals pause",
+   "r": "Europe",
+   "s": "Investing.com",
+   "t": "2026-12-25T00:00:00Z",
+   "u": "https://investing.com/analysis/eurusd-analysis-falling-energy-prices-support-euro-recovery-200694238",
+   "what": "The deposit rate rose to 2.75% on Dec 23, the third 2026 hike. Stournaras said the ECB will probably hold at its next meeting.",
+   "who": "Helps rate-sensitive borrowers and equities; hurts euro bulls' rate-gap bets.",
+   "why": "A likely pause would cap borrowing-cost pressure on companies and could ease valuation headwinds."
+  },
+  {
+   "c": "Earnings",
+   "h": "WhiteFiber falls 11% after a revenue warning",
+   "r": "US",
+   "s": "Motley Fool",
+   "t": "2026-12-24T21:37:02Z",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+   "what": "The shares lost 11.23%. The company also filed to sell up to $500 million of securities.",
+   "who": "Hurts WhiteFiber holders",
+   "why": "Lower sales and possible new shares both weigh on valuation."
+  },
+  {
+   "c": "Companies",
+   "h": "Resources Connection jumps 42% on an asset sale",
+   "r": "US",
+   "s": "Motley Fool",
+   "t": "2026-12-24T21:37:02Z",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+   "what": "The consulting company announced an asset sale worth $74 million.",
+   "who": "Helps Resources Connection shareholders",
+   "why": "The sale turns part of the business into cash."
+  },
+  {
+   "c": "Companies",
+   "h": "Renault and Stellantis rise in thin Paris trade",
+   "r": "Europe",
+   "s": "Yahoo Finance",
+   "t": "2026-12-24T17:00:00Z",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/european-stocks-continue-climb-higher-184816177.html",
+   "what": "Renault gained 2.1% and Stellantis 1.5% as France closed modestly higher on Christmas Eve. The STOXX 600 settled up 0.24% at 658.64.",
+   "who": "Helps Renault and Stellantis shareholders; BP and Glencore slipped.",
+   "why": "Gains in carmakers point to improved sentiment, though thin holiday volumes limit how much the moves signal."
+  },
+  {
+   "c": "Sectors",
+   "h": "Banks and defence lift STOXX 600 to five-week high",
+   "r": "Europe",
+   "s": "QNC News (Reuters-style report)",
+   "t": "2026-12-24T17:00:00Z",
+   "u": "https://qncnews.com/2026/12/24/stoxx-600-ends-at-highest-level-since-november-16-as-european-shares-gain-on-christmas-eve/",
+   "what": "Banks rose 0.4% for a first weekly gain in four weeks. Defence rose 0.3%, led by Rheinmetall up 3.6%. The STOXX 600 is up 11.2% this year.",
+   "who": "Helps banks and defence stocks; AI-linked shares lose relative flows.",
+   "why": "Strong earnings and a rotation away from AI shares support the index's year-to-date valuation re-rating."
+  },
+  {
+   "c": "Companies",
+   "h": "SK Hynix to put $10 billion into an AI fund",
+   "r": "Asia",
+   "s": "Yahoo Finance",
+   "t": "2026-12-24T15:56:00Z",
+   "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html",
+   "what": "The board approved the 2027 investment in an outside AI and chip fund. Shares were little changed.",
+   "who": "Helps AI and chip start-ups that need money",
+   "why": "Uses a lot of cash whose return is not yet clear."
+  },
+  {
+   "c": "Companies",
+   "h": "EssilorLuxottica agrees to buy Canada's New Look Vision",
+   "r": "Europe",
+   "s": "Newsquawk",
+   "t": "2026-12-24T10:44:00Z",
+   "u": "https://www.newsquawk.com/headlines/daily-us-opening-news---24th-december-2026",
+   "what": "The eyewear group will take over the Canadian optical chain. Its shares rose 0.4%.",
+   "who": "Helps EssilorLuxottica's retail business",
+   "why": "It adds stores and direct sales in Canada."
+  },
+  {
+   "c": "Earnings",
+   "h": "Reliance's last quarter: revenue up 27.8%, EBITDA margin slips",
+   "r": "India",
+   "s": "Invezz",
+   "t": "2026-12-24T05:46:00Z",
+   "u": "https://invezz.com/news/2026/12/24/top-4-nifty-50-stocks-to-watch-in-2027-infosys-icici-reliance-jio-financial/",
+   "what": "Last reported quarter revenue rose 27.8% to ₹3,62,268 crore. EBITDA margin fell 60 basis points to 17.2%. Stock is down over 22% in 2026.",
+   "who": "Hurts Reliance shareholders exposed to refining and retail margins",
+   "why": "Sales growth is not reaching margins, as refining and retail competition squeeze profitability and weigh on valuation."
+  },
+  {
+   "c": "Earnings",
+   "h": "Swara Baby gains 10% more on upbeat quarterly profit",
+   "r": "India",
+   "s": "Reuters via Business Recorder",
+   "t": "2026-12-24T05:26:48Z",
+   "u": "https://www.brecorder.com/news/40455134/indian-shares-subdued-as-us-inflation-data-reinforces-rate-hike-bets",
+   "what": "The shares had already risen 5.7% on Wednesday, after the company reported its results.",
+   "who": "Helps Swara Baby shareholders",
+   "why": "Investors are paying more for its profit growth."
+  },
+  {
+   "c": "Earnings",
+   "h": "Carnival misses Q4 EPS and guides 2027 below consensus",
+   "r": "US",
+   "s": "stocknews.ai",
+   "t": "2026-12-22T12:00:00Z",
+   "u": "https://stocknews.ai/earnings",
+   "what": "Carnival's fourth-quarter adjusted EPS came in below consensus. Its full-year 2027 adjusted EPS guidance was also below consensus. The stock rose premarket.",
+   "who": "Hurts Carnival earnings estimates; stock reaction was positive premarket",
+   "why": "Below-consensus guidance points to lower 2027 profit forecasts for the cruise operator."
+  },
+  {
+   "c": "Earnings",
+   "h": "Winnebago posts weaker Q1 and updates fiscal 2027 guidance",
+   "r": "US",
+   "s": "stocknews.ai",
+   "t": "2026-12-22T12:00:00Z",
+   "u": "https://stocknews.ai/earnings",
+   "what": "Winnebago reported lower first-quarter fiscal 2027 revenue and adjusted EPS year over year. It also updated its fiscal 2027 financial guidance.",
+   "who": "Hurts Winnebago and discretionary RV sector earnings",
+   "why": "Falling sales and earnings point to soft demand for recreational vehicles."
+  }
+ ],
+ "tIndia": "2026-12-28T07:14:49Z",
+ "today": {
+  "china": "Shanghai was down 0.17% on 28 December. Hong Kong fell about 1% early. New US chip curbs drew stern protests from Beijing.",
+  "europe": "STOXX 600 rose 0.19% to 658.29 in a shortened Christmas Eve session, helped by the US-China trade truce extension and falling oil prices.",
+  "india": "Nifty is slightly up after an early fall led by banks and cyber scares. Buying in auto, realty and private banks lifted it. Media, metals and state banks fell. No wider cause was reported.",
+  "japan": "The Nikkei fell 0.49% on 28 December. AI shares slipped as US curbs on chip sales to China moved closer to taking effect.",
+  "kt": "The Kospi fell 2.05% on 28 December as AI shares dropped on US chip curbs. Taiwan's Taiex was down 0.4% early.",
+  "qatar": "Qatar's index rose 0.2% to 10,483. Trump's comment on no immediate Iran action eased some fears.",
+  "saudi": "The index fell 0.5% to 9,839 on shipping threats and Houthi attacks. Aramco lost 0.2% as oil fell over $2.",
+  "uae": "Dubai slipped 0.1% to 6,824, with Emaar Properties down 0.3%. Abu Dhabi fell 0.3%. Attacks on shipping weighed on the mood.",
+  "us": "The S&P 500 rose 0.71% on 24 December as the US-China trade truce was extended. Futures dipped early Monday on the China chip bill."
+ },
+ "took": 420,
+ "upd": {
+  "Asia": "2026-12-28T07:14:49Z",
+  "Europe": "2026-12-26T08:38:04.107Z",
+  "India": "2026-12-28T07:14:49Z",
+  "US": "2026-12-28T07:14:49Z",
+  "sectors": "2026-12-26T08:37:44.194Z"
+ }
+}
