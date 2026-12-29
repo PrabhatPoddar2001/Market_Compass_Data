@@ -107,6 +107,9 @@ class RealFaults(unittest.TestCase):
     def test_flow_box(self):
         self.has("FII/DII flows", "FII box says +9,140 crore")
 
+    def test_flow_summary_date(self):
+        self.has("FII/DII flows", 'summary gives totals "to 21 Dec"')
+
     def test_old_method_level(self):
         self.has("Old notes", "6,974.08")
 

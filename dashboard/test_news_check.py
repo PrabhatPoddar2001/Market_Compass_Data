@@ -10,8 +10,10 @@ NOTE = {"slot": "asia", "kind": "cause", "claim": "Reuters says chip shares fell
         "url": "https://www.reuters.com/markets/asia/close-2026-12-24", "published": "2026-12-24", "read": "page"}
 NEWS = {"sessions": {"india": "2026-12-24", "us": "2026-12-24"},
         "notes": [{**NOTE, "slot": s} for s in sorted(SLOTS)], "gaps": [], "closes": {},
-        "mcx_gold": {"value": 125000, "date": "2026-12-24", "url": "https://www.angelone.in/news/gold"},
-        "india_10y": {"value": 6.9, "date": "2026-12-24", "url": "https://www.livemint.com/market/bonds"}}
+        "mcx_gold": {"value": 125000, "date": "2026-12-24", "url": "https://www.angelone.in/news/gold",
+                     "quote": "gold settled at Rs 1,25,000 per 10 grams"},
+        "india_10y": {"value": 6.9, "date": "2026-12-24", "url": "https://www.livemint.com/market/bonds",
+                      "quote": "the 10-year yield ended at 6.90%"}}
 
 
 def errors(change=None, **top):
@@ -40,6 +42,9 @@ class News(unittest.TestCase):
         self.assertTrue(errors(notes=NEWS["notes"][1:]))
         slot = NEWS["notes"][0]["slot"]
         self.assertEqual(errors(notes=NEWS["notes"][1:], gaps=[{"slot": slot, "tried": "x"}]), [])
+
+    def test_a_worked_out_price_is_refused(self):
+        self.assertTrue(errors(mcx_gold={**NEWS["mcx_gold"], "value": 124591, "quote": "gold rose Rs 852 to Rs 1,25,443"}))
 
     def test_future_or_odd_gold(self):
         self.assertTrue(errors(mcx_gold={**NEWS["mcx_gold"], "date": "2026-12-25"}))

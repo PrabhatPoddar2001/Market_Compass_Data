@@ -42,7 +42,7 @@ details or credentials.
     python -m unittest discover -s dashboard                             # tests for all of these
 
 Order for a brief: research the news, `refresh.py`, write the commentary, `check.py`, publish. Give `refresh.py`
-and `check.py` the same `--closes` file when reports supplied a close that `needs_fallback` lists.
+and `check.py` the same `--closes` file when reports supplied a close the file has late, or a settlement for oil it has only as a last trade.
 The scheduled brief downloads `check.py` and `refresh.py` from `main` and runs them: a push there is live at
 the next brief, so run the tests first.
 

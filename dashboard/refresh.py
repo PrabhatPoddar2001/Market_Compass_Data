@@ -7,7 +7,7 @@ totals, and sets the dates and freshness lines that go with them. It writes no c
 invents a number: a value the file lacks stays as it was, with its own date, and is listed at the end.
 What a person or agent still has to write is listed too. Run check.py on the result.
 
-closes.json holds closes from dated reports for values in the file's needs_fallback list:
+closes.json holds closes from dated reports, for values the file has late or commodity prices it has unsettled:
     {"Sensex": {"date": "2026-12-28", "close": 82519.5, "source": "https://..."}}
 """
 import argparse
@@ -120,6 +120,10 @@ class Refresh:
                 val = ("$" if k in ("Brent", "WTI") else "") + f"{t.closes(name)[day]:,.2f}"
                 p = t.move(name, day)
                 move = pct_html(p) if p is not None else ""
+            if "last trade" in (self.d["commodities"].get(name) or {}).get("basis", ""):
+                self.kept.append(f"{k}: a last trade, not a settlement, and its move may mix two contract months. Find "
+                                 "the settlement and the same contract's previous one in a closing report, put them in "
+                                 f'closes.json as "{name}" with prev_close, and run this again')
             val = f"<b>{val}</b>" if day == self.last else val
             new = f"{val}</div><div class=\"s\">{move} &middot; {nice(day)}</div>"
             self.src, n = cell.subn(lambda m: m[1] + new, self.src, count=1)

@@ -213,20 +213,23 @@ def load_data(path, closes_path=None):
 
 
 def apply_closes(d, closes):
-    """Put closes taken from dated reports into the data, only where the file says its own value is late."""
-    late = {(n.get("item"), n["section"]) for n in d.get("needs_fallback") or []}
+    """Put closes taken from dated reports into the data, only where the file's own value is behind the last
+    session or, for a commodity, was not a settlement price (which can also mix two contract months)."""
     country = {v: k for k, v in REL.items()}
     for name, c in closes.items():
-        group = "global_indices" if name in d["global_indices"] else "fx"
+        group = next((g for g in ("global_indices", "commodities") if name in d[g]), "fx")
         v = d[group].get(name)
         if v is None:
             raise ValueError(f"closes: {name} is not in the data file")
         if not re.match(r"https://[^/\s]+/\S+", c.get("source", "")):
             raise ValueError(f"closes: {name} has no source link")
         date.fromisoformat(c["date"])
-        if (name, group) not in late and not v.get("stale"):
-            raise ValueError(f"closes: {name} is not in needs_fallback, so the file's own value stands")
-        if c["date"] <= v["date"]:
+        unsettled = "last trade" in v.get("basis", "")
+        if group == "commodities" and not unsettled:
+            raise ValueError(f"closes: {name} is a settlement price in the file, so that value stands")
+        if unsettled and not c.get("prev_close"):
+            raise ValueError(f"closes: {name} needs prev_close for the same contract month")
+        if c["date"] < v["date"] or (c["date"] == v["date"] and not unsettled):
             raise ValueError(f"closes: {name} {c['date']} is not newer than the file's {v['date']}")
         if c["date"] > max(d["india"]["session"], d["us_session"]["date"]):
             raise ValueError(f"closes: {name} {c['date']} is later than the last session")
@@ -238,6 +241,8 @@ def apply_closes(d, closes):
         v.update(close=new, date=c["date"], prev_close=c.get("prev_close") or old, source=c["source"])
         v["pct_chg"] = round((new / v["prev_close"] - 1) * 100, 2)
         v.pop("stale", None)
+        if unsettled:
+            v["basis"] = "official settlement, from a dated report"
         if name in country:
             y = d.get("ytd", {}).get(name)
             if y:
@@ -369,6 +374,9 @@ class Checker:
             if k not in ALIASES:
                 continue                    # MCX gold is not in the data file
             self.value("Top strip", k, ALIASES[k], num, day)
+            if "last trade" in (self.d["commodities"].get(ALIASES[k]) or {}).get("basis", ""):
+                self.say("WARN", "Top strip", f"{k}: the file's price is a last trade, not a settlement, and its move may "
+                                              "mix two contract months. Confirm both with a closing report (closes.json)")
             shown, real = re.search(r"([+-]\d+\.\d+)%", s), self.t.move(ALIASES[k], day)
             if real is not None and (shown or "unch" in s):
                 pct = float(shown[1]) if shown else 0.0
@@ -646,7 +654,8 @@ class Checker:
                         f"{who} {m['m'][-1]}: days add up to {tot:,.0f} crore, monthly chart says {m[k + 'n'][-1]:,.0f}")
             year = m["m"][-1][:4]
             ytd = tot + sum(v for x, v in zip(m["m"][:-1], m[k + "n"]) if x.startswith(year))
-            lede = self.near_text("flow-last", r"[^\n]*\bnet\b[^\n]*|[^\n]*(?:bought|sold)[^\n]*")
+            f, at = self.p.fresh_for("flow-last"), self.p.main.find('id="flow-last"')
+            lede = text_of(self.p.main[f[0]:at]) if f else ""
             for m2 in re.finditer(r"\b(?:to|through) " + DATE, lede):
                 iso = self.p.iso(m2[1], m2[2], m2[3] or "")
                 self.expect(iso >= w["d"][-1], "ERROR", "FII/DII flows",

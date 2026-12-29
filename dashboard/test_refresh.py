@@ -90,6 +90,22 @@ class Closes(unittest.TestCase):
             with self.subTest(change), self.assertRaises(ValueError):
                 check.apply_closes(late_sensex(), {"Sensex": {**self.GOOD, **change}})
 
+    def test_unsettled_oil_takes_the_reported_settlement(self):
+        d = copy.deepcopy(DATA)
+        d["commodities"]["Brent"].update(basis="last trade when the job ran", close=88.07, prev_close=90.8)
+        oil = {"date": "2026-12-24", "close": 90.15, "source": "https://www.cnbc.com/oil/x"}
+        with self.assertRaises(ValueError):          # the previous settlement of the same contract is needed
+            check.apply_closes(d, {"Brent": oil})
+        check.apply_closes(d, {"Brent": {**oil, "prev_close": 90.8}})
+        self.assertEqual(d["commodities"]["Brent"]["pct_chg"], -0.72)
+        self.assertIn("$90.15</b></div><div class=\"s\"><span class=\"down\">&minus;0.72%", run(d).src)
+
+    def test_settled_gold_cannot_be_replaced(self):
+        d = copy.deepcopy(DATA)
+        d["commodities"]["Gold"]["basis"] = "price at the exchange's settlement time"
+        with self.assertRaises(ValueError):
+            check.apply_closes(d, {"Gold": {"date": "2026-12-24", "close": 3650, "prev_close": 3646, "source": "https://a.com/b"}})
+
     def test_a_sound_file_value_cannot_be_replaced(self):
         d = copy.deepcopy(DATA)
         for v in d["global_indices"].values():

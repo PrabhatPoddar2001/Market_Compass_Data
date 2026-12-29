@@ -37,6 +37,16 @@ def numbers(text):
     return {x.replace(",", "").rstrip(".").lstrip("0") for x in re.findall(r"\d[\d,]*\.?\d*", text)}
 
 
+def stated(say, where, name, item, key):
+    """The number must be printed in the quoted words, not worked out from other numbers."""
+    try:
+        shown = {float(x) for x in numbers(item.get("quote") or "") if x}
+        if float(item[key]) not in shown:
+            say("ERROR", where, f"{name}: {item[key]} does not appear in its quote. Never work a price out")
+    except (KeyError, ValueError, TypeError) as e:
+        say("ERROR", where, f"{name}: incomplete ({type(e).__name__} {e})")
+
+
 def review(news, data, today=None):
     out = []
     today = today or date.today().isoformat()
@@ -97,16 +107,23 @@ def review(news, data, today=None):
             check.apply_closes(copy.deepcopy(data), {name: c})
         except (ValueError, KeyError, TypeError) as e:
             say("ERROR", "Closes", str(e))
+        stated(say, "Closes", name, c, "close")
     done = set(news.get("closes") or {})
     for f in data.get("needs_fallback") or []:
         if f["section"] in ("global_indices", "fx") and f["item"] not in done | {f"close:{g}" for g in gaps} \
                 and f["item"] not in {g.get("item") for g in news.get("gaps") or []}:
             say("WARN", "Closes", f"{f['item']} is late in the data file: no reported close and no gap noted")
+    behind = [k for k in ("Brent", "WTI") if "last trade" in data["commodities"][k].get("basis", "")]
+    behind += ["USD/INR"] if data["fx"]["USD/INR"]["date"] < india else []
+    for item in behind:
+        if item not in done and item not in {g.get("item") for g in news.get("gaps") or []}:
+            say("WARN", "Closes", f"{item} is unsettled or late in the data file: no reported close and no gap noted")
     for key, low, high in (("mcx_gold", 50000, 300000), ("india_10y", 4, 10)):
         v = news.get(key)
         if not v:
             say("WARN", key, "not found: keep the last verified value with its date")
             continue
+        stated(say, key, key, v, "value")
         try:
             if not low <= float(v["value"]) <= high:
                 say("ERROR", key, f"{v['value']} is outside the plausible range")
