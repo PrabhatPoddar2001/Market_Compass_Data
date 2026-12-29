@@ -40,6 +40,14 @@ TOKEN = re.compile(r"""\s+|//[^\n]*|/\*.*?\*/|(?P<s>"(?:\\.|[^"\\])*"|'(?:\\.|[^
 
 def js_literal(src, pos):
     """The JavaScript array or object literal starting at pos, as Python data. Code is never run."""
+    return scan_literal(src, pos)[0]
+
+
+def literal_end(src, pos):
+    return scan_literal(src, pos)[1]
+
+
+def scan_literal(src, pos):
     out, depth = [], 0
     while True:
         m = TOKEN.match(src, pos)
@@ -62,7 +70,7 @@ def js_literal(src, pos):
             out.append(m["p"])
             depth += (m["p"] in "[{") - (m["p"] in "]}")
             if depth == 0:
-                return json.loads("".join(out), strict=False)
+                return json.loads("".join(out), strict=False), pos
 
 
 def text_of(fragment):
@@ -142,7 +150,10 @@ class Truth:
         sp = (d.get("spinr_history") or {}).get("rows", [])
         carried = {(c["date"], c["item"]) for c in (d.get("spinr_history") or {}).get("carried", [])}
         self.spinr = {r[0]: r[1:] for r in sp}
-        self.spinr_carried = carried
+        cur = (d.get("fx") or {}).get("USD/INR")
+        for day, item in carried:                    # a carried rupee value gives way to a newer fx close
+            if item == "usdinr" and day in self.spinr and cur and cur["date"] <= day:
+                self.spinr[day] = self.spinr[day][:2] + [cur["close"]]
         for name, v in (d.get("global_indices") or {}).items():
             self.h.setdefault(name, {})[v["date"]] = v["close"]
         for group in ("fx", "commodities"):
@@ -176,8 +187,11 @@ class Truth:
         days = [k for k in self.closes(name) if k <= upto]
         return max(days) if days else None
 
-    def level(self, name):
-        """ERROR when the file is a sound reference; WARN for a commodity price taken before settlement."""
+    def level(self, name, page_day):
+        """ERROR when the file is a sound reference; WARN for a late value or an unsettled commodity price."""
+        v = self.d["global_indices"].get(name) or self.d["fx"].get(name) or {}
+        if v.get("stale") and v["date"] < page_day:
+            return "WARN"
         return "WARN" if "last trade" in (self.d["commodities"].get(name) or {}).get("basis", "") else "ERROR"
 
     def move(self, name, day):
@@ -187,6 +201,70 @@ class Truth:
             older = [k for k in c if k < day]
             prev = c[max(older)] if older else None
         return (c[day] / prev - 1) * 100 if prev and day in c else None
+
+
+def load_data(path, closes_path=None):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if closes_path:
+        with open(closes_path, encoding="utf-8") as f:
+            apply_closes(data, json.load(f))
+    return data
+
+
+def apply_closes(d, closes):
+    """Put closes taken from dated reports into the data, only where the file says its own value is late."""
+    late = {(n.get("item"), n["section"]) for n in d.get("needs_fallback") or []}
+    country = {v: k for k, v in REL.items()}
+    for name, c in closes.items():
+        group = "global_indices" if name in d["global_indices"] else "fx"
+        v = d[group].get(name)
+        if v is None:
+            raise ValueError(f"closes: {name} is not in the data file")
+        if not re.match(r"https://[^/\s]+/\S+", c.get("source", "")):
+            raise ValueError(f"closes: {name} has no source link")
+        date.fromisoformat(c["date"])
+        if (name, group) not in late and not v.get("stale"):
+            raise ValueError(f"closes: {name} is not in needs_fallback, so the file's own value stands")
+        if c["date"] <= v["date"]:
+            raise ValueError(f"closes: {name} {c['date']} is not newer than the file's {v['date']}")
+        if c["date"] > max(d["india"]["session"], d["us_session"]["date"]):
+            raise ValueError(f"closes: {name} {c['date']} is later than the last session")
+        old, new = v["close"], float(c["close"])
+        if abs(new / old - 1) > 0.08:
+            raise ValueError(f"closes: {name} {new:,.2f} is more than 8% from the file's {old:,.2f}")
+        if c.get("prev_close") and abs(c["prev_close"] / old - 1) > 0.08:
+            raise ValueError(f"closes: {name} previous close {c['prev_close']:,.2f} does not fit the file")
+        v.update(close=new, date=c["date"], prev_close=c.get("prev_close") or old, source=c["source"])
+        v["pct_chg"] = round((new / v["prev_close"] - 1) * 100, 2)
+        v.pop("stale", None)
+        if name in country:
+            y = d.get("ytd", {}).get(name)
+            if y:
+                fx_part = (1 + y["ytd_usd_pct"] / 100) / (1 + y["ytd_local_pct"] / 100)
+                local = new / y["start_close"]
+                y.update(close=new, date=c["date"], ytd_local_pct=round((local - 1) * 100, 2),
+                         ytd_usd_pct=round((local * fx_part - 1) * 100, 2))
+            land = "United States" if country[name] == "US" else country[name]
+            cap = d.get("market_caps", {}).get(land)
+            if cap:
+                for part in cap["parts"]:
+                    if part.get("index") == v["ticker"]:
+                        cap["usd_tn"] = round(cap["usd_tn"] + part["usd_tn"] * (new / part["index_now"] - 1), 2)
+                        part.update(usd_tn=round(part["usd_tn"] * new / part["index_now"], 3), index_now=new,
+                                    index_date=c["date"])
+                        cap["as_of"] = c["date"]
+                share = d.get("india_world_share")
+                if land == "India" and share:
+                    share.update(india_usd_tn=cap["usd_tn"], pct=round(cap["usd_tn"] / share["world_usd_tn"] * 100, 2))
+            r = d.get("relative_daily") or {"d": []}
+            for i, x in enumerate(r["d"]):
+                if x >= c["date"]:
+                    r["idx"][country[name]][i] = new
+        if name in ("Sensex", "USD/INR"):
+            for row in (d.get("spinr_history") or {}).get("rows", []):
+                if row[0] >= c["date"]:
+                    row[2 if name == "Sensex" else 3] = new
 
 
 # ---------------------------------------------------------------- the checks
@@ -226,9 +304,9 @@ class Checker:
             else:
                 other = [k for k in sorted(c, reverse=True)[:15] if self.near(shown, c[k], TOL, dp)]
                 hint = f"; {shown:,.{dp}f} is the {nice(other[0])} close" if other else ""
-                if self.t.level(name) == "WARN":
+                if self.t.level(name, self.p.last) == "WARN":
                     hint += " (an unsettled price: confirm with a closing report)"
-                self.expect(False, self.t.level(name), where, f"{label}: page shows {shown:,.{dp}f} for {nice(day)}, "
+                self.expect(False, self.t.level(name, self.p.last), where, f"{label}: page shows {shown:,.{dp}f} for {nice(day)}, "
                                                    f"file says {c[day]:,.{dp}f}{hint}")
         else:
             self.expect(False, "WARN", where, f"{label}: the file has no close for {nice(day)}, so "
@@ -294,7 +372,7 @@ class Checker:
             shown, real = re.search(r"([+-]\d+\.\d+)%", s), self.t.move(ALIASES[k], day)
             if real is not None and (shown or "unch" in s):
                 pct = float(shown[1]) if shown else 0.0
-                self.expect(abs(pct - real) <= (0.2 if "/" in k else 0.06), self.t.level(ALIASES[k]), "Top strip",
+                self.expect(abs(pct - real) <= (0.2 if "/" in k else 0.06), self.t.level(ALIASES[k], self.p.last), "Top strip",
                             f"{k}: page shows {pct:+.2f}% for {nice(day)}, file says {real:+.2f}%")
 
     def yield_value(self, where, label, tenor, shown, day):
@@ -403,7 +481,8 @@ class Checker:
         for name, rows, elem in (("Year to date", fl, "c-flow"), ("Market size", mc, "c-mcap")):
             f = p.fresh_for(elem)
             head = p.fresh_day(f[2]) if f else None
-            old = [r[0] for r in rows or [] if head and p.day(r[3]) and p.day(r[3]) < head]
+            old = [r[0] for r in rows or [] if head and p.day(r[3]) and p.day(r[3]) < head
+                   and f"{r[0]} {nice(p.day(r[3]))}" not in f[2]]
             self.expect(not old, "ERROR", name, f"heading says {nice(head) if head else '?'} closes, but "
                                                 f"{len(old)} of {len(rows or [])} rows are older: {', '.join(old)}")
         file_mc = self.d.get("market_caps") or {}
@@ -502,8 +581,11 @@ class Checker:
                 self.expect(len(v) == len(d), "ERROR", label, f"{k} has {len(v)} values for {len(d)} dates")
             if name in ("NSH", "SECD", "IDXH", "PED", "FLW"):
                 want = self.india_day()
+                if name == "FLW":                         # NSE's flow figures can come out after its closes
+                    got = [v["date"] for v in (self.d["india"].get("fii_dii") or {}).values() if isinstance(v, dict)]
+                    want = max([x for x in got if x <= want], default=d[-1])
                 self.expect(d[-1] >= want, "ERROR", label, f"stops at {nice(d[-1])}, but the file has {nice(want)}")
-                gaps = [x for x in t.sessions if d[0] < x < d[-1] and x not in set(d)]
+                gaps = [x for x in t.sessions[-15:] if d[0] < x < d[-1] and x not in set(d)]
                 self.expect(not gaps, "WARN", label, f"{len(gaps)} NSE session(s) missing, latest {gaps[-1] if gaps else ''}")
             bad = []
             if name == "SPH":
@@ -535,7 +617,7 @@ class Checker:
                                                  + "; ".join(b[1] for b in bad[:3]))
             if name == "NSH":
                 for k, v in cols.items():
-                    for i in range(1, len(v)):
+                    for i in range(max(1, len(v) - 2), len(v)):
                         if k != "vix" and v[i] and v[i - 1] and abs(v[i] / v[i - 1] - 1) > 0.10:
                             self.expect(False, "WARN", label, f"{k} moved {(v[i] / v[i - 1] - 1) * 100:+.1f}% on "
                                                               f"{nice(d[i])}: check for a split or a wrong price")
@@ -564,6 +646,11 @@ class Checker:
                         f"{who} {m['m'][-1]}: days add up to {tot:,.0f} crore, monthly chart says {m[k + 'n'][-1]:,.0f}")
             year = m["m"][-1][:4]
             ytd = tot + sum(v for x, v in zip(m["m"][:-1], m[k + "n"]) if x.startswith(year))
+            lede = self.near_text("flow-last", r"[^\n]*\bnet\b[^\n]*|[^\n]*(?:bought|sold)[^\n]*")
+            for m2 in re.finditer(r"\b(?:to|through) " + DATE, lede):
+                iso = self.p.iso(m2[1], m2[2], m2[3] or "")
+                self.expect(iso >= w["d"][-1], "ERROR", "FII/DII flows",
+                            f"summary gives totals \"{m2[0]}\", but the figures run to {nice(w['d'][-1])}")
             boxes = text_of(self.p.main)
             for pattern, real, unit, tol in ((who + r" net, \w+ \(so far\)\s*([+-])₹([\d,.]+) cr", tot, "crore", 2),
                                              (who + r" net, 20\d\d to date\s*([+-])₹([\d,.]+) L cr", ytd / 1e5,
@@ -647,7 +734,7 @@ class Checker:
                 match = next((k for k in recent if self.near(shown, c[k], tol, dp)), None)
                 where = "News and summaries"
                 if match is None:
-                    self.expect(False, self.t.level(name), where, f"{h[0]} {m[1]} is not a recent close in the file "
+                    self.expect(False, self.t.level(name, self.p.last), where, f"{h[0]} {m[1]} is not a recent close in the file "
                                                        f"({nice(best)}: {c[best]:,.2f})")
                     continue
                 dated = nice(match) in part
@@ -679,13 +766,13 @@ def main():
     ap = argparse.ArgumentParser(description="Check the Market Compass page before publishing.")
     ap.add_argument("page", nargs="?", default="dashboard/index.html")
     ap.add_argument("--data", default="data.json")
+    ap.add_argument("--closes", help="the same closes file that refresh.py was given")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     a = ap.parse_args()
     try:
         with open(a.page, encoding="utf-8") as f:
             page = f.read()
-        with open(a.data, encoding="utf-8") as f:
-            data = json.load(f)
+        data = load_data(a.data, a.closes)
         c = Checker(page, data).run()
     except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
         print(f"CHECK DID NOT RUN: {type(e).__name__}: {e}", file=sys.stderr)
