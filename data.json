@@ -1,5 +1,5 @@
 {
- "generated_at_ist": "2026-12-30 03:01",
+ "generated_at_ist": "2026-12-31 02:22",
  "health": {
   "global_indices": {
    "status": "partial",
@@ -11,19 +11,19 @@
     "Shanghai Composite",
     "Sensex"
    ],
-   "as_of": "2026-12-29"
+   "as_of": "2026-12-30"
   },
   "fx": {
    "status": "ok",
    "items": 10,
    "stale_items": [],
-   "as_of": "2026-12-28"
+   "as_of": "2026-12-29"
   },
   "commodities": {
    "status": "ok",
    "items": 7,
    "stale_items": [],
-   "as_of": "2026-12-29"
+   "as_of": "2026-12-30"
   },
   "ai_market_caps": {
    "status": "ok",
@@ -33,17 +33,17 @@
   },
   "india": {
    "status": "ok",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "has_holdings": true,
    "has_52w": true,
    "has_fii_dii": true,
    "history_sessions": 513,
-   "history_first": "2024-11-29",
+   "history_first": "2024-12-02",
    "history_missing_sessions": 0
   },
   "treasury_yields": {
    "status": "ok",
-   "as_of": "2026-12-29"
+   "as_of": "2026-12-30"
   },
   "spinr_history": {
    "status": "ok",
@@ -76,8 +76,8 @@
   },
   "us_session_complete": true,
   "critical_ok": true,
-  "seconds": 176.9,
-  "needs_fallback": 19
+  "seconds": 175.5,
+  "needs_fallback": 18
  },
  "script_version": 4.3,
  "errors": [
@@ -86,369 +86,368 @@
   "diamonds_ir42100: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
  ],
  "warnings": [
-  "global_indices Nikkei 225: last close 2026-12-28, expected 2026-12-29",
-  "global_indices KOSPI: last close 2026-12-28, expected 2026-12-29",
-  "global_indices TAIEX: last close 2026-12-28, expected 2026-12-29",
-  "global_indices Shanghai Composite: last close 2026-12-28, expected 2026-12-29",
-  "global_indices Sensex: last close 2026-12-28, expected 2026-12-29",
-  "needs_fallback: 19 value(s) to take from closing reports"
+  "global_indices Nikkei 225: last close 2026-12-29, expected 2026-12-30",
+  "global_indices KOSPI: last close 2026-12-29, expected 2026-12-30",
+  "global_indices TAIEX: last close 2026-12-29, expected 2026-12-30",
+  "global_indices Shanghai Composite: last close 2026-12-29, expected 2026-12-30",
+  "global_indices Sensex: last close 2026-12-29, expected 2026-12-30",
+  "needs_fallback: 18 value(s) to take from closing reports"
  ],
  "india": {
-  "session": "2026-12-29",
-  "window_3m_start": "2026-09-29",
-  "window_6m_start": "2026-06-29",
+  "session": "2026-12-30",
+  "window_3m_start": "2026-09-30",
+  "window_6m_start": "2026-06-30",
   "indices": {
    "Nifty 50": {
-    "close": 25274.85,
-    "pts_chg": -115.8,
-    "pct_chg": -0.46,
-    "high": 25428.95,
-    "low": 25141.8,
-    "pe": 20.59,
-    "pb": 3.1,
-    "close_3m_ago": 22716.2,
-    "close_6m_ago": 23946.25,
-    "ret_3m_pct": 11.26,
-    "ret_prev_3m_pct": -5.14
+    "close": 25078.65,
+    "pts_chg": -196.2,
+    "pct_chg": -0.78,
+    "high": 25496.3,
+    "low": 25027.25,
+    "pe": 20.43,
+    "pb": 3.08,
+    "close_3m_ago": 22620.45,
+    "close_6m_ago": 23865.75,
+    "ret_3m_pct": 10.87,
+    "ret_prev_3m_pct": -5.22
    },
    "Nifty Next 50": {
-    "close": 71583.45,
-    "pts_chg": -168.85,
-    "pct_chg": -0.24,
-    "high": 71865.6,
-    "low": 71232.15,
-    "pe": 17.34,
-    "pb": 3.44,
-    "close_3m_ago": 69460.2,
-    "close_6m_ago": 71510.3,
-    "ret_3m_pct": 3.06,
-    "ret_prev_3m_pct": -2.87
+    "close": 70904.35,
+    "pts_chg": -679.1,
+    "pct_chg": -0.95,
+    "high": 72018.7,
+    "low": 70619.95,
+    "pe": 17.17,
+    "pb": 3.4,
+    "close_3m_ago": 69746.95,
+    "close_6m_ago": 71629.45,
+    "ret_3m_pct": 1.66,
+    "ret_prev_3m_pct": -2.63
    },
    "Nifty Bank": {
-    "close": 62849.75,
-    "pts_chg": -542.0,
-    "pct_chg": -0.86,
-    "high": 63522.9,
-    "low": 62541.5,
-    "pe": 13.89,
+    "close": 62653.45,
+    "pts_chg": -196.3,
+    "pct_chg": -0.31,
+    "high": 63366.25,
+    "low": 62397.25,
+    "pe": 13.85,
     "pb": 1.89,
-    "close_3m_ago": 54259.95,
-    "close_6m_ago": 57727.35,
-    "ret_3m_pct": 15.83,
-    "ret_prev_3m_pct": -6.01
+    "close_3m_ago": 54633.05,
+    "close_6m_ago": 57542.9,
+    "ret_3m_pct": 14.68,
+    "ret_prev_3m_pct": -5.06
    },
    "NIFTY Midcap 100": {
-    "close": 60947.5,
-    "pts_chg": -133.85,
-    "pct_chg": -0.22,
-    "high": 61146.3,
-    "low": 60650.4,
-    "pe": 27.37,
-    "pb": 3.88,
-    "close_3m_ago": 59319.4,
-    "close_6m_ago": 61567.3,
-    "ret_3m_pct": 2.74,
-    "ret_prev_3m_pct": -3.65
+    "close": 60416.95,
+    "pts_chg": -530.55,
+    "pct_chg": -0.87,
+    "high": 61222.55,
+    "low": 60158.4,
+    "pe": 27.13,
+    "pb": 3.85,
+    "close_3m_ago": 59332.05,
+    "close_6m_ago": 61797.7,
+    "ret_3m_pct": 1.83,
+    "ret_prev_3m_pct": -3.99
    },
    "NIFTY Midcap 150": {
-    "close": 22335.9,
-    "pts_chg": -37.75,
-    "pct_chg": -0.17,
-    "high": 22410.05,
-    "low": 22241.4,
-    "pe": 27.73,
-    "pb": 3.92,
-    "close_3m_ago": 21853.3,
-    "close_6m_ago": 22679.65,
-    "ret_3m_pct": 2.21,
-    "ret_prev_3m_pct": -3.64
+    "close": 22136.15,
+    "pts_chg": -199.75,
+    "pct_chg": -0.89,
+    "high": 22457.4,
+    "low": 22074.35,
+    "pe": 27.48,
+    "pb": 3.88,
+    "close_3m_ago": 21867.5,
+    "close_6m_ago": 22774.25,
+    "ret_3m_pct": 1.23,
+    "ret_prev_3m_pct": -3.98
    },
    "NIFTY Smallcap 100": {
-    "close": 19640.45,
-    "pts_chg": -27.25,
-    "pct_chg": -0.14,
-    "high": 19791.5,
-    "low": 19606.4,
-    "pe": 35.0,
-    "pb": 3.83,
-    "close_3m_ago": 19193.55,
-    "close_6m_ago": 18673.1,
-    "ret_3m_pct": 2.33,
-    "ret_prev_3m_pct": 2.79
+    "close": 19259.55,
+    "pts_chg": -380.9,
+    "pct_chg": -1.94,
+    "high": 19741.35,
+    "low": 19203.5,
+    "pe": 34.33,
+    "pb": 3.75,
+    "close_3m_ago": 19245.7,
+    "close_6m_ago": 18863.1,
+    "ret_3m_pct": 0.07,
+    "ret_prev_3m_pct": 2.03
    },
    "NIFTY Smallcap 250": {
-    "close": 17794.3,
-    "pts_chg": -28.55,
-    "pct_chg": -0.16,
-    "high": 17923.6,
-    "low": 17774.6,
-    "pe": 32.12,
-    "pb": 3.43,
-    "close_3m_ago": 17747.25,
-    "close_6m_ago": 17619.6,
-    "ret_3m_pct": 0.27,
-    "ret_prev_3m_pct": 0.72
+    "close": 17521.5,
+    "pts_chg": -272.8,
+    "pct_chg": -1.53,
+    "high": 17904.95,
+    "low": 17477.7,
+    "pe": 31.63,
+    "pb": 3.38,
+    "close_3m_ago": 17798.8,
+    "close_6m_ago": 17720.3,
+    "ret_3m_pct": -1.56,
+    "ret_prev_3m_pct": 0.44
    },
    "India VIX": {
-    "close": 13.1,
-    "pts_chg": 0.15,
-    "pct_chg": 1.18,
-    "high": 13.2625,
-    "low": 12.735,
+    "close": 13.39,
+    "pts_chg": 0.29,
+    "pct_chg": 2.21,
+    "high": 13.6975,
+    "low": 12.535,
     "pe": null,
     "pb": null,
-    "close_3m_ago": 13.41,
-    "close_6m_ago": 13.61,
-    "ret_3m_pct": -2.31,
-    "ret_prev_3m_pct": -1.47
+    "close_3m_ago": 13.49,
+    "close_6m_ago": 13.6,
+    "ret_3m_pct": -0.74,
+    "ret_prev_3m_pct": -0.81
    },
    "Nifty IT": {
-    "close": 31752.1,
-    "pts_chg": -119.45,
-    "pct_chg": -0.37,
-    "high": 31890.05,
-    "low": 31470.2,
+    "close": 31749.55,
+    "pts_chg": -2.55,
+    "pct_chg": -0.01,
+    "high": 32169.3,
+    "low": 31749.55,
     "pe": 19.38,
     "pb": 5.54,
-    "close_3m_ago": 27670.0,
-    "close_6m_ago": 27038.5,
-    "ret_3m_pct": 14.75,
-    "ret_prev_3m_pct": 2.34
+    "close_3m_ago": 27704.8,
+    "close_6m_ago": 26299.05,
+    "ret_3m_pct": 14.6,
+    "ret_prev_3m_pct": 5.35
    },
    "Nifty Media": {
-    "close": 1549.15,
-    "pts_chg": -17.55,
-    "pct_chg": -1.12,
-    "high": 1567.55,
-    "low": 1546.3,
-    "pe": 35.92,
-    "pb": 1.68,
-    "close_3m_ago": 1540.95,
-    "close_6m_ago": 1489.85,
-    "ret_3m_pct": 0.53,
-    "ret_prev_3m_pct": 3.43
+    "close": 1538.4,
+    "pts_chg": -10.75,
+    "pct_chg": -0.69,
+    "high": 1579.55,
+    "low": 1522.15,
+    "pe": 35.67,
+    "pb": 1.67,
+    "close_3m_ago": 1583.2,
+    "close_6m_ago": 1478.4,
+    "ret_3m_pct": -2.83,
+    "ret_prev_3m_pct": 7.09
    },
    "Nifty Pharma": {
-    "close": 31700.55,
-    "pts_chg": 169.95,
-    "pct_chg": 0.54,
-    "high": 31761.45,
-    "low": 31509.7,
-    "pe": 50.99,
-    "pb": 5.97,
-    "close_3m_ago": 26933.65,
-    "close_6m_ago": 25227.9,
-    "ret_3m_pct": 17.7,
-    "ret_prev_3m_pct": 6.76
+    "close": 31622.25,
+    "pts_chg": -78.3,
+    "pct_chg": -0.25,
+    "high": 31696.8,
+    "low": 31179.6,
+    "pe": 50.87,
+    "pb": 5.95,
+    "close_3m_ago": 26438.0,
+    "close_6m_ago": 25326.4,
+    "ret_3m_pct": 19.61,
+    "ret_prev_3m_pct": 4.39
    },
    "Nifty Private Bank": {
-    "close": 31287.65,
-    "pts_chg": -161.15,
-    "pct_chg": -0.51,
-    "high": 31612.4,
-    "low": 31154.35,
-    "pe": 17.93,
-    "pb": 2.24,
-    "close_3m_ago": 26443.15,
-    "close_6m_ago": 28050.15,
-    "ret_3m_pct": 18.32,
-    "ret_prev_3m_pct": -5.73
+    "close": 31015.15,
+    "pts_chg": -272.5,
+    "pct_chg": -0.87,
+    "high": 31575.5,
+    "low": 31015.15,
+    "pe": 17.78,
+    "pb": 2.22,
+    "close_3m_ago": 26695.6,
+    "close_6m_ago": 27929.15,
+    "ret_3m_pct": 16.18,
+    "ret_prev_3m_pct": -4.42
    },
    "Nifty Healthcare Index": {
-    "close": 19242.0,
-    "pts_chg": 71.95,
-    "pct_chg": 0.38,
-    "high": 19285.2,
-    "low": 19137.85,
-    "pe": 51.97,
-    "pb": 6.36,
-    "close_3m_ago": 16562.65,
-    "close_6m_ago": 16113.4,
-    "ret_3m_pct": 16.18,
-    "ret_prev_3m_pct": 2.79
+    "close": 19176.8,
+    "pts_chg": -65.2,
+    "pct_chg": -0.34,
+    "high": 19245.4,
+    "low": 18950.45,
+    "pe": 51.8,
+    "pb": 6.34,
+    "close_3m_ago": 16137.75,
+    "close_6m_ago": 16139.75,
+    "ret_3m_pct": 18.83,
+    "ret_prev_3m_pct": -0.01
    },
    "Nifty Auto": {
-    "close": 27956.05,
-    "pts_chg": -27.0,
-    "pct_chg": -0.1,
-    "high": 28291.45,
-    "low": 27809.1,
-    "pe": 30.52,
-    "pb": 4.37,
-    "close_3m_ago": 26173.35,
-    "close_6m_ago": 26417.6,
-    "ret_3m_pct": 6.81,
-    "ret_prev_3m_pct": -0.92
+    "close": 27725.3,
+    "pts_chg": -230.75,
+    "pct_chg": -0.83,
+    "high": 28284.25,
+    "low": 27725.3,
+    "pe": 30.27,
+    "pb": 4.33,
+    "close_3m_ago": 26293.95,
+    "close_6m_ago": 26479.8,
+    "ret_3m_pct": 5.44,
+    "ret_prev_3m_pct": -0.7
    },
    "Nifty PSU Bank": {
-    "close": 9124.3,
-    "pts_chg": -137.7,
-    "pct_chg": -1.49,
-    "high": 9260.1,
-    "low": 9051.4,
-    "pe": 7.82,
+    "close": 9117.85,
+    "pts_chg": -6.45,
+    "pct_chg": -0.07,
+    "high": 9207.0,
+    "low": 9045.3,
+    "pe": 7.81,
     "pb": 1.26,
-    "close_3m_ago": 7972.8,
-    "close_6m_ago": 8553.85,
-    "ret_3m_pct": 14.44,
-    "ret_prev_3m_pct": -6.79
+    "close_3m_ago": 8016.05,
+    "close_6m_ago": 8492.65,
+    "ret_3m_pct": 13.74,
+    "ret_prev_3m_pct": -5.61
    },
    "Nifty Metal": {
-    "close": 11313.65,
-    "pts_chg": -71.75,
-    "pct_chg": -0.63,
-    "high": 11386.75,
-    "low": 11255.3,
-    "pe": 13.38,
-    "pb": 2.41,
-    "close_3m_ago": 12954.45,
-    "close_6m_ago": 12545.0,
-    "ret_3m_pct": -12.67,
-    "ret_prev_3m_pct": 3.26
+    "close": 11060.25,
+    "pts_chg": -253.4,
+    "pct_chg": -2.24,
+    "high": 11394.1,
+    "low": 10982.25,
+    "pe": 13.08,
+    "pb": 2.35,
+    "close_3m_ago": 12760.5,
+    "close_6m_ago": 12519.15,
+    "ret_3m_pct": -13.32,
+    "ret_prev_3m_pct": 1.93
    },
    "Nifty Financial Services": {
-    "close": 28269.6,
-    "pts_chg": -116.45,
-    "pct_chg": -0.41,
-    "high": 28501.35,
-    "low": 28113.5,
-    "pe": 16.64,
-    "pb": 2.61,
-    "close_3m_ago": 24648.5,
-    "close_6m_ago": 26598.35,
-    "ret_3m_pct": 14.69,
-    "ret_prev_3m_pct": -7.33
+    "close": 27855.5,
+    "pts_chg": -414.1,
+    "pct_chg": -1.46,
+    "high": 28507.9,
+    "low": 27855.5,
+    "pe": 16.39,
+    "pb": 2.57,
+    "close_3m_ago": 24649.5,
+    "close_6m_ago": 26554.55,
+    "ret_3m_pct": 13.01,
+    "ret_prev_3m_pct": -7.17
    },
    "Nifty Consumer Durables": {
-    "close": 37297.85,
-    "pts_chg": -76.55,
-    "pct_chg": -0.2,
-    "high": 37377.1,
-    "low": 37144.75,
-    "pe": 57.09,
-    "pb": 9.61,
-    "close_3m_ago": 37129.95,
-    "close_6m_ago": 36026.55,
-    "ret_3m_pct": 0.45,
-    "ret_prev_3m_pct": 3.06
+    "close": 36622.95,
+    "pts_chg": -674.9,
+    "pct_chg": -1.81,
+    "high": 37062.9,
+    "low": 36612.55,
+    "pe": 56.06,
+    "pb": 9.43,
+    "close_3m_ago": 36627.8,
+    "close_6m_ago": 36442.85,
+    "ret_3m_pct": -0.01,
+    "ret_prev_3m_pct": 0.51
    },
    "Nifty Infrastructure": {
-    "close": 9127.95,
-    "pts_chg": -40.6,
-    "pct_chg": -0.44,
-    "high": 9173.2,
-    "low": 9080.25,
-    "pe": 21.08,
-    "pb": 2.71,
-    "close_3m_ago": 8738.5,
-    "close_6m_ago": 9385.05,
-    "ret_3m_pct": 4.46,
-    "ret_prev_3m_pct": -6.89
+    "close": 9113.15,
+    "pts_chg": -14.8,
+    "pct_chg": -0.16,
+    "high": 9224.65,
+    "low": 9038.55,
+    "pe": 21.04,
+    "pb": 2.7,
+    "close_3m_ago": 8733.9,
+    "close_6m_ago": 9392.2,
+    "ret_3m_pct": 4.34,
+    "ret_prev_3m_pct": -7.01
    },
    "Nifty FMCG": {
-    "close": 47545.2,
-    "pts_chg": -168.8,
-    "pct_chg": -0.35,
-    "high": 47597.3,
-    "low": 47174.75,
-    "pe": 33.39,
-    "pb": 7.89,
-    "close_3m_ago": 44790.3,
-    "close_6m_ago": 49127.65,
-    "ret_3m_pct": 6.15,
-    "ret_prev_3m_pct": -8.83
+    "close": 46683.0,
+    "pts_chg": -862.2,
+    "pct_chg": -1.81,
+    "high": 47992.65,
+    "low": 46681.2,
+    "pe": 32.78,
+    "pb": 7.75,
+    "close_3m_ago": 44508.45,
+    "close_6m_ago": 48794.2,
+    "ret_3m_pct": 4.89,
+    "ret_prev_3m_pct": -8.78
    },
    "Nifty Oil & Gas": {
-    "close": 10929.3,
-    "pts_chg": -43.6,
-    "pct_chg": -0.4,
-    "high": 10960.65,
-    "low": 10876.85,
-    "pe": 9.53,
+    "close": 10957.9,
+    "pts_chg": 28.6,
+    "pct_chg": 0.26,
+    "high": 11049.45,
+    "low": 10827.1,
+    "pe": 9.54,
     "pb": 1.34,
-    "close_3m_ago": 10567.65,
-    "close_6m_ago": 11012.05,
-    "ret_3m_pct": 3.42,
-    "ret_prev_3m_pct": -4.04
+    "close_3m_ago": 10614.55,
+    "close_6m_ago": 11030.25,
+    "ret_3m_pct": 3.23,
+    "ret_prev_3m_pct": -3.77
    },
    "Nifty Energy": {
-    "close": 36061.7,
-    "pts_chg": -148.75,
-    "pct_chg": -0.41,
-    "high": 36182.9,
-    "low": 35890.65,
-    "pe": 12.92,
-    "pb": 1.97,
-    "close_3m_ago": 36509.75,
-    "close_6m_ago": 39718.0,
-    "ret_3m_pct": -1.23,
-    "ret_prev_3m_pct": -8.08
+    "close": 35647.0,
+    "pts_chg": -414.7,
+    "pct_chg": -1.15,
+    "high": 36355.95,
+    "low": 35341.65,
+    "pe": 12.77,
+    "pb": 1.95,
+    "close_3m_ago": 36636.0,
+    "close_6m_ago": 39740.5,
+    "ret_3m_pct": -2.7,
+    "ret_prev_3m_pct": -7.81
    },
    "Nifty Realty": {
-    "close": 916.1,
-    "pts_chg": -7.95,
-    "pct_chg": -0.86,
-    "high": 921.9,
-    "low": 912.0,
-    "pe": 38.48,
+    "close": 916.45,
+    "pts_chg": 0.35,
+    "pct_chg": 0.04,
+    "high": 936.15,
+    "low": 915.85,
+    "pe": 38.5,
     "pb": 4.0,
-    "close_3m_ago": 833.85,
-    "close_6m_ago": 818.85,
-    "ret_3m_pct": 9.86,
-    "ret_prev_3m_pct": 1.83
+    "close_3m_ago": 847.35,
+    "close_6m_ago": 829.55,
+    "ret_3m_pct": 8.15,
+    "ret_prev_3m_pct": 2.15
    },
    "Nifty Microcap 250": {
-    "close": 24481.85,
-    "pts_chg": -60.85,
-    "pct_chg": -0.25,
-    "high": 24699.45,
-    "low": 24460.9,
-    "pe": 23.99,
-    "pb": 2.91,
-    "close_3m_ago": 26319.7,
-    "close_6m_ago": 24886.6,
-    "ret_3m_pct": -6.98,
-    "ret_prev_3m_pct": 5.76
+    "close": 24027.1,
+    "pts_chg": -454.75,
+    "pct_chg": -1.86,
+    "high": 24647.4,
+    "low": 23985.85,
+    "pe": 23.54,
+    "pb": 2.86,
+    "close_3m_ago": 26250.1,
+    "close_6m_ago": 25143.95,
+    "ret_3m_pct": -8.47,
+    "ret_prev_3m_pct": 4.4
    }
   },
   "source": "NSE ind_close_all files",
   "holdings": {
    "INDHOTEL": {
-    "close": 911.0,
-    "close_3m_ago": 714.35,
-    "close_6m_ago": 707.05,
-    "ret_3m_pct": 27.53,
-    "ret_6m_pct": 28.85
+    "close": 907.0,
+    "close_3m_ago": 728.65,
+    "close_6m_ago": 713.95,
+    "ret_3m_pct": 24.48,
+    "ret_6m_pct": 27.04
    },
    "EXIDEIND": {
-    "close": 409.2,
-    "close_3m_ago": 407.0,
-    "close_6m_ago": 386.55,
-    "ret_3m_pct": 0.54,
-    "ret_6m_pct": 5.86
+    "close": 395.9,
+    "close_3m_ago": 412.6,
+    "close_6m_ago": 387.6,
+    "ret_3m_pct": -4.05,
+    "ret_6m_pct": 2.14
    },
    "BOSCHLTD": {
-    "close": 2800.0,
-    "close_3m_ago": 2285.0,
-    "close_6m_ago": 1994.25,
-    "ret_3m_pct": 22.54,
-    "ret_6m_pct": 40.4,
+    "close": 2805.0,
+    "close_3m_ago": 2355.0,
+    "close_6m_ago": 1995.0,
+    "ret_3m_pct": 19.11,
+    "ret_6m_pct": 40.6,
     "adjusted_for": [
      "1-for-5 split then 3-for-1 bonus: 20 shares per share held (record date 23 Dec 2026)"
     ]
    },
    "BAJAJ-AUTO": {
-    "close": 10437.0,
-    "close_3m_ago": 10811.0,
-    "close_6m_ago": 9630.0,
-    "ret_3m_pct": -3.46,
-    "ret_6m_pct": 8.38
+    "close": 10400.0,
+    "close_3m_ago": 10874.0,
+    "close_6m_ago": 9716.0,
+    "ret_3m_pct": -4.36,
+    "ret_6m_pct": 7.04
    }
   },
-  "holdings_source": "NSE bhavcopy 2026-12-29, 2026-09-29, 2026-06-29",
+  "holdings_source": "NSE bhavcopy 2026-12-30, 2026-09-30, 2026-06-30",
   "history": {
    "dates": [
-    "2024-11-29",
     "2024-12-02",
     "2024-12-03",
     "2024-12-04",
@@ -960,11 +959,11 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
    "close": {
     "Nifty 50": [
-     24131.1,
      24276.05,
      24457.15,
      24467.45,
@@ -1476,10 +1475,10 @@
      25526.0,
      25280.4,
      25390.65,
-     25274.85
+     25274.85,
+     25078.65
     ],
     "NIFTY Midcap 150": [
-     20906.65,
      21105.95,
      21291.35,
      21485.15,
@@ -1991,10 +1990,10 @@
      22502.2,
      22295.55,
      22373.65,
-     22335.9
+     22335.9,
+     22136.15
     ],
     "NIFTY Smallcap 250": [
-     17716.45,
      17840.1,
      18007.5,
      18143.55,
@@ -2506,10 +2505,10 @@
      17970.7,
      17874.45,
      17822.85,
-     17794.3
+     17794.3,
+     17521.5
     ],
     "Nifty Microcap 250": [
-     25115.75,
      25321.45,
      25632.1,
      25796.75,
@@ -3021,10 +3020,10 @@
      24691.4,
      24625.0,
      24542.7,
-     24481.85
+     24481.85,
+     24027.1
     ],
     "Nifty Next 50": [
-     70726.85,
      71164.35,
      71890.75,
      72244.85,
@@ -3536,10 +3535,10 @@
      72252.95,
      71616.1,
      71752.3,
-     71583.45
+     71583.45,
+     70904.35
     ],
     "Nifty IT": [
-     43146.25,
      43547.0,
      43754.95,
      43949.25,
@@ -4051,10 +4050,10 @@
      32353.1,
      31582.5,
      31871.55,
-     31752.1
+     31752.1,
+     31749.55
     ],
     "Nifty Media": [
-     1996.8,
      2017.25,
      2068.3,
      2083.85,
@@ -4566,10 +4565,10 @@
      1595.9,
      1588.5,
      1566.7,
-     1549.15
+     1549.15,
+     1538.4
     ],
     "Nifty Pharma": [
-     22240.2,
      22450.2,
      22445.7,
      22422.9,
@@ -5081,10 +5080,10 @@
      31650.4,
      31476.7,
      31530.6,
-     31700.55
+     31700.55,
+     31622.25
     ],
     "Nifty Private Bank": [
-     25327.95,
      25339.95,
      25559.05,
      25779.9,
@@ -5596,10 +5595,10 @@
      31289.4,
      31260.45,
      31448.8,
-     31287.65
+     31287.65,
+     31015.15
     ],
     "Nifty Healthcare Index": [
-     14127.05,
      14311.1,
      14329.85,
      14361.55,
@@ -6111,10 +6110,10 @@
      19208.6,
      19085.25,
      19170.05,
-     19242.0
+     19242.0,
+     19176.8
     ],
     "Nifty Auto": [
-     23368.55,
      23599.6,
      23752.4,
      23584.0,
@@ -6626,10 +6625,10 @@
      28382.9,
      27921.15,
      27983.05,
-     27956.05
+     27956.05,
+     27725.3
     ],
     "Nifty PSU Bank": [
-     6813.85,
      6800.4,
      6977.5,
      7134.35,
@@ -7141,10 +7140,10 @@
      9247.9,
      9227.85,
      9262.0,
-     9124.3
+     9124.3,
+     9117.85
     ],
     "Nifty Metal": [
-     9034.0,
      9133.6,
      9246.25,
      9230.1,
@@ -7656,10 +7655,10 @@
      11433.3,
      11410.95,
      11385.4,
-     11313.65
+     11313.65,
+     11060.25
     ],
     "Nifty Financial Services": [
-     24010.15,
      24072.65,
      24296.55,
      24562.6,
@@ -8171,10 +8170,10 @@
      28378.75,
      28273.35,
      28386.05,
-     28269.6
+     28269.6,
+     27855.5
     ],
     "Nifty Consumer Durables": [
-     40172.9,
      41006.55,
      41198.4,
      41514.9,
@@ -8686,10 +8685,10 @@
      37725.1,
      37282.8,
      37374.4,
-     37297.85
+     37297.85,
+     36622.95
     ],
     "Nifty Infrastructure": [
-     8734.3,
      8803.8,
      8905.15,
      8865.35,
@@ -9201,10 +9200,10 @@
      9228.95,
      9126.8,
      9168.55,
-     9127.95
+     9127.95,
+     9113.15
     ],
     "Nifty FMCG": [
-     57943.7,
      57917.0,
      57689.2,
      57270.35,
@@ -9716,10 +9715,10 @@
      48589.85,
      47574.65,
      47714.0,
-     47545.2
+     47545.2,
+     46683.0
     ],
     "Nifty Oil & Gas": [
-     11103.75,
      11138.2,
      11267.9,
      11235.4,
@@ -10231,10 +10230,10 @@
      10993.65,
      10952.85,
      10972.9,
-     10929.3
+     10929.3,
+     10957.9
     ],
     "Nifty Energy": [
-     37481.95,
      37594.4,
      38014.05,
      37736.05,
@@ -10746,10 +10745,10 @@
      36208.8,
      36057.3,
      36210.45,
-     36061.7
+     36061.7,
+     35647.0
     ],
     "Nifty Realty": [
-     1020.15,
      1051.2,
      1054.6,
      1077.15,
@@ -11261,10 +11260,10 @@
      933.9,
      915.75,
      924.05,
-     916.1
+     916.1,
+     916.45
     ],
     "Nifty Bank": [
-     52055.6,
      52109.0,
      52695.75,
      53266.9,
@@ -11776,12 +11775,12 @@
      62990.5,
      62977.1,
      63391.75,
-     62849.75
+     62849.75,
+     62653.45
     ]
    },
    "pe": {
     "Nifty 50": [
-     22.21,
      22.35,
      22.51,
      22.52,
@@ -12293,10 +12292,10 @@
      20.79,
      20.59,
      20.68,
-     20.59
+     20.59,
+     20.43
     ],
     "NIFTY Midcap 150": [
-     41.98,
      42.38,
      42.75,
      43.14,
@@ -12808,10 +12807,10 @@
      27.94,
      27.68,
      27.78,
-     27.73
+     27.73,
+     27.48
     ],
     "NIFTY Smallcap 250": [
-     34.11,
      34.34,
      34.67,
      34.93,
@@ -13323,10 +13322,10 @@
      32.44,
      32.27,
      32.17,
-     32.12
+     32.12,
+     31.63
     ],
     "Nifty Microcap 250": [
-     30.28,
      30.53,
      30.91,
      31.12,
@@ -13838,10 +13837,10 @@
      24.2,
      24.13,
      24.05,
-     23.99
+     23.99,
+     23.54
     ],
     "Nifty Next 50": [
-     22.58,
      22.72,
      22.93,
      23.05,
@@ -14353,7 +14352,8 @@
      17.5,
      17.35,
      17.38,
-     17.34
+     17.34,
+     17.17
     ]
    },
    "holidays": [
@@ -14388,146 +14388,146 @@
     "2026-11-24",
     "2026-12-25"
    ],
-   "window_start": "2024-11-29",
+   "window_start": "2024-11-30",
    "missing_sessions": 0,
    "backfilled_this_run": 0,
    "source": "NSE ind_close_all daily files (closing value, P/E)"
   },
   "valuation": {
    "Nifty 50": {
-    "date": "2026-12-29",
-    "pe": 20.59,
-    "close": 25274.85,
-    "prev_date": "2026-12-28",
-    "pe_prev": 20.68,
-    "close_prev": 25390.65,
-    "pe_1y_median": 20.69,
+    "date": "2026-12-30",
+    "pe": 20.43,
+    "close": 25078.65,
+    "prev_date": "2026-12-29",
+    "pe_prev": 20.59,
+    "close_prev": 25274.85,
+    "pe_1y_median": 20.68,
     "pe_1y_sessions": 245,
     "pe_1y_complete": true,
     "pe_1y_missing_sessions": 0,
     "pe_1y_window": [
-     "2025-12-29",
-     "2026-12-29"
+     "2025-12-30",
+     "2026-12-30"
     ],
-    "pe_chg_pct": -0.44,
-    "price_chg_pct": -0.46,
-    "implied_trailing_eps_chg_pct": -0.02,
+    "pe_chg_pct": -0.78,
+    "price_chg_pct": -0.78,
+    "implied_trailing_eps_chg_pct": 0.0,
     "pe_5y_median": 21.84,
     "pe_5y_complete": true,
     "pe_5y_sessions": 1232,
     "pe_10y_median": 23.23,
     "pe_10y_complete": true,
     "pe_10y_sessions": 2467,
-    "pe_long_first": "2016-12-29"
+    "pe_long_first": "2016-12-30"
    },
    "NIFTY Midcap 150": {
-    "date": "2026-12-29",
-    "pe": 27.73,
-    "close": 22335.9,
-    "prev_date": "2026-12-28",
-    "pe_prev": 27.78,
-    "close_prev": 22373.65,
-    "pe_1y_median": 29.43,
+    "date": "2026-12-30",
+    "pe": 27.48,
+    "close": 22136.15,
+    "prev_date": "2026-12-29",
+    "pe_prev": 27.73,
+    "close_prev": 22335.9,
+    "pe_1y_median": 29.42,
     "pe_1y_sessions": 245,
     "pe_1y_complete": true,
     "pe_1y_missing_sessions": 0,
     "pe_1y_window": [
-     "2025-12-29",
-     "2026-12-29"
+     "2025-12-30",
+     "2026-12-30"
     ],
-    "pe_chg_pct": -0.18,
-    "price_chg_pct": -0.17,
+    "pe_chg_pct": -0.9,
+    "price_chg_pct": -0.89,
     "implied_trailing_eps_chg_pct": 0.01,
-    "pe_5y_median": 28.91,
+    "pe_5y_median": 28.89,
     "pe_5y_complete": true,
     "pe_5y_sessions": 1232,
     "pe_10y_median": 33.35,
     "pe_10y_complete": true,
     "pe_10y_sessions": 2443,
-    "pe_long_first": "2016-12-29"
+    "pe_long_first": "2016-12-30"
    },
    "NIFTY Smallcap 250": {
-    "date": "2026-12-29",
-    "pe": 32.12,
-    "close": 17794.3,
-    "prev_date": "2026-12-28",
-    "pe_prev": 32.17,
-    "close_prev": 17822.85,
+    "date": "2026-12-30",
+    "pe": 31.63,
+    "close": 17521.5,
+    "prev_date": "2026-12-29",
+    "pe_prev": 32.12,
+    "close_prev": 17794.3,
     "pe_1y_median": 32.38,
     "pe_1y_sessions": 245,
     "pe_1y_complete": true,
     "pe_1y_missing_sessions": 0,
     "pe_1y_window": [
-     "2025-12-29",
-     "2026-12-29"
+     "2025-12-30",
+     "2026-12-30"
     ],
-    "pe_chg_pct": -0.16,
-    "price_chg_pct": -0.16,
-    "implied_trailing_eps_chg_pct": -0.0,
+    "pe_chg_pct": -1.53,
+    "price_chg_pct": -1.53,
+    "implied_trailing_eps_chg_pct": -0.01,
     "pe_5y_median": 28.3,
     "pe_5y_complete": true,
     "pe_5y_sessions": 1232,
     "pe_10y_median": null,
     "pe_10y_complete": false,
-    "pe_10y_sessions": 2381,
+    "pe_10y_sessions": 2382,
     "pe_long_first": "2017-03-31"
    },
    "Nifty Microcap 250": {
-    "date": "2026-12-29",
-    "pe": 23.99,
-    "close": 24481.85,
-    "prev_date": "2026-12-28",
-    "pe_prev": 24.05,
-    "close_prev": 24542.7,
-    "pe_1y_median": 26.77,
+    "date": "2026-12-30",
+    "pe": 23.54,
+    "close": 24027.1,
+    "prev_date": "2026-12-29",
+    "pe_prev": 23.99,
+    "close_prev": 24481.85,
+    "pe_1y_median": 26.76,
     "pe_1y_sessions": 245,
     "pe_1y_complete": true,
     "pe_1y_missing_sessions": 0,
     "pe_1y_window": [
-     "2025-12-29",
-     "2026-12-29"
+     "2025-12-30",
+     "2026-12-30"
     ],
-    "pe_chg_pct": -0.25,
-    "price_chg_pct": -0.25,
-    "implied_trailing_eps_chg_pct": 0.0,
-    "pe_5y_median": 28.58,
+    "pe_chg_pct": -1.88,
+    "price_chg_pct": -1.86,
+    "implied_trailing_eps_chg_pct": 0.02,
+    "pe_5y_median": 28.57,
     "pe_5y_complete": true,
     "pe_5y_sessions": 1232,
     "pe_10y_median": null,
     "pe_10y_complete": false,
-    "pe_10y_sessions": 1390,
+    "pe_10y_sessions": 1391,
     "pe_long_first": "2021-05-11"
    },
    "Nifty Next 50": {
-    "date": "2026-12-29",
-    "pe": 17.34,
-    "close": 71583.45,
-    "prev_date": "2026-12-28",
-    "pe_prev": 17.38,
-    "close_prev": 71752.3,
+    "date": "2026-12-30",
+    "pe": 17.17,
+    "close": 70904.35,
+    "prev_date": "2026-12-29",
+    "pe_prev": 17.34,
+    "close_prev": 71583.45,
     "pe_1y_median": 18.97,
     "pe_1y_sessions": 245,
     "pe_1y_complete": true,
     "pe_1y_missing_sessions": 0,
     "pe_1y_window": [
-     "2025-12-29",
-     "2026-12-29"
+     "2025-12-30",
+     "2026-12-30"
     ],
-    "pe_chg_pct": -0.23,
-    "price_chg_pct": -0.24,
-    "implied_trailing_eps_chg_pct": -0.01,
-    "pe_5y_median": 22.19,
+    "pe_chg_pct": -0.98,
+    "price_chg_pct": -0.95,
+    "implied_trailing_eps_chg_pct": 0.03,
+    "pe_5y_median": 22.17,
     "pe_5y_complete": true,
     "pe_5y_sessions": 1232,
     "pe_10y_median": 26.5,
     "pe_10y_complete": true,
     "pe_10y_sessions": 2467,
-    "pe_long_first": "2016-12-29"
+    "pe_long_first": "2016-12-30"
    }
   },
   "pe_long": {
    "file": "pe_long.json",
-   "first": "2016-12-29",
+   "first": "2016-12-30",
    "sessions": 2468,
    "missing_sessions": 0,
    "backfilled_this_run": 0
@@ -14536,152 +14536,152 @@
    "NIFTY 50": {
     "yearHigh": 26373.2,
     "yearLow": 22179.9,
-    "last": 25274.85
+    "last": 25078.65
    },
    "NIFTY NEXT 50": {
     "yearHigh": 75000.4,
     "yearLow": 59896.1,
-    "last": 71583.45
+    "last": 70904.35
    },
    "NIFTY BANK": {
     "yearHigh": 65193.4,
     "yearLow": 49954.85,
-    "last": 62849.75
+    "last": 62653.45
    },
    "NIFTY MIDCAP 100": {
     "yearHigh": 64450.9,
     "yearLow": 52032.85,
-    "last": 60947.5
+    "last": 60416.95
    },
    "NIFTY SMALLCAP 100": {
     "yearHigh": 20187.8,
     "yearLow": 14986,
-    "last": 19640.45
+    "last": 19259.55
    },
    "INDIA VIX": {
     "yearHigh": 28.91,
     "yearLow": 8.72,
-    "last": 13.1
+    "last": 13.39
    },
    "NIFTY MIDCAP 150": {
     "yearHigh": 23647.5,
     "yearLow": 19218,
-    "last": 22335.9
+    "last": 22136.15
    },
    "NIFTY SMALLCAP 250": {
     "yearHigh": 18551,
     "yearLow": 14143.45,
-    "last": 17794.3
+    "last": 17521.5
    },
    "NIFTY IT": {
     "yearHigh": 39086.65,
     "yearLow": 25769.8,
-    "last": 31752.1,
+    "last": 31749.55,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY MEDIA": {
     "yearHigh": 1785.8,
     "yearLow": 1253.35,
-    "last": 1549.15,
+    "last": 1538.4,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY PHARMA": {
     "yearHigh": 31700.55,
     "yearLow": 21549.55,
-    "last": 31700.55,
+    "last": 31622.25,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY PRIVATE BANK": {
     "yearHigh": 32039.75,
     "yearLow": 24144.85,
-    "last": 31287.65,
+    "last": 31015.15,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY HEALTHCARE INDEX": {
     "yearHigh": 19296.25,
     "yearLow": 13790.65,
-    "last": 19242.0,
+    "last": 19176.8,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY AUTO": {
     "yearHigh": 29647.9,
     "yearLow": 23769.6,
-    "last": 27956.05,
+    "last": 27725.3,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY PSU BANK": {
     "yearHigh": 9881.05,
     "yearLow": 7873.0,
-    "last": 9124.3,
+    "last": 9117.85,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY METAL": {
     "yearHigh": 13718.3,
-    "yearLow": 10789.1,
-    "last": 11313.65,
+    "yearLow": 10863.45,
+    "last": 11060.25,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY FINANCIAL SERVICES": {
     "yearHigh": 29041.55,
     "yearLow": 23521.8,
-    "last": 28269.6,
+    "last": 27855.5,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY CONSUMER DURABLES": {
     "yearHigh": 40829.4,
     "yearLow": 32945.8,
-    "last": 37297.85,
+    "last": 36622.95,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY INFRASTRUCTURE": {
     "yearHigh": 9765.75,
     "yearLow": 8499.65,
-    "last": 9127.95,
+    "last": 9113.15,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY FMCG": {
     "yearHigh": 55475.65,
     "yearLow": 42680.7,
-    "last": 47545.2,
+    "last": 46683.0,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY OIL & GAS": {
     "yearHigh": 12352.3,
     "yearLow": 10296.6,
-    "last": 10929.3,
+    "last": 10957.9,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY ENERGY": {
     "yearHigh": 41535.75,
     "yearLow": 33098.3,
-    "last": 36061.7,
+    "last": 35647.0,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY REALTY": {
     "yearHigh": 985.1,
     "yearLow": 651.15,
-    "last": 916.1,
+    "last": 916.45,
     "source": "closing range from india.history (NSE archive)"
    },
    "NIFTY MICROCAP 250": {
     "yearHigh": 26794.1,
     "yearLow": 18892.95,
-    "last": 24481.85,
+    "last": 24027.1,
     "source": "closing range from india.history (NSE archive)"
    }
   },
   "fii_dii": {
    "DII": {
-    "date": "2026-12-29",
-    "buy_cr": 14085.27,
-    "sell_cr": 16179.36,
-    "net_cr": -2094.09
+    "date": "2026-12-30",
+    "buy_cr": 43576.54,
+    "sell_cr": 41097.16,
+    "net_cr": 2479.38
    },
    "FII": {
-    "date": "2026-12-29",
-    "buy_cr": 13090.16,
-    "sell_cr": 8359.14,
-    "net_cr": 4731.02
+    "date": "2026-12-30",
+    "buy_cr": 13379.39,
+    "sell_cr": 13748.47,
+    "net_cr": -369.08
    },
    "source": "NSE fiidiiTradeReact (provisional, NSE+BSE+MSEI cash market, Rs crore)"
   }
@@ -14696,55 +14696,55 @@
   },
   "Nikkei 225": {
    "ticker": "^N225",
-   "close": 59947.2695,
-   "date": "2026-12-28",
-   "prev_close": 60245.0391,
-   "pct_chg": -0.49,
+   "close": 60755.8086,
+   "date": "2026-12-29",
+   "prev_close": 59947.2695,
+   "pct_chg": 1.35,
    "stale": true,
-   "stale_reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "stale_reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   "KOSPI": {
    "ticker": "^KS11",
-   "close": 5139.0898,
-   "date": "2026-12-28",
-   "prev_close": 5246.4302,
-   "pct_chg": -2.05,
+   "close": 5238.4399,
+   "date": "2026-12-29",
+   "prev_close": 5139.0898,
+   "pct_chg": 1.93,
    "stale": true,
-   "stale_reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "stale_reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   "TAIEX": {
    "ticker": "^TWII",
-   "close": 37870.3398,
-   "date": "2026-12-28",
-   "prev_close": 38040.0195,
-   "pct_chg": -0.45,
+   "close": 38774.4414,
+   "date": "2026-12-29",
+   "prev_close": 37870.3398,
+   "pct_chg": 2.39,
    "stale": true,
-   "stale_reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "stale_reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   "Shanghai Composite": {
    "ticker": "000001.SS",
-   "close": 3553.6699,
-   "date": "2026-12-28",
-   "prev_close": 3557.7371,
-   "pct_chg": -0.11,
+   "close": 3562.502,
+   "date": "2026-12-29",
+   "prev_close": 3553.6699,
+   "pct_chg": 0.25,
    "stale": true,
-   "stale_reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "stale_reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   "DAX": {
    "ticker": "^GDAXI",
-   "close": 26493.6406,
-   "date": "2026-12-29",
-   "prev_close": 26454.5801,
-   "pct_chg": 0.15
+   "close": 26585.0605,
+   "date": "2026-12-30",
+   "prev_close": 26493.6406,
+   "pct_chg": 0.35
   },
   "Sensex": {
    "ticker": "^BSESN",
-   "close": 82519.0781,
-   "date": "2026-12-28",
-   "prev_close": 82179.2031,
-   "pct_chg": 0.41,
+   "close": 82181.9766,
+   "date": "2026-12-29",
+   "prev_close": 82519.0781,
+   "pct_chg": -0.41,
    "stale": true,
-   "stale_reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "stale_reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   }
  },
  "us_session": {
@@ -14752,95 +14752,134 @@
   "expected": "2026-12-29",
   "complete": true
  },
+ "incomplete_sessions_dropped": [
+  "AMAT 2026-12-30",
+  "AMD 2026-12-30",
+  "AMZN 2026-12-30",
+  "ANET 2026-12-30",
+  "ARM 2026-12-30",
+  "ASML 2026-12-30",
+  "AVGO 2026-12-30",
+  "BABA 2026-12-30",
+  "BNO 2026-12-30",
+  "CDNS 2026-12-30",
+  "CPER 2026-12-30",
+  "CRWV 2026-12-30",
+  "DBC 2026-12-30",
+  "GLD 2026-12-30",
+  "GOOGL 2026-12-30",
+  "INTC 2026-12-30",
+  "KLAC 2026-12-30",
+  "LRCX 2026-12-30",
+  "META 2026-12-30",
+  "MRVL 2026-12-30",
+  "MSFT 2026-12-30",
+  "MU 2026-12-30",
+  "NVDA 2026-12-30",
+  "ORCL 2026-12-30",
+  "PALL 2026-12-30",
+  "PPLT 2026-12-30",
+  "QCOM 2026-12-30",
+  "SLV 2026-12-30",
+  "SNPS 2026-12-30",
+  "TSM 2026-12-30",
+  "USO 2026-12-30",
+  "VRT 2026-12-30",
+  "^FVX 2026-12-30",
+  "^GSPC 2026-12-30",
+  "^IRX 2026-12-30",
+  "^TNX 2026-12-30",
+  "^TYX 2026-12-30"
+ ],
  "fx": {
   "USD/INR": {
    "ticker": "INR=X",
-   "close": 93.567,
-   "date": "2026-12-28",
-   "prev_close": 92.8391,
-   "pct_chg": 0.78,
+   "close": 93.675,
+   "date": "2026-12-29",
+   "prev_close": 93.4999,
+   "pct_chg": 0.19,
    "low_52w_close": 89.7694,
    "high_52w_close": 96.8769
   },
   "EUR/INR": {
    "ticker": "EURINR=X",
-   "close": 99.4124,
-   "date": "2026-12-28",
-   "prev_close": 99.41,
-   "pct_chg": 0.0,
+   "close": 99.2785,
+   "date": "2026-12-29",
+   "prev_close": 99.655,
+   "pct_chg": -0.38,
    "low_52w_close": 96.699,
    "high_52w_close": 112.486
   },
   "GBP/INR": {
    "ticker": "GBPINR=X",
-   "close": 119.0503,
-   "date": "2026-12-28",
-   "prev_close": 118.9276,
-   "pct_chg": 0.1,
+   "close": 118.9377,
+   "date": "2026-12-29",
+   "prev_close": 119.4433,
+   "pct_chg": -0.42,
    "low_52w_close": 117.5076,
    "high_52w_close": 130.5909
   },
   "JPY/INR": {
    "ticker": "JPYINR=X",
-   "close": 0.5746,
-   "date": "2026-12-28",
-   "prev_close": 0.5735,
-   "pct_chg": 0.19,
+   "close": 0.5768,
+   "date": "2026-12-29",
+   "prev_close": 0.5739,
+   "pct_chg": 0.51,
    "low_52w_close": 0.5535,
    "high_52w_close": 0.6187,
    "note": "per 1 yen; multiply by 100 for the brief's per-100 tile"
   },
   "USD/JPY": {
    "ticker": "JPY=X",
-   "close": 162.738,
-   "date": "2026-12-28",
-   "prev_close": 161.907,
-   "pct_chg": 0.51,
+   "close": 162.351,
+   "date": "2026-12-29",
+   "prev_close": 162.583,
+   "pct_chg": -0.14,
    "low_52w_close": 152.453,
    "high_52w_close": 163.864
   },
   "USD/KRW": {
    "ticker": "KRW=X",
-   "close": 1331.37,
-   "date": "2026-12-28",
-   "prev_close": 1333.25,
-   "pct_chg": -0.14,
+   "close": 1335.03,
+   "date": "2026-12-29",
+   "prev_close": 1337.14,
+   "pct_chg": -0.16,
    "low_52w_close": 1311.71,
    "high_52w_close": 1554.48
   },
   "USD/TWD": {
    "ticker": "TWD=X",
-   "close": 32.977,
-   "date": "2026-12-28",
-   "prev_close": 32.985,
-   "pct_chg": -0.02,
+   "close": 33.042,
+   "date": "2026-12-29",
+   "prev_close": 33.0607,
+   "pct_chg": -0.06,
    "low_52w_close": 31.1103,
    "high_52w_close": 33.189
   },
   "USD/CNY": {
    "ticker": "CNY=X",
-   "close": 6.6705,
-   "date": "2026-12-28",
+   "close": 6.6617,
+   "date": "2026-12-29",
    "prev_close": 6.7052,
-   "pct_chg": -0.52,
+   "pct_chg": -0.65,
    "low_52w_close": 6.648,
-   "high_52w_close": 7.0056
+   "high_52w_close": 6.9965
   },
   "EUR/USD": {
    "ticker": "EURUSD=X",
-   "close": 1.0629,
-   "date": "2026-12-28",
-   "prev_close": 1.0698,
-   "pct_chg": -0.65,
-   "low_52w_close": 1.0629,
+   "close": 1.0601,
+   "date": "2026-12-29",
+   "prev_close": 1.0676,
+   "pct_chg": -0.7,
+   "low_52w_close": 1.0601,
    "high_52w_close": 1.2018
   },
   "CNY/INR": {
-   "close": 14.027,
-   "date": "2026-12-28",
+   "close": 14.0617,
+   "date": "2026-12-29",
    "note": "derived as USD/INR / USD/CNY (Yahoo has no direct CNYINR series)",
-   "prev_close": 13.8458,
-   "pct_chg": 1.31,
+   "prev_close": 13.9444,
+   "pct_chg": 0.84,
    "low_52w_close": 12.8313,
    "high_52w_close": 14.4613
   }
@@ -14848,72 +14887,72 @@
  "commodities": {
   "Brent": {
    "ticker": "BZ=F",
-   "close": 87.17,
-   "date": "2026-12-29",
-   "prev_close": 87.94,
-   "pct_chg": -0.88,
-   "last_trade": 86.86,
-   "prev_date": "2026-12-28",
+   "close": 84.31,
+   "date": "2026-12-30",
+   "prev_close": 87.17,
+   "pct_chg": -3.28,
+   "last_trade": 84.39,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "WTI": {
    "ticker": "CL=F",
-   "close": 78.94,
-   "date": "2026-12-29",
-   "prev_close": 79.87,
-   "pct_chg": -1.16,
-   "last_trade": 78.72,
-   "prev_date": "2026-12-28",
+   "close": 76.4,
+   "date": "2026-12-30",
+   "prev_close": 78.94,
+   "pct_chg": -3.22,
+   "last_trade": 76.35,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "Gold": {
    "ticker": "GC=F",
-   "close": 3564.3,
-   "date": "2026-12-29",
-   "prev_close": 3603.1001,
-   "pct_chg": -1.08,
-   "last_trade": 3553.0,
-   "prev_date": "2026-12-28",
+   "close": 3534.1001,
+   "date": "2026-12-30",
+   "prev_close": 3564.3,
+   "pct_chg": -0.85,
+   "last_trade": 3532.3999,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "Silver": {
    "ticker": "SI=F",
-   "close": 41.475,
-   "date": "2026-12-29",
-   "prev_close": 41.915,
-   "pct_chg": -1.05,
-   "last_trade": 41.3,
-   "prev_date": "2026-12-28",
+   "close": 40.58,
+   "date": "2026-12-30",
+   "prev_close": 41.475,
+   "pct_chg": -2.16,
+   "last_trade": 40.575,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "Copper": {
    "ticker": "HG=F",
-   "close": 5.436,
-   "date": "2026-12-29",
-   "prev_close": 5.453,
-   "pct_chg": -0.31,
-   "last_trade": 5.4325,
-   "prev_date": "2026-12-28",
+   "close": 5.48,
+   "date": "2026-12-30",
+   "prev_close": 5.436,
+   "pct_chg": 0.81,
+   "last_trade": 5.477,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "Henry Hub gas": {
    "ticker": "NG=F",
-   "close": 2.762,
-   "date": "2026-12-29",
-   "prev_close": 2.773,
-   "pct_chg": -0.4,
-   "last_trade": 2.789,
-   "prev_date": "2026-12-28",
+   "close": 2.749,
+   "date": "2026-12-30",
+   "prev_close": 2.762,
+   "pct_chg": -0.47,
+   "last_trade": 2.758,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   },
   "Soybean oil": {
    "ticker": "ZL=F",
-   "close": 59.01,
-   "date": "2026-12-29",
-   "prev_close": 58.7,
-   "pct_chg": 0.53,
-   "last_trade": 58.98,
-   "prev_date": "2026-12-28",
+   "close": 58.1,
+   "date": "2026-12-30",
+   "prev_close": 59.01,
+   "pct_chg": -1.54,
+   "last_trade": 58.06,
+   "prev_date": "2026-12-29",
    "basis": "price at the exchange's settlement time (5-minute bar), within cents of the official settlement"
   }
  },
@@ -14928,18 +14967,18 @@
  },
  "treasury_yields": {
   "latest": {
+   "date": "2026-12-30",
+   "3M": 4.46,
+   "5Y": 4.87,
+   "10Y": 5.06,
+   "30Y": 5.47
+  },
+  "previous": {
    "date": "2026-12-29",
    "3M": 4.47,
    "5Y": 4.89,
    "10Y": 5.07,
    "30Y": 5.46
-  },
-  "previous": {
-   "date": "2026-12-28",
-   "3M": 4.5,
-   "5Y": 4.87,
-   "10Y": 5.04,
-   "30Y": 5.44
   },
   "month_ends": [
    {
@@ -15104,11 +15143,11 @@
     "30Y": 5.31
    },
    {
-    "date": "2026-12-29",
-    "3M": 4.47,
-    "5Y": 4.89,
-    "10Y": 5.07,
-    "30Y": 5.46
+    "date": "2026-12-30",
+    "3M": 4.46,
+    "5Y": 4.87,
+    "10Y": 5.06,
+    "30Y": 5.47
    }
   ],
   "source": "US Treasury daily par yield curve"
@@ -15207,16 +15246,16 @@
   },
   "Samsung Electronics": {
    "ticker": "005930.KS",
-   "close": 178700.0,
-   "date": "2026-12-28",
-   "prev_close": 183700.0,
-   "pct_chg": -2.72,
-   "market_cap_usd_bn": 874.0,
+   "close": 181100.0,
+   "date": "2026-12-29",
+   "prev_close": 178700.0,
+   "pct_chg": 1.34,
+   "market_cap_usd_bn": 883.4,
    "cap_method": "shares x close",
-   "ret_3m_pct": -33.81,
-   "close_3m_ago_date": "2026-09-28",
-   "ret_12m_pct": 52.74,
-   "close_12m_ago_date": "2025-12-26"
+   "ret_3m_pct": -33.54,
+   "close_3m_ago_date": "2026-09-29",
+   "ret_12m_pct": 51.55,
+   "close_12m_ago_date": "2025-12-29"
   },
   "Intel": {
    "ticker": "INTC",
@@ -15246,16 +15285,16 @@
   },
   "SK Hynix": {
    "ticker": "000660.KS",
-   "close": 1134000.0,
-   "date": "2026-12-28",
-   "prev_close": 1178000.0,
-   "pct_chg": -3.74,
-   "market_cap_usd_bn": 600.6,
+   "close": 1157000.0,
+   "date": "2026-12-29",
+   "prev_close": 1134000.0,
+   "pct_chg": 2.03,
+   "market_cap_usd_bn": 611.1,
    "cap_method": "shares x close",
-   "ret_3m_pct": -35.86,
-   "close_3m_ago_date": "2026-09-28",
-   "ret_12m_pct": 89.32,
-   "close_12m_ago_date": "2025-12-26"
+   "ret_3m_pct": -34.45,
+   "close_3m_ago_date": "2026-09-29",
+   "ret_12m_pct": 80.78,
+   "close_12m_ago_date": "2025-12-29"
   },
   "ASML": {
    "ticker": "ASML",
@@ -17128,13 +17167,13 @@
     "2026-12-28",
     7418.97,
     82519.08,
-    93.567
+    93.4999
    ],
    [
     "2026-12-29",
     7393.4,
-    82519.08,
-    93.567
+    82181.98,
+    93.675
    ]
   ],
   "carried": [
@@ -17142,18 +17181,6 @@
     "date": "2026-12-24",
     "item": "usdinr",
     "value_from": "2026-12-23",
-    "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
-   },
-   {
-    "date": "2026-12-29",
-    "item": "sensex",
-    "value_from": "2026-12-28",
-    "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
-   },
-   {
-    "date": "2026-12-29",
-    "item": "usdinr",
-    "value_from": "2026-12-28",
     "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
    }
   ]
@@ -17177,8 +17204,8 @@
    ]
   },
   "China": {
-   "usd_tn": 14.55,
-   "as_of": "2026-12-28",
+   "usd_tn": 14.61,
+   "as_of": "2026-12-29",
    "parts": [
     {
      "base": 68.2,
@@ -17187,9 +17214,9 @@
      "index": "000001.SS",
      "index_base": 3842.2,
      "index_base_date": "2026-09-30",
-     "index_now": 3553.67,
-     "index_date": "2026-12-28",
-     "usd_tn": 9.456
+     "index_now": 3562.5,
+     "index_date": "2026-12-29",
+     "usd_tn": 9.492
     },
     {
      "base": 41.72,
@@ -17198,15 +17225,15 @@
      "index": "399001.SZ",
      "index_base": 12620.9,
      "index_base_date": "2026-10-08",
-     "index_now": 10274.88,
-     "index_date": "2026-12-28",
-     "usd_tn": 5.092
+     "index_now": 10317.81,
+     "index_date": "2026-12-29",
+     "usd_tn": 5.12
     }
    ]
   },
   "Japan": {
-   "usd_tn": 8.22,
-   "as_of": "2026-12-28",
+   "usd_tn": 8.34,
+   "as_of": "2026-12-29",
    "parts": [
     {
      "base": 1392.35,
@@ -17215,15 +17242,15 @@
      "index": "1306.T",
      "index_base": 429.5,
      "index_base_date": "2026-10-08",
-     "index_now": 412.5,
-     "index_date": "2026-12-28",
-     "usd_tn": 8.217
+     "index_now": 417.5,
+     "index_date": "2026-12-29",
+     "usd_tn": 8.337
     }
    ]
   },
   "Taiwan": {
-   "usd_tn": 4.05,
-   "as_of": "2026-12-28",
+   "usd_tn": 4.13,
+   "as_of": "2026-12-29",
    "parts": [
     {
      "base": 161.36,
@@ -17232,9 +17259,9 @@
      "index": "^TWII",
      "index_base": 49313.44,
      "index_base_date": "2026-10-08",
-     "index_now": 37870.34,
-     "index_date": "2026-12-28",
-     "usd_tn": 3.758
+     "index_now": 38774.44,
+     "index_date": "2026-12-29",
+     "usd_tn": 3.84
     },
     {
      "fixed_usd_tn": 0.29
@@ -17242,8 +17269,8 @@
    ]
   },
   "India": {
-   "usd_tn": 5.68,
-   "as_of": "2026-12-28",
+   "usd_tn": 5.65,
+   "as_of": "2026-12-29",
    "parts": [
     {
      "base": 460.97,
@@ -17252,15 +17279,15 @@
      "index": "^BSESN",
      "index_base": 71593.24,
      "index_base_date": "2026-10-08",
-     "index_now": 82519.08,
-     "index_date": "2026-12-28",
-     "usd_tn": 5.678
+     "index_now": 82181.98,
+     "index_date": "2026-12-29",
+     "usd_tn": 5.649
     }
    ]
   },
   "South Korea": {
-   "usd_tn": 3.39,
-   "as_of": "2026-12-28",
+   "usd_tn": 3.45,
+   "as_of": "2026-12-29",
    "parts": [
     {
      "base": 4.04,
@@ -17269,15 +17296,15 @@
      "index": "^KS11",
      "index_base": 6595.45,
      "index_base_date": "2026-07-31",
-     "index_now": 5139.09,
-     "index_date": "2026-12-28",
-     "usd_tn": 3.395
+     "index_now": 5238.44,
+     "index_date": "2026-12-29",
+     "usd_tn": 3.451
     }
    ]
   },
   "Germany": {
    "usd_tn": 2.72,
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "parts": [
     {
      "base": 2.86,
@@ -17286,9 +17313,9 @@
      "index": "^GDAXI",
      "index_base": 25629.24,
      "index_base_date": "2026-07-31",
-     "index_now": 26493.64,
-     "index_date": "2026-12-29",
-     "usd_tn": 2.722
+     "index_now": 26585.06,
+     "index_date": "2026-12-30",
+     "usd_tn": 2.724
     }
    ]
   }
@@ -17305,50 +17332,50 @@
   "Nikkei 225": {
    "start_close": 50339.48,
    "start_date": "2025-12-30",
-   "close": 59947.27,
-   "date": "2026-12-28",
-   "ytd_local_pct": 19.09,
-   "ytd_usd_pct": 14.46
+   "close": 60755.81,
+   "date": "2026-12-29",
+   "ytd_local_pct": 20.69,
+   "ytd_usd_pct": 16.28
   },
   "KOSPI": {
    "start_close": 4214.17,
    "start_date": "2025-12-30",
-   "close": 5139.09,
-   "date": "2026-12-28",
-   "ytd_local_pct": 21.95,
-   "ytd_usd_pct": 31.71
+   "close": 5238.44,
+   "date": "2026-12-29",
+   "ytd_local_pct": 24.31,
+   "ytd_usd_pct": 33.88
   },
   "TAIEX": {
    "start_close": 28963.6,
    "start_date": "2025-12-31",
-   "close": 37870.34,
-   "date": "2026-12-28",
-   "ytd_local_pct": 30.75,
-   "ytd_usd_pct": 23.88
+   "close": 38774.44,
+   "date": "2026-12-29",
+   "ytd_local_pct": 33.87,
+   "ytd_usd_pct": 26.59
   },
   "Shanghai Composite": {
    "start_close": 3968.84,
    "start_date": "2025-12-31",
-   "close": 3553.67,
-   "date": "2026-12-28",
-   "ytd_local_pct": -10.46,
-   "ytd_usd_pct": -6.09
+   "close": 3562.5,
+   "date": "2026-12-29",
+   "ytd_local_pct": -10.24,
+   "ytd_usd_pct": -5.73
   },
   "DAX": {
    "start_close": 24490.41,
    "start_date": "2025-12-30",
-   "close": 26493.64,
-   "date": "2026-12-29",
-   "ytd_local_pct": 8.18,
-   "ytd_usd_pct": -2.12
+   "close": 26585.06,
+   "date": "2026-12-30",
+   "ytd_local_pct": 8.55,
+   "ytd_usd_pct": -2.04
   },
   "Sensex": {
    "start_close": 85220.6,
    "start_date": "2025-12-31",
-   "close": 82519.08,
-   "date": "2026-12-28",
-   "ytd_local_pct": -3.17,
-   "ytd_usd_pct": -7.1
+   "close": 82181.98,
+   "date": "2026-12-29",
+   "ytd_local_pct": -3.57,
+   "ytd_usd_pct": -7.59
   }
  },
  "relative_daily": {
@@ -17634,7 +17661,8 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "idx": {
    "US": [
@@ -17919,6 +17947,7 @@
     7430.93,
     7430.93,
     7418.97,
+    7393.4,
     7393.4
    ],
    "India": [
@@ -18203,7 +18232,8 @@
     82179.2,
     82179.2,
     82519.08,
-    82519.08
+    82181.98,
+    82181.98
    ],
    "Japan": [
     49303.28,
@@ -18487,7 +18517,8 @@
     60615.39,
     60245.04,
     59947.27,
-    59947.27
+    60755.81,
+    60755.81
    ],
    "Taiwan": [
     27342.53,
@@ -18771,7 +18802,8 @@
     38040.02,
     38040.02,
     37870.34,
-    37870.34
+    38774.44,
+    38774.44
    ],
    "South Korea": [
     3920.37,
@@ -19055,7 +19087,8 @@
     5246.43,
     5246.43,
     5139.09,
-    5139.09
+    5238.44,
+    5238.44
    ],
    "Germany": [
     23589.44,
@@ -19339,7 +19372,8 @@
     26305.62,
     26305.62,
     26454.58,
-    26493.64
+    26493.64,
+    26585.06
    ],
    "China": [
     3914.01,
@@ -19623,7 +19657,8 @@
     3583.72,
     3557.74,
     3553.67,
-    3553.67
+    3562.5,
+    3562.5
    ]
   },
   "fx": {
@@ -19908,8 +19943,9 @@
     92.849,
     92.849,
     92.8391,
-    93.567,
-    93.567
+    93.4999,
+    93.675,
+    93.675
    ],
    "CNY": [
     7.0717,
@@ -20192,8 +20228,9 @@
     6.7052,
     6.7052,
     6.7052,
-    6.6705,
-    6.6705
+    6.7052,
+    6.6617,
+    6.6617
    ],
    "JPY": [
     155.557,
@@ -20476,8 +20513,9 @@
     161.809,
     161.809,
     161.907,
-    162.738,
-    162.738
+    162.583,
+    162.351,
+    162.351
    ],
    "TWD": [
     31.396,
@@ -20760,8 +20798,9 @@
     33.0537,
     33.0537,
     32.985,
-    32.977,
-    32.977
+    33.0607,
+    33.042,
+    33.042
    ],
    "KRW": [
     1470.17,
@@ -21044,8 +21083,9 @@
     1336.25,
     1336.25,
     1333.25,
-    1331.37,
-    1331.37
+    1337.14,
+    1335.03,
+    1335.03
    ],
    "EUR": [
     1.1608,
@@ -21328,29 +21368,31 @@
     1.0675,
     1.0675,
     1.0698,
-    1.0629,
-    1.0629
+    1.0676,
+    1.0601,
+    1.0601
    ]
   },
   "carried_last": {
-   "India": "2026-12-28",
-   "Japan": "2026-12-28",
-   "Taiwan": "2026-12-28",
-   "South Korea": "2026-12-28",
-   "China": "2026-12-28",
-   "INR": "2026-12-28",
-   "CNY": "2026-12-28",
-   "JPY": "2026-12-28",
-   "TWD": "2026-12-28",
-   "KRW": "2026-12-28",
-   "EUR": "2026-12-28"
+   "US": "2026-12-29",
+   "India": "2026-12-29",
+   "Japan": "2026-12-29",
+   "Taiwan": "2026-12-29",
+   "South Korea": "2026-12-29",
+   "China": "2026-12-29",
+   "INR": "2026-12-29",
+   "CNY": "2026-12-29",
+   "JPY": "2026-12-29",
+   "TWD": "2026-12-29",
+   "KRW": "2026-12-29",
+   "EUR": "2026-12-29"
   },
   "note": "daily closes, each series carried forward over its own holidays; carried_last lists series whose latest value is carried (v4.3)"
  },
  "market_caps_note": "Last official exchange totals (WFE July 2026 for US, Korea, Germany; SSE 30 Sep, SZSE / TSE / TWSE / BSE 8 Oct 2026) scaled by each main index and currency to the latest close. Japan uses the TOPIX ETF 1306.T as the TOPIX proxy. Update a base when a newer official total is published.",
  "india_world_share": {
-  "pct": 3.39,
-  "india_usd_tn": 5.68,
+  "pct": 3.38,
+  "india_usd_tn": 5.65,
   "world_usd_tn": 167.4,
   "world_source": "WFE world total, latest monthly figure used by the brief"
  },
@@ -24071,36 +24113,36 @@
    "section": "global_indices",
    "item": "Nikkei 225",
    "ticker": "^N225",
-   "date": "2026-12-28",
-   "reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "date": "2026-12-29",
+   "reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   {
    "section": "global_indices",
    "item": "KOSPI",
    "ticker": "^KS11",
-   "date": "2026-12-28",
-   "reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "date": "2026-12-29",
+   "reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   {
    "section": "global_indices",
    "item": "TAIEX",
    "ticker": "^TWII",
-   "date": "2026-12-28",
-   "reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "date": "2026-12-29",
+   "reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   {
    "section": "global_indices",
    "item": "Shanghai Composite",
    "ticker": "000001.SS",
-   "date": "2026-12-28",
-   "reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "date": "2026-12-29",
+   "reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   {
    "section": "global_indices",
    "item": "Sensex",
    "ticker": "^BSESN",
-   "date": "2026-12-28",
-   "reason": "last close 2026-12-28, expected 2026-12-29: market holiday or feed lag (no equally credible second source)"
+   "date": "2026-12-29",
+   "reason": "last close 2026-12-29, expected 2026-12-30: market holiday or feed lag (no equally credible second source)"
   },
   {
    "section": "spinr_history",
@@ -24110,94 +24152,87 @@
    "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
   },
   {
-   "section": "spinr_history",
-   "date": "2026-12-29",
-   "item": "sensex",
-   "value_from": "2026-12-28",
-   "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
-  },
-  {
-   "section": "spinr_history",
-   "date": "2026-12-29",
-   "item": "usdinr",
-   "value_from": "2026-12-28",
-   "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
+   "section": "relative_daily",
+   "item": "US",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
+   "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "India",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "Japan",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "Taiwan",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "South Korea",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "China",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "INR",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "CNY",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "JPY",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "TWD",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "KRW",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "EUR",
-   "date": "2026-12-29",
-   "value_from": "2026-12-28",
+   "date": "2026-12-30",
+   "value_from": "2026-12-29",
    "reason": "no close for the latest date; previous close carried"
   }
  ]
