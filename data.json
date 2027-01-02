@@ -1,8 +1,8 @@
 {
- "generated_at_ist": "2027-01-02 02:57",
+ "generated_at_ist": "2027-01-02 07:41",
  "health": {
   "global_indices": {
-   "status": "stale",
+   "status": "partial",
    "items": 7,
    "stale_items": [
     "S&P 500",
@@ -10,16 +10,15 @@
     "KOSPI",
     "TAIEX",
     "Shanghai Composite",
-    "DAX",
-    "Sensex"
+    "DAX"
    ],
-   "as_of": "2026-12-31"
+   "as_of": "2027-01-01"
   },
   "fx": {
    "status": "ok",
    "items": 10,
    "stale_items": [],
-   "as_of": "2026-12-31"
+   "as_of": "2027-01-01"
   },
   "commodities": {
    "status": "ok",
@@ -48,7 +47,7 @@
   },
   "spinr_history": {
    "status": "ok",
-   "as_of": "2026-12-31"
+   "as_of": "2027-01-01"
   },
   "india_vix_52w": {
    "status": "ok"
@@ -75,27 +74,27 @@
    "status": "failed"
   },
   "us_session_complete": false,
-  "critical_ok": false,
-  "seconds": 175.2,
-  "needs_fallback": 12
+  "critical_ok": true,
+  "seconds": 176.0,
+  "needs_fallback": 19
  },
  "script_version": 4.3,
  "errors": [
-  "LBMA Gold: HTTPError: 403 Client Error: Forbidden for url: https://prices.lbma.org.uk/json/gold_pm.json",
   "US Treasury yield curve: NotFound: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv",
+  "LBMA Gold: HTTPError: 403 Client Error: Forbidden for url: https://prices.lbma.org.uk/json/gold_pm.json",
   "LBMA Silver: HTTPError: 403 Client Error: Forbidden for url: https://prices.lbma.org.uk/json/silver.json",
   "diamonds_ir42100: ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
   "BLS CPI: RuntimeError: implausible US CPI None"
  ],
  "warnings": [
+  "kept newer closes from the previous run: EURINR=X 2026-12-31 (this run's feed ended 2026-12-30); EURUSD=X 2026-12-31 (this run's feed ended 2026-12-30); GBPINR=X 2026-12-31 (this run's feed ended 2026-12-30); INR=X 2026-12-31 (this run's feed ended 2026-12-30); JPY=X 2026-12-31 (this run's feed ended 2026-12-30); JPYINR=X 2026-12-31 (this run's feed ended 2026-12-30); KRW=X 2026-12-31 (this run's feed ended 2026-12-30)",
   "global_indices S&P 500: last close 2026-12-31, expected 2027-01-01",
   "global_indices Nikkei 225: last close 2026-12-30, expected 2027-01-01",
   "global_indices KOSPI: last close 2026-12-30, expected 2027-01-01",
   "global_indices TAIEX: last close 2026-12-31, expected 2027-01-01",
   "global_indices Shanghai Composite: last close 2026-12-31, expected 2027-01-01",
   "global_indices DAX: last close 2026-12-30, expected 2027-01-01",
-  "global_indices Sensex: last close 2026-12-31, expected 2027-01-01",
-  "needs_fallback: 12 value(s) to take from closing reports"
+  "needs_fallback: 19 value(s) to take from closing reports"
  ],
  "india": {
   "session": "2027-01-01",
@@ -14801,12 +14800,10 @@
   },
   "Sensex": {
    "ticker": "^BSESN",
-   "close": 82249.1875,
-   "date": "2026-12-31",
-   "prev_close": 81546.4219,
-   "pct_chg": 0.86,
-   "stale": true,
-   "stale_reason": "last close 2026-12-31, expected 2027-01-01: market holiday or feed lag (no equally credible second source)"
+   "close": 82154.5469,
+   "date": "2027-01-01",
+   "prev_close": 82249.1875,
+   "pct_chg": -0.12
   }
  },
  "us_session": {
@@ -14814,6 +14811,15 @@
   "expected": "2027-01-01",
   "complete": false
  },
+ "kept_from_previous_run": [
+  "EURINR=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "EURUSD=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "GBPINR=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "INR=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "JPY=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "JPYINR=X 2026-12-31 (this run's feed ended 2026-12-30)",
+  "KRW=X 2026-12-31 (this run's feed ended 2026-12-30)"
+ ],
  "fx": {
   "USD/INR": {
    "ticker": "INR=X",
@@ -14882,7 +14888,7 @@
   "USD/CNY": {
    "ticker": "CNY=X",
    "close": 6.6543,
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "prev_close": 6.7052,
    "pct_chg": -0.76,
    "low_52w_close": 6.648,
@@ -17055,13 +17061,25 @@
     7265.61,
     82249.19,
     93.555
+   ],
+   [
+    "2027-01-01",
+    7265.61,
+    82154.55,
+    93.555
    ]
   ],
   "carried": [
    {
-    "date": "2026-12-24",
+    "date": "2027-01-01",
+    "item": "sp500",
+    "value_from": "2026-12-31",
+    "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
+   },
+   {
+    "date": "2027-01-01",
     "item": "usdinr",
-    "value_from": "2026-12-23",
+    "value_from": "2026-12-31",
     "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
    }
   ]
@@ -17150,8 +17168,8 @@
    ]
   },
   "India": {
-   "usd_tn": 5.66,
-   "as_of": "2026-12-31",
+   "usd_tn": 5.65,
+   "as_of": "2027-01-01",
    "parts": [
     {
      "base": 460.97,
@@ -17160,9 +17178,9 @@
      "index": "^BSESN",
      "index_base": 71593.24,
      "index_base_date": "2026-10-08",
-     "index_now": 82249.19,
-     "index_date": "2026-12-31",
-     "usd_tn": 5.661
+     "index_now": 82154.55,
+     "index_date": "2027-01-01",
+     "usd_tn": 5.654
     }
    ]
   },
@@ -17240,7 +17258,7 @@
    "close": 3610.97,
    "date": "2026-12-31",
    "ytd_local_pct": 0.0,
-   "ytd_usd_pct": 0.0
+   "ytd_usd_pct": 0.76
   },
   "DAX": {
    "start_close": 26585.06,
@@ -17253,10 +17271,10 @@
   "Sensex": {
    "start_close": 82249.19,
    "start_date": "2026-12-31",
-   "close": 82249.19,
-   "date": "2026-12-31",
-   "ytd_local_pct": 0.0,
-   "ytd_usd_pct": 0.0
+   "close": 82154.55,
+   "date": "2027-01-01",
+   "ytd_local_pct": -0.12,
+   "ytd_usd_pct": -0.12
   }
  },
  "relative_daily": {
@@ -17544,7 +17562,8 @@
    "2026-12-28",
    "2026-12-29",
    "2026-12-30",
-   "2026-12-31"
+   "2026-12-31",
+   "2027-01-01"
   ],
   "idx": {
    "US": [
@@ -17831,6 +17850,7 @@
     7418.97,
     7393.4,
     7331.44,
+    7265.61,
     7265.61
    ],
    "India": [
@@ -18117,7 +18137,8 @@
     82519.08,
     82181.98,
     81546.42,
-    82249.19
+    82249.19,
+    82154.55
    ],
    "Japan": [
     49303.28,
@@ -18402,6 +18423,7 @@
     60245.04,
     59947.27,
     60755.81,
+    61060.46,
     61060.46,
     61060.46
    ],
@@ -18689,6 +18711,7 @@
     37870.34,
     38774.44,
     39075.91,
+    38835.27,
     38835.27
    ],
    "South Korea": [
@@ -18974,6 +18997,7 @@
     5246.43,
     5139.09,
     5238.44,
+    5177.8,
     5177.8,
     5177.8
    ],
@@ -19261,6 +19285,7 @@
     26454.58,
     26493.64,
     26585.06,
+    26585.06,
     26585.06
    ],
    "China": [
@@ -19547,6 +19572,7 @@
     3553.67,
     3562.5,
     3583.57,
+    3610.97,
     3610.97
    ]
   },
@@ -19835,6 +19861,7 @@
     93.4999,
     93.5725,
     93.6813,
+    93.555,
     93.555
    ],
    "CNY": [
@@ -20111,6 +20138,7 @@
     6.6781,
     6.7004,
     6.711,
+    6.7052,
     6.7052,
     6.7052,
     6.7052,
@@ -20407,6 +20435,7 @@
     162.583,
     162.736,
     162.427,
+    162.55,
     162.55
    ],
    "TWD": [
@@ -20692,6 +20721,7 @@
     32.985,
     33.0607,
     33.006,
+    33.0668,
     33.0668,
     33.0668
    ],
@@ -20979,6 +21009,7 @@
     1337.14,
     1330.55,
     1333.61,
+    1326.8,
     1326.8
    ],
    "EUR": [
@@ -21265,21 +21296,29 @@
     1.0676,
     1.0629,
     1.0597,
+    1.0552,
     1.0552
    ]
   },
   "carried_last": {
+   "US": "2026-12-31",
    "Japan": "2026-12-30",
+   "Taiwan": "2026-12-31",
    "South Korea": "2026-12-30",
    "Germany": "2026-12-30",
-   "TWD": "2026-12-30"
+   "China": "2026-12-31",
+   "INR": "2026-12-31",
+   "JPY": "2026-12-31",
+   "TWD": "2026-12-30",
+   "KRW": "2026-12-31",
+   "EUR": "2026-12-31"
   },
   "note": "daily closes, each series carried forward over its own holidays; carried_last lists series whose latest value is carried (v4.3)"
  },
  "market_caps_note": "Last official exchange totals (WFE July 2026 for US, Korea, Germany; SSE 30 Sep, SZSE / TSE / TWSE / BSE 8 Oct 2026) scaled by each main index and currency to the latest close. Japan uses the TOPIX ETF 1306.T as the TOPIX proxy. Update a base when a newer official total is published.",
  "india_world_share": {
   "pct": 3.38,
-  "india_usd_tn": 5.66,
+  "india_usd_tn": 5.65,
   "world_usd_tn": 167.4,
   "world_source": "WFE world total, latest monthly figure used by the brief"
  },
@@ -23989,45 +24028,94 @@
    "reason": "last close 2026-12-30, expected 2027-01-01: market holiday or feed lag (no equally credible second source)"
   },
   {
-   "section": "global_indices",
-   "item": "Sensex",
-   "ticker": "^BSESN",
-   "date": "2026-12-31",
-   "reason": "last close 2026-12-31, expected 2027-01-01: market holiday or feed lag (no equally credible second source)"
+   "section": "spinr_history",
+   "date": "2027-01-01",
+   "item": "sp500",
+   "value_from": "2026-12-31",
+   "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
   },
   {
    "section": "spinr_history",
-   "date": "2026-12-24",
+   "date": "2027-01-01",
    "item": "usdinr",
-   "value_from": "2026-12-23",
+   "value_from": "2026-12-31",
    "reason": "no close for this date in the feed (holiday or feed lag); previous close carried"
   },
   {
    "section": "relative_daily",
+   "item": "US",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
    "item": "Japan",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "value_from": "2026-12-30",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
+   "item": "Taiwan",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
    "item": "South Korea",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "value_from": "2026-12-30",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
    "item": "Germany",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "value_from": "2026-12-30",
    "reason": "no close for the latest date; previous close carried"
   },
   {
    "section": "relative_daily",
+   "item": "China",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
+   "item": "INR",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
+   "item": "JPY",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
    "item": "TWD",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "value_from": "2026-12-30",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
+   "item": "KRW",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
+   "reason": "no close for the latest date; previous close carried"
+  },
+  {
+   "section": "relative_daily",
+   "item": "EUR",
+   "date": "2027-01-01",
+   "value_from": "2026-12-31",
    "reason": "no close for the latest date; previous close carried"
   }
  ]
